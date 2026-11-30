@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMM Bank Data Governance</title>
+<meta name="description" content="AIMM Consulting – bank-grade data governance, data quality and master data management for banks across Saudi Arabia, the UAE, Qatar, Bahrain, Kuwait, Oman, Egypt and Jordan.">
+<meta property="og:title" content="AIMM Bank Data Governance">
+<meta property="og:description" content="Regulator-ready data governance for Arab banks: BCBS 239, PDPL, NDMO, bilingual glossaries, Arabic customer MDM and AI-ready data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Cpath d='M18 46 32 16l14 30M23 36h18' stroke='%23C8A24A' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F7F5F0; --surface:#FFFFFF; --surface-2:#EFEBE2; --ink:#0B1F3A; --ink-2:#3B4A63; --muted:#6B778C;
+  --line:#E1DBCD; --navy:#0B1F3A; --gold:#B8902F; --gold-soft:#F3E8CC; --teal:#0E7C7B; --teal-soft:#D9EFEE;
+  --danger:#B4442F; --ok:#2F7D4F; --shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.06);
+  --radius:16px; --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#081426; --surface:#0F1F38; --surface-2:#142a4a; --ink:#EEF2F8; --ink-2:#C3CCDB; --muted:#8C9AB2;
+    --line:#203658; --gold:#D9B45A; --gold-soft:#2c2a1f; --teal:#3CB7B5; --teal-soft:#123a40; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081426; --surface:#0F1F38; --surface-2:#142a4a; --ink:#EEF2F8; --ink-2:#C3CCDB; --muted:#8C9AB2;
+  --line:#203658; --gold:#D9B45A; --gold-soft:#2c2a1f; --teal:#3CB7B5; --teal-soft:#123a40; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+html[lang="ar"]{ --font:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 28px}}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.4}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+h3{font-size:1.08rem}
+p{margin:0 0 1em;color:var(--ink-2)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:.8rem}
+html[lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.9rem}
+section{padding:72px 0}
+.section-head{max-width:760px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.25em;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600;transition:transform .15s ease,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#0B1F3A}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card p{margin:0;font-size:.95rem}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);margin-bottom:14px}
+.icon svg{width:22px;height:22px}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;padding:.2em .65em;border-radius:999px;background:var(--surface-2);color:var(--ink-2);margin:2px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+.nav-links{display:none;gap:22px;font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+@media (min-width:980px){.nav-links{display:flex}}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45em .85em;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(200,162,74,.28),transparent 60%),linear-gradient(160deg,#0B1F3A 0%,#10294d 60%,#0d3a4a 100%);color:#EEF2F8;padding:88px 0 72px;position:relative;overflow:hidden}
+.hero p{color:#C3CCDB}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.9rem);font-weight:800;max-width:900px}
+.hero h1 em{font-style:normal;color:#D9B45A}
+.hero .lead{font-size:clamp(1.02rem,1.6vw,1.22rem);max-width:720px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-pattern{position:absolute;inset:auto -80px -120px auto;width:520px;opacity:.12;pointer-events:none}
+html[dir="rtl"] .hero-pattern{inset:auto auto -120px -80px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:52px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;background:rgba(255,255,255,.04)}
+.stat b{display:block;font-size:1.9rem;color:#D9B45A;line-height:1.1}
+.stat span{font-size:.86rem;color:#C3CCDB}
+
+/* regulators */
+.country{position:relative}
+.country .flag{font-size:1.5rem}
+.country h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.country dl{margin:0;display:grid;gap:8px;font-size:.88rem}
+.country dt{font-weight:700;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+html[lang="ar"] .country dt{letter-spacing:0;font-size:.8rem}
+.country dd{margin:0;color:var(--ink-2)}
+.note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* framework */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.pillar{border-radius:14px;padding:18px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal)}
+.pillar:nth-child(even){border-top-color:var(--gold)}
+.pillar b{display:block;margin-bottom:4px}
+.pillar span{font-size:.88rem;color:var(--ink-2)}
+.band{background:var(--surface-2)}
+
+/* demo */
+.demo{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:900px){.demo{grid-template-columns:1.1fr .9fr}}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:6px}
+input[type=text]{width:100%;padding:.75em .9em;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.meter{height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .3s}
+code.k{display:block;background:var(--surface-2);padding:.55em .8em;border-radius:10px;font-size:.88rem;margin-top:6px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.verdict{font-weight:700;font-size:1.05rem}
+
+/* assessment */
+.assess{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:960px){.assess{grid-template-columns:1fr 1fr}}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.slider-row input{grid-column:1/-1;width:100%;accent-color:var(--teal)}
+.slider-row output{font-weight:700;color:var(--teal);min-width:5.5em;text-align:end;font-size:.88rem}
+.radar-wrap{display:flex;flex-direction:column;align-items:center}
+#radar{width:100%;max-width:440px;height:auto}
+.score-big{font-size:2.6rem;font-weight:800;color:var(--gold);line-height:1}
+.recs{margin:12px 0 0;padding-inline-start:1.2em;color:var(--ink-2);font-size:.92rem}
+.recs li{margin-bottom:6px}
+
+/* method */
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:s}
+.step{position:relative;padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-weight:800;font-size:1.6rem;color:var(--gold);display:block;margin-bottom:6px}
+.step small{display:inline-block;margin-top:8px;font-weight:600;color:var(--teal);font-size:.8rem}
+
+/* accelerators */
+.acc-group h3{font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+html[lang="ar"] .acc-group h3{letter-spacing:0}
+.acc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.acc-list li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;color:var(--ink-2)}
+.acc-list li::before{content:"";flex:0 0 8px;height:8px;margin-top:.55em;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-weight:700;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0}
+
+/* cta */
+.cta{background:linear-gradient(135deg,#0B1F3A,#0d3a4a);color:#EEF2F8;border-radius:24px;padding:44px 28px;text-align:center}
+.cta p{color:#C3CCDB;max-width:620px;margin:0 auto 22px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="AIMM Consulting">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B1F3A"/><path d="M18 46 32 16l14 30M23 36h18" stroke="#C8A24A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>AIMM <small data-i18n="brand_sub">Bank Data Governance</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#regulation" data-i18n="nav_reg">Regulation</a>
+      <a href="#framework" data-i18n="nav_fw">Framework</a>
+      <a href="#services" data-i18n="nav_svc">Services</a>
+      <a href="#assessment" data-i18n="nav_assess">Self-assessment</a>
+      <a href="#approach" data-i18n="nav_app">Approach</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="pill" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+      <button class="pill" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-pattern" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#D9B45A" stroke-width="1.2"><path d="M100 10 126 74 190 100 126 126 100 190 74 126 10 100 74 74Z"/><path d="M100 40 117 83 160 100 117 117 100 160 83 117 40 100 83 83Z"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="30"/></g></svg>
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="hero_eyebrow">AIMM Consulting · Banking &amp; Financial Services</span>
+    <h1 data-i18n-html="hero_title">Bank-grade data governance for the <em>Arab world</em></h1>
+    <p class="lead" data-i18n="hero_lead">We help banks across Saudi Arabia, the UAE, Qatar, Bahrain, Kuwait, Oman, Egypt and Jordan turn data into a regulated, trusted asset — ready for central-bank scrutiny, privacy law and AI.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#assessment" data-i18n="cta_assess">Take the 2-minute maturity check</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="cta_talk">Talk to a senior consultant</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span data-i18n="stat1">Arab banking jurisdictions covered</span></div>
+      <div class="stat"><b>14</b><span data-i18n="stat2">BCBS 239 principles mapped to controls</span></div>
+      <div class="stat"><b>39</b><span data-i18n="stat3">Ready-made governance accelerators</span></div>
+      <div class="stat"><b>AR · EN</b><span data-i18n="stat4">Bilingual by design, from glossary to dashboards</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGES -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="ch_eyebrow">Why banks call us</span>
+      <h2 data-i18n="ch_title">Data problems in banking are regulatory problems</h2>
+      <p data-i18n="ch_lead">Supervisors now ask how a number was produced, not just what it is. These are the four pressures we see in every Arab bank.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/></svg></div><h3 data-i18n="ch1_t">Supervisory scrutiny</h3><p data-i18n="ch1_d">Risk data aggregation (BCBS 239), IFRS 9 and prudential returns demand traceable, reconciled, attested data.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3 data-i18n="ch2_t">New privacy laws</h3><p data-i18n="ch2_d">PDPL regimes in KSA, UAE, Qatar, Bahrain, Oman, Egypt and Jordan require consent, records of processing and transfer controls.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-3.5 4-3.5s3 1 3 3"/></svg></div><h3 data-i18n="ch3_t">Arabic customer data</h3><p data-i18n="ch3_d">Transliteration variants, nasab chains and Hijri dates create duplicate customers that break KYC and single customer view.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3 data-i18n="ch4_t">AI ambition</h3><p data-i18n="ch4_d">GenAI and credit models are only as good as their training data — and regulators expect lineage, fairness and explainability.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGULATION -->
+<section id="regulation" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="reg_eyebrow">Regulatory landscape</span>
+      <h2 data-i18n="reg_title">One governance framework, eight regulators</h2>
+      <p data-i18n="reg_lead">We map every control to the local central bank and data-protection regime, so group banks operate one framework with country overlays.</p>
+    </div>
+    <div class="grid g4" id="countries"></div>
+    <p class="note" data-i18n="reg_note">Summary for orientation only. Regulations change — every engagement confirms the current version with the regulator and the bank's legal counsel.</p>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="fw_eyebrow">The AIMM Bank Data Governance Framework</span>
+      <h2 data-i18n="fw_title">Ten pillars, aligned to DAMA-DMBOK and BCBS 239</h2>
+      <p data-i18n="fw_lead">Each pillar has a policy, an owner, measurable controls and evidence your auditors and supervisors can test.</p>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="svc_eyebrow">What we deliver</span>
+      <h2 data-i18n="svc_title">Services built for banks</h2>
+    </div>
+    <div class="grid g3" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ARABIC DEMO -->
+<section id="arabic">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="demo_eyebrow">Arabic data excellence</span>
+      <h2 data-i18n="demo_title">Is “Mohammed Al-Harbi” the same customer as “محمد الحربي”?</h2>
+      <p data-i18n="demo_lead">Generic matching tools miss Arabic name variants. Try our normalisation logic — a simplified version of the matching keys we use in customer MDM.</p>
+    </div>
+    <div class="demo">
+      <div class="card">
+        <label for="nameA" data-i18n="demo_a">Customer record A</label>
+        <input type="text" id="nameA" value="Mohammed bin Abdullah Al-Harbi" autocomplete="off">
+        <div style="height:14px"></div>
+        <label for="nameB" data-i18n="demo_b">Customer record B</label>
+        <input type="text" id="nameB" value="Muhammad Abdallah Alharbi" autocomplete="off">
+        <div style="height:16px"></div>
+        <div class="meter" aria-hidden="true"><i id="simBar"></i></div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+        <code class="k" id="keyA"></code>
+        <code class="k" id="keyB"></code>
+      </div>
+      <div class="card">
+        <h3 data-i18n="demo_how">What the logic handles</h3>
+        <ul class="recs">
+          <li data-i18n="demo_h1">Alef, hamza, taa marbuta and alef maqsura variants (أ إ آ ا · ة ه · ى ي)</li>
+          <li data-i18n="demo_h2">Diacritics and tatweel (مُحَمَّد → محمد)</li>
+          <li data-i18n="demo_h3">Latin transliterations (Mohammed / Muhammad / Mohd)</li>
+          <li data-i18n="demo_h4">Nasab particles (bin, ibn, bint) and the Al- prefix</li>
+          <li data-i18n="demo_h5">Compound names (Abdullah → Abd + Allah)</li>
+        </ul>
+        <p class="note" data-i18n="demo_note">In production we combine this with national ID (NIN, Iqama, Emirates ID, QID, CPR, Civil ID), Hijri/Gregorian date of birth and steward review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section id="assessment" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="as_eyebrow">Free self-assessment</span>
+      <h2 data-i18n="as_title">Where does your bank stand today?</h2>
+      <p data-i18n="as_lead">Rate each pillar from 1 (Initial) to 5 (Optimised). Nothing is sent anywhere — the result is calculated in your browser.</p>
+    </div>
+    <div class="assess">
+      <div class="card" id="sliders"></div>
+      <div class="card radar-wrap">
+        <svg id="radar" viewBox="0 0 440 440" role="img" aria-label="Maturity radar chart"></svg>
+        <div style="text-align:center;margin-top:6px">
+          <div class="score-big" id="overall">–</div>
+          <div id="overallLevel" style="font-weight:600"></div>
+        </div>
+        <div style="width:100%;margin-top:14px">
+          <h3 data-i18n="as_recs">Your first three priorities</h3>
+          <ol class="recs" id="recs"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="ap_eyebrow">How we engage</span>
+      <h2 data-i18n="ap_title">From assessment to an operating governance function</h2>
+      <p data-i18n="ap_lead">Senior-led, agile sprints with visible value every two weeks — the same delivery model AIMM uses across MDM and data quality programmes.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- ACCELERATORS -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="acc_eyebrow">AIMM accelerators</span>
+      <h2 data-i18n="acc_title">39 ready-made governance playbooks</h2>
+      <p data-i18n="acc_lead">Playbooks, rule libraries, bilingual templates and the AIMM Governance Studio — a browser-based workbench that runs inside the bank, so data never leaves your environment.</p>
+    </div>
+    <div class="grid g4" id="accGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="faq_eyebrow">Questions</span>
+      <h2 data-i18n="faq_title">Frequently asked</h2>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="eyebrow" data-i18n="ct_eyebrow">Let's talk about your data</span>
+      <h2 data-i18n="ct_title">Start with a two-week governance diagnostic</h2>
+      <p data-i18n="ct_lead">We assess maturity, identify your critical data elements and deliver a regulator-ready roadmap — in English and Arabic.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn btn-gold" href="mailto:info@aimmconsulting.in?subject=Bank%20Data%20Governance%20Diagnostic" data-i18n="ct_btn">Email info@aimmconsulting.in</a>
+        <a class="btn btn-ghost" href="https://aimmconsulting.in" target="_blank" rel="noopener" data-i18n="ct_site">Visit aimmconsulting.in</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© <span id="yr"></span> AIMM Consulting LLP · <span data-i18n="ft_loc">Gurgaon, India · Serving the GCC &amp; MENA</span></span>
+    <span data-i18n="ft_disc">Regulatory references are indicative and not legal advice.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+
+/* ---------- content (EN / AR) ---------- */
+var COUNTRIES=[
+ {f:"🇸🇦",en:"Saudi Arabia",ar:"المملكة العربية السعودية",reg:{en:"Saudi Central Bank (SAMA)",ar:"البنك المركزي السعودي (ساما)"},law:{en:"Personal Data Protection Law (SDAIA); NDMO Data Management & PDP Standards",ar:"نظام حماية البيانات الشخصية (سدايا)؛ معايير مكتب إدارة البيانات الوطنية"},focus:{en:"National data classification, Open Banking, data localisation",ar:"التصنيف الوطني للبيانات، المصرفية المفتوحة، توطين البيانات"}},
+ {f:"🇦🇪",en:"United Arab Emirates",ar:"الإمارات العربية المتحدة",reg:{en:"Central Bank of the UAE (CBUAE); DFSA / FSRA in free zones",ar:"مصرف الإمارات العربية المتحدة المركزي؛ سلطات المناطق الحرة المالية"},law:{en:"Federal Decree-Law No. 45 of 2021 (PDPL); DIFC DP Law 2020; ADGM DP Regulations 2021",ar:"المرسوم بقانون اتحادي رقم 45 لسنة 2021؛ قانون حماية البيانات لمركز دبي المالي العالمي؛ لوائح سوق أبوظبي العالمي"},focus:{en:"Open Finance, multi-jurisdiction group governance",ar:"التمويل المفتوح، حوكمة المجموعات متعددة الولايات القضائية"}},
+ {f:"🇶🇦",en:"Qatar",ar:"قطر",reg:{en:"Qatar Central Bank (QCB)",ar:"مصرف قطر المركزي"},law:{en:"Law No. 13 of 2016 on Personal Data Privacy; QFC DP Regulations",ar:"القانون رقم 13 لسنة 2016 بشأن حماية خصوصية البيانات الشخصية"},focus:{en:"Data residency, cloud & outsourcing controls",ar:"إقامة البيانات، ضوابط الحوسبة السحابية والإسناد"}},
+ {f:"🇧🇭",en:"Bahrain",ar:"البحرين",reg:{en:"Central Bank of Bahrain (CBB)",ar:"مصرف البحرين المركزي"},law:{en:"Law No. 30 of 2018 (PDPL)",ar:"القانون رقم 30 لسنة 2018 بشأن حماية البيانات الشخصية"},focus:{en:"Open Banking framework, fintech data sharing",ar:"إطار المصرفية المفتوحة، مشاركة البيانات مع شركات التقنية المالية"}},
+ {f:"🇰🇼",en:"Kuwait",ar:"الكويت",reg:{en:"Central Bank of Kuwait (CBK)",ar:"بنك الكويت المركزي"},law:{en:"CITRA Data Privacy Protection Regulation",ar:"لائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات"},focus:{en:"Cyber & data resilience, Islamic banking data",ar:"المرونة السيبرانية، بيانات المصرفية الإسلامية"}},
+ {f:"🇴🇲",en:"Oman",ar:"سلطنة عُمان",reg:{en:"Central Bank of Oman (CBO)",ar:"البنك المركزي العُماني"},law:{en:"Royal Decree 6/2022 (PDPL)",ar:"المرسوم السلطاني رقم 6/2022 بإصدار قانون حماية البيانات الشخصية"},focus:{en:"Consent, cross-border transfer approvals",ar:"الموافقة، اعتماد نقل البيانات عبر الحدود"}},
+ {f:"🇪🇬",en:"Egypt",ar:"مصر",reg:{en:"Central Bank of Egypt (CBE)",ar:"البنك المركزي المصري"},law:{en:"Law No. 151 of 2020 (PDPL)",ar:"القانون رقم 151 لسنة 2020 بشأن حماية البيانات الشخصية"},focus:{en:"Financial inclusion data, licensing of data controllers",ar:"بيانات الشمول المالي، ترخيص المتحكمين في البيانات"}},
+ {f:"🇯🇴",en:"Jordan",ar:"الأردن",reg:{en:"Central Bank of Jordan (CBJ)",ar:"البنك المركزي الأردني"},law:{en:"Law No. 24 of 2023 (PDPL)",ar:"القانون رقم 24 لسنة 2023 بشأن حماية البيانات الشخصية"},focus:{en:"Open Finance, credit bureau data quality",ar:"التمويل المفتوح، جودة بيانات المعلومات الائتمانية"}}
+];
+var PILLARS=[
+ {k:"strategy",en:["Data strategy","Board-approved strategy tied to business and regulatory outcomes"],ar:["استراتيجية البيانات","استراتيجية معتمدة من مجلس الإدارة مرتبطة بالنتائج التجارية والرقابية"]},
+ {k:"organisation",en:["Organisation & roles","CDO office, council, data owners, stewards and custodians"],ar:["الهيكل والأدوار","مكتب كبير مسؤولي البيانات، المجلس، ملاك البيانات والأمناء"]},
+ {k:"policies",en:["Policies & standards","Governance policy, DQ standard, ownership and data-sharing rules"],ar:["السياسات والمعايير","سياسة الحوكمة، معيار الجودة، قواعد الملكية ومشاركة البيانات"]},
+ {k:"data_quality",en:["Data quality","CDE rules, scorecards, issue management and remediation"],ar:["جودة البيانات","قواعد العناصر الحرجة، بطاقات الأداء، إدارة المشكلات ومعالجتها"]},
+ {k:"metadata",en:["Metadata & lineage","Bilingual glossary, data catalogue, source-to-report lineage"],ar:["البيانات الوصفية والتتبع","مسرد ثنائي اللغة، فهرس البيانات، تتبع المصدر حتى التقرير"]},
+ {k:"mdm",en:["Master & reference data","Single customer view, Arabic name matching, code sets"],ar:["البيانات الرئيسية والمرجعية","رؤية موحدة للعميل، مطابقة الأسماء العربية، جداول الرموز"]},
+ {k:"privacy_security",en:["Privacy & classification","PDPL compliance, classification, masking and retention"],ar:["الخصوصية والتصنيف","الامتثال لقوانين حماية البيانات، التصنيف، الإخفاء والاحتفاظ"]},
+ {k:"architecture",en:["Data architecture","Authoritative sources, integration and migration controls"],ar:["معمارية البيانات","المصادر المعتمدة، التكامل وضوابط الترحيل"]},
+ {k:"analytics_ai",en:["Analytics & AI","Governed training data, model risk and explainability"],ar:["التحليلات والذكاء الاصطناعي","بيانات تدريب محكومة، مخاطر النماذج وقابلية التفسير"]},
+ {k:"culture",en:["Culture & literacy","Data literacy, KPIs, incentives and communication"],ar:["الثقافة والوعي","الوعي بالبيانات، مؤشرات الأداء، الحوافز والتواصل"]}
+];
+var SERVICES=[
+ {i:"M3 3h18v4H3zM5 7v14h14V7M9 11h6M9 15h6",en:["BCBS 239 & RDARR programmes","Gap assessment against all 14 principles, remediation roadmap and supervisory evidence packs."],ar:["برامج مبادئ بازل 239","تقييم الفجوات مقابل المبادئ الأربعة عشر، خارطة معالجة وحزم أدلة رقابية."]},
+ {i:"M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z",en:["Privacy & PDPL compliance","Records of processing, DPIAs, consent, cross-border transfer and breach playbooks across GCC laws."],ar:["الخصوصية والامتثال","سجلات المعالجة، تقييم الأثر، الموافقة، نقل البيانات وخطط الاستجابة للاختراقات."]},
+ {i:"M4 6h16M4 12h10M4 18h6M17 14l3 3-3 3",en:["Data governance operating model","Charter, council, owners and stewards, RACI and policies fitted to group and Islamic banking structures."],ar:["نموذج تشغيل الحوكمة","الميثاق، المجلس، الملاك والأمناء، مصفوفة المسؤوليات والسياسات للمجموعات والمصارف الإسلامية."]},
+ {i:"M3 12h4l3-8 4 16 3-8h4",en:["Data quality management","CDE identification, rule libraries, automated scorecards and issue management with SLAs."],ar:["إدارة جودة البيانات","تحديد العناصر الحرجة، مكتبات القواعد، بطاقات أداء آلية وإدارة المشكلات."]},
+ {i:"M8 7a3 3 0 1 0 0 .1M16 17a3 3 0 1 0 0 .1M10.5 8.5l3 7",en:["Customer MDM for Arabic data","Single customer view with Arabic name matching, national-ID survivorship and steward workflows."],ar:["إدارة البيانات الرئيسية للعملاء","رؤية موحدة للعميل مع مطابقة الأسماء العربية وقواعد الهوية الوطنية."]},
+ {i:"M4 4h16v16H4zM4 10h16M10 4v16",en:["Catalogue, glossary & lineage","Bilingual business glossary, catalogue roll-out and source-to-report lineage for CDEs."],ar:["الفهرس والمسرد والتتبع","مسرد أعمال ثنائي اللغة، تطبيق فهرس البيانات وتتبع العناصر الحرجة حتى التقارير."]},
+ {i:"M9 17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4l-3 4z",en:["Regulatory reporting controls","Reconciliations, maker-checker and attestation for prudential, IFRS 9, LCR/NSFR and FATCA/CRS returns."],ar:["ضوابط التقارير الرقابية","التسويات، مبدأ المُعد والمراجع والاعتماد للتقارير الاحترازية والمعيار الدولي 9."]},
+ {i:"M12 3a9 9 0 1 0 9 9M12 7v5l3 3M17 3h4v4",en:["Core banking migration governance","Mapping, cleansing, reconciliation and cutover sign-off for Temenos, Finacle and Flexcube programmes."],ar:["حوكمة ترحيل الأنظمة المصرفية","الربط والتنقية والتسوية واعتماد الانتقال لبرامج الأنظمة المصرفية الأساسية."]},
+ {i:"M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z",en:["AI-ready data & AI governance","Governed training data, bias testing, model lineage and Arabic GenAI data controls."],ar:["بيانات جاهزة للذكاء الاصطناعي","بيانات تدريب محكومة، اختبار التحيز، تتبع النماذج وضوابط بيانات الذكاء التوليدي العربي."]}
+];
+var STEPS=[
+ {en:["Diagnose","Maturity assessment, stakeholder interviews, regulatory gap analysis.","2–4 weeks"],ar:["التشخيص","تقييم النضج، مقابلات أصحاب المصلحة، تحليل الفجوات الرقابية.","2–4 أسابيع"]},
+ {en:["Design","Operating model, policies, CDE inventory and target-state roadmap.","4–6 weeks"],ar:["التصميم","نموذج التشغيل، السياسات، جرد العناصر الحرجة وخارطة الطريق.","4–6 أسابيع"]},
+ {en:["Mobilise","Council launch, steward onboarding, glossary and catalogue wave 1.","6–8 weeks"],ar:["التفعيل","إطلاق المجلس، تأهيل الأمناء، الموجة الأولى للمسرد والفهرس.","6–8 أسابيع"]},
+ {en:["Implement","DQ rules, lineage, MDM and privacy controls domain by domain.","3–9 months"],ar:["التنفيذ","قواعد الجودة، التتبع، البيانات الرئيسية وضوابط الخصوصية حسب المجال.","3–9 أشهر"]},
+ {en:["Sustain","KPIs, attestation cycles, audit readiness and capability transfer.","Ongoing"],ar:["الاستدامة","مؤشرات الأداء، دورات الاعتماد، الجاهزية للتدقيق ونقل المعرفة.","مستمر"]}
+];
+var ACC=[
+ {en:"Regulation & risk",ar:"التنظيم والمخاطر",items:[["BCBS 239 assessment","تقييم مبادئ بازل 239"],["Regulatory reporting data controls","ضوابط بيانات التقارير الرقابية"],["IFRS 9 ECL data governance","حوكمة بيانات الخسائر الائتمانية المتوقعة"],["KSA NDMO & SAMA compliance","الامتثال لمعايير مكتب البيانات الوطنية وساما"],["GCC data privacy compliance","الامتثال لقوانين الخصوصية الخليجية"],["Consent & preference management","إدارة الموافقات والتفضيلات"],["AML / KYC data governance","حوكمة بيانات مكافحة غسل الأموال واعرف عميلك"],["Fraud data governance","حوكمة بيانات الاحتيال"],["Credit bureau data quality","جودة بيانات المعلومات الائتمانية"],["ESG & climate risk data","بيانات الاستدامة ومخاطر المناخ"]]},
+ {en:"Banking domains",ar:"المجالات المصرفية",items:[["Islamic banking data governance","حوكمة بيانات المصرفية الإسلامية"],["Finance & GL data governance","حوكمة البيانات المالية ودفتر الأستاذ"],["Treasury & market data","بيانات الخزينة والأسواق"],["ISO 20022 payments data","بيانات المدفوعات وفق ISO 20022"],["Open banking data sharing","مشاركة البيانات في المصرفية المفتوحة"],["Core banking migration governance","حوكمة ترحيل الأنظمة المصرفية"],["Bank merger data integration","تكامل البيانات في اندماج البنوك"],["Third-party data vendor governance","حوكمة بيانات المزودين الخارجيين"],["Cloud data residency governance","حوكمة إقامة البيانات السحابية"]]},
+ {en:"Governance foundations",ar:"أسس الحوكمة",items:[["DG maturity assessment","تقييم نضج حوكمة البيانات"],["DG operating model","نموذج تشغيل الحوكمة"],["DG policy writer","صياغة سياسات الحوكمة"],["Data classification","تصنيف البيانات"],["Critical data elements","العناصر الحرجة للبيانات"],["Data retention & records","الاحتفاظ بالبيانات والسجلات"],["DG KPI dashboard","لوحة مؤشرات الحوكمة"],["AI data governance","حوكمة بيانات الذكاء الاصطناعي"],["Data products & federated governance","منتجات البيانات والحوكمة الموزعة"],["Data literacy & change","الوعي بالبيانات وإدارة التغيير"]]},
+ {en:"Data management",ar:"إدارة البيانات",items:[["Data profiling & PII discovery","تحليل البيانات واكتشاف البيانات الشخصية"],["Data quality rules for banking","قواعد جودة البيانات المصرفية"],["DQ issue management","إدارة مشكلات جودة البيانات"],["Data observability & monitoring","مراقبة البيانات وخطوط المعالجة"],["Data lineage mapping","تتبع مسار البيانات"],["Bilingual business glossary","مسرد الأعمال ثنائي اللغة"],["Metadata catalogue implementation","تطبيق فهرس البيانات الوصفية"],["Arabic name matching for MDM","مطابقة الأسماء العربية"],["Reference data management","إدارة البيانات المرجعية"],["Test data & masking","بيانات الاختبار والإخفاء"]]}
+];
+var FAQ=[
+ {en:["Do you work with our existing tools?","Yes. We are platform-agnostic and work with the catalogue, MDM and data-quality tools you already own — Informatica, Collibra, Microsoft Purview, Reltio, Stibo, Oracle and others — or recommend one when there is none."],ar:["هل تعملون مع أدواتنا الحالية؟","نعم. نحن محايدون تجاه المنصات ونعمل مع أدوات الفهرسة وإدارة البيانات الرئيسية وجودة البيانات التي يمتلكها البنك، أو نوصي بالأداة المناسبة عند الحاجة."]},
+ {en:["Can deliverables be produced in Arabic?","Yes. Policies, glossaries, dashboards and board papers can be delivered in Arabic, English or bilingual format, with right-to-left layouts."],ar:["هل يمكن تقديم المخرجات باللغة العربية؟","نعم. يمكن تقديم السياسات والمسارد ولوحات المعلومات وأوراق مجلس الإدارة بالعربية أو الإنجليزية أو بصيغة ثنائية اللغة."]},
+ {en:["How do you handle data residency?","Our working model keeps customer data inside the bank's environment. We work through the bank's VDI and approved tools; accelerators run on-premise or in the bank's cloud tenancy."],ar:["كيف تتعاملون مع متطلبات إقامة البيانات؟","تبقى بيانات العملاء داخل بيئة البنك. نعمل عبر البيئات الافتراضية والأدوات المعتمدة لدى البنك، وتعمل أدواتنا داخل البنية التحتية للبنك."]},
+ {en:["How quickly will we see results?","The two-week diagnostic delivers a maturity baseline, CDE shortlist and prioritised roadmap. Implementation sprints deliver measurable data-quality improvements every two weeks."],ar:["متى نرى النتائج؟","يقدم التشخيص خلال أسبوعين خط أساس للنضج وقائمة أولية بالعناصر الحرجة وخارطة طريق. وتحقق دورات التنفيذ تحسينات قابلة للقياس كل أسبوعين."]},
+ {en:["Do you support Islamic banks?","Yes. Our models cover Shariah-compliant product taxonomies (Murabaha, Ijara, Musharaka, Sukuk) and the governance interfaces with Shariah boards."],ar:["هل تدعمون المصارف الإسلامية؟","نعم. تشمل نماذجنا تصنيفات المنتجات المتوافقة مع الشريعة (المرابحة، الإجارة، المشاركة، الصكوك) وواجهات الحوكمة مع الهيئات الشرعية."]}
+];
+var LEVELS={en:["Initial","Managed","Defined","Quantitatively managed","Optimised"],ar:["أولي","مُدار","مُعرَّف","مُدار كمياً","مُحسَّن"]};
+var RECS={
+ strategy:{en:"Get a board-approved data strategy with named outcomes and a funded roadmap.",ar:"اعتماد استراتيجية بيانات من مجلس الإدارة بنتائج محددة وخارطة طريق ممولة."},
+ organisation:{en:"Appoint data owners and stewards for customer, finance and risk domains; launch the DG council.",ar:"تعيين ملاك وأمناء البيانات لمجالات العملاء والمالية والمخاطر وإطلاق مجلس الحوكمة."},
+ policies:{en:"Approve a DG policy and data-quality standard with annual attestation.",ar:"اعتماد سياسة الحوكمة ومعيار الجودة مع اعتماد سنوي."},
+ data_quality:{en:"Identify your top 50 critical data elements and monitor them with automated DQ rules.",ar:"تحديد أهم 50 عنصراً حرجاً ومراقبتها بقواعد جودة آلية."},
+ metadata:{en:"Build a bilingual business glossary and lineage for regulatory-report CDEs.",ar:"بناء مسرد أعمال ثنائي اللغة وتتبع العناصر الحرجة في التقارير الرقابية."},
+ mdm:{en:"Deploy Arabic-aware customer matching to reach a single customer view.",ar:"تطبيق مطابقة عملاء تراعي اللغة العربية للوصول إلى رؤية موحدة للعميل."},
+ privacy_security:{en:"Complete records of processing and classification against your local PDPL.",ar:"استكمال سجلات المعالجة وتصنيف البيانات وفق قانون حماية البيانات المحلي."},
+ architecture:{en:"Define authoritative sources and reconciliation controls for each CDE.",ar:"تحديد المصادر المعتمدة وضوابط التسوية لكل عنصر حرج."},
+ analytics_ai:{en:"Put AI training data under governance: lineage, consent and bias testing.",ar:"إخضاع بيانات تدريب الذكاء الاصطناعي للحوكمة: التتبع والموافقة واختبار التحيز."},
+ culture:{en:"Launch a data-literacy programme and publish DG KPIs to the executive committee.",ar:"إطلاق برنامج للوعي بالبيانات ونشر مؤشرات الحوكمة للجنة التنفيذية."}
+};
+var T={ar:{
+ brand_sub:"حوكمة البيانات المصرفية",nav_reg:"التنظيم",nav_fw:"الإطار",nav_svc:"الخدمات",nav_assess:"التقييم الذاتي",nav_app:"المنهجية",
+ hero_eyebrow:"إيم للاستشارات · القطاع المصرفي والخدمات المالية",hero_title:"حوكمة بيانات بمعايير مصرفية <em>للعالم العربي</em>",
+ hero_lead:"نساعد البنوك في السعودية والإمارات وقطر والبحرين والكويت وعُمان ومصر والأردن على تحويل البيانات إلى أصل موثوق ومنظم، جاهز للرقابة المصرفية وقوانين الخصوصية والذكاء الاصطناعي.",
+ cta_assess:"قيّم نضج بنكك خلال دقيقتين",cta_talk:"تحدث مع مستشار أول",
+ stat1:"ولايات مصرفية عربية نغطيها",stat2:"مبدأً من مبادئ بازل 239 مرتبطة بالضوابط",stat3:"أداة تسريع جاهزة للحوكمة",stat4:"ثنائية اللغة من المسرد حتى لوحات المعلومات",
+ ch_eyebrow:"لماذا تلجأ إلينا البنوك",ch_title:"مشكلات البيانات في البنوك هي مشكلات رقابية",ch_lead:"لم يعد المشرفون يسألون عن الرقم فقط، بل عن كيفية إنتاجه. هذه هي الضغوط الأربعة التي نراها في كل بنك عربي.",
+ ch1_t:"تدقيق رقابي متزايد",ch1_d:"تتطلب مبادئ تجميع بيانات المخاطر (بازل 239) والمعيار الدولي 9 والتقارير الاحترازية بيانات قابلة للتتبع ومُسوّاة ومعتمدة.",
+ ch2_t:"قوانين خصوصية جديدة",ch2_d:"تفرض قوانين حماية البيانات الشخصية في المنطقة الموافقة وسجلات المعالجة وضوابط نقل البيانات.",
+ ch3_t:"بيانات العملاء العربية",ch3_d:"اختلاف كتابة الأسماء وسلاسل النسب والتواريخ الهجرية تُنتج عملاء مكررين يُضعفون اعرف عميلك والرؤية الموحدة.",
+ ch4_t:"طموحات الذكاء الاصطناعي",ch4_d:"جودة النماذج من جودة بيانات تدريبها، والجهات الرقابية تتوقع التتبع والعدالة وقابلية التفسير.",
+ reg_eyebrow:"المشهد التنظيمي",reg_title:"إطار حوكمة واحد، ثماني جهات رقابية",reg_lead:"نربط كل ضابط بالبنك المركزي المحلي ونظام حماية البيانات، لتعمل مجموعات البنوك بإطار واحد مع متطلبات خاصة لكل دولة.",
+ reg_note:"ملخص للاسترشاد فقط. تتغير الأنظمة باستمرار، ونؤكد في كل مشروع الإصدار الساري مع الجهة الرقابية والمستشار القانوني للبنك.",
+ fw_eyebrow:"إطار إيم لحوكمة البيانات المصرفية",fw_title:"عشر ركائز متوافقة مع DAMA-DMBOK ومبادئ بازل 239",fw_lead:"لكل ركيزة سياسة ومالك وضوابط قابلة للقياس وأدلة يمكن للمدققين والمشرفين اختبارها.",
+ svc_eyebrow:"ما نقدمه",svc_title:"خدمات مصممة للبنوك",
+ demo_eyebrow:"التميز في البيانات العربية",demo_title:"هل «Mohammed Al-Harbi» هو نفسه «محمد الحربي»؟",demo_lead:"تعجز أدوات المطابقة العامة عن التعامل مع اختلافات الأسماء العربية. جرّب منطق التوحيد لدينا، وهو نسخة مبسطة من مفاتيح المطابقة التي نستخدمها.",
+ demo_a:"سجل العميل أ",demo_b:"سجل العميل ب",demo_how:"ما يعالجه المنطق",
+ demo_h1:"أشكال الألف والهمزة والتاء المربوطة والألف المقصورة (أ إ آ ا · ة ه · ى ي)",demo_h2:"التشكيل والتطويل (مُحَمَّد ← محمد)",demo_h3:"الكتابة اللاتينية المختلفة (Mohammed / Muhammad / Mohd)",demo_h4:"أدوات النسب (بن، ابن، بنت) وأداة التعريف «آل/ال»",demo_h5:"الأسماء المركبة (عبدالله ← عبد + الله)",
+ demo_note:"في بيئة الإنتاج نجمع ذلك مع رقم الهوية الوطنية والإقامة وتاريخ الميلاد الهجري/الميلادي ومراجعة أمناء البيانات.",
+ as_eyebrow:"تقييم ذاتي مجاني",as_title:"أين يقف بنكك اليوم؟",as_lead:"قيّم كل ركيزة من 1 (أولي) إلى 5 (مُحسَّن). لا يتم إرسال أي بيانات، فالنتيجة تُحسب داخل متصفحك.",as_recs:"أولوياتك الثلاث الأولى",
+ ap_eyebrow:"كيف نعمل",ap_title:"من التقييم إلى وظيفة حوكمة فاعلة",ap_lead:"فرق يقودها خبراء كبار ودورات عمل مرنة تحقق قيمة ملموسة كل أسبوعين.",
+ acc_eyebrow:"أدوات التسريع من إيم",acc_title:"39 دليلاً جاهزاً للحوكمة",acc_lead:"أدلة عمل ومكتبات قواعد وقوالب ثنائية اللغة، إضافة إلى استوديو إيم للحوكمة: منصة عمل تعمل داخل البنك فلا تغادر البيانات بيئتكم.",
+ faq_eyebrow:"أسئلة",faq_title:"الأسئلة الشائعة",
+ ct_eyebrow:"لنتحدث عن بياناتك",ct_title:"ابدأ بتشخيص للحوكمة خلال أسبوعين",ct_lead:"نقيّم النضج ونحدد العناصر الحرجة للبيانات ونسلم خارطة طريق جاهزة للجهات الرقابية بالعربية والإنجليزية.",
+ ct_btn:"راسلنا: info@aimmconsulting.in",ct_site:"زر موقع aimmconsulting.in",
+ ft_loc:"غورغاون، الهند · نخدم دول الخليج والشرق الأوسط وشمال أفريقيا",ft_disc:"المراجع التنظيمية استرشادية وليست استشارة قانونية.",
+ reg:"الجهة الرقابية",law:"حماية البيانات",focus:"محاور التركيز",match_hi:"مطابقة مرجحة — يُرسل للدمج التلقائي أو المراجعة",match_mid:"مطابقة محتملة — يُرسل لمراجعة أمين البيانات",match_lo:"غير متطابق",key:"مفتاح المطابقة",overall:"الدرجة الإجمالية"
+}};
+var EN={reg:"Regulator",law:"Data protection",focus:"Focus areas",match_hi:"Likely match — auto-merge or review",match_mid:"Possible match — route to data steward",match_lo:"Not a match",key:"Match key",overall:"Overall"};
+document.querySelectorAll("[data-i18n],[data-i18n-html]").forEach(function(el){el.dataset.en=el.innerHTML});
+
+var lang="en";
+try{var saved=localStorage.getItem("aimm-lang");if(saved==="ar")lang="ar"}catch(e){}
+function t(k){return lang==="ar"?(T.ar[k]||EN[k]||k):(EN[k]||k)}
+function L(o){return o[lang]}
+
+/* ---------- renderers ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderStatic(){
+  $("#countries").innerHTML=COUNTRIES.map(function(c){return '<div class="card country"><h3><span class="flag" aria-hidden="true">'+c.f+'</span>'+esc(c[lang])+'</h3><dl><div><dt>'+t("reg")+'</dt><dd>'+esc(L(c.reg))+'</dd></div><div><dt>'+t("law")+'</dt><dd>'+esc(L(c.law))+'</dd></div><div><dt>'+t("focus")+'</dt><dd>'+esc(L(c.focus))+'</dd></div></dl></div>'}).join("");
+  $("#pillars").innerHTML=PILLARS.map(function(p){var x=L(p);return '<div class="pillar"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join("");
+  $("#servicesGrid").innerHTML=SERVICES.map(function(s){var x=L(s);return '<div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+s.i+'"/></svg></div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>'}).join("");
+  $("#steps").innerHTML=STEPS.map(function(s){var x=L(s);return '<div class="step"><h3>'+esc(x[0])+'</h3><p style="margin:0;font-size:.92rem">'+esc(x[1])+'</p><small>'+esc(x[2])+'</small></div>'}).join("");
+  $("#accGrid").innerHTML=ACC.map(function(g){return '<div class="card acc-group"><h3>'+esc(g[lang])+'</h3><ul class="acc-list">'+g.items.map(function(i){return '<li>'+esc(lang==="ar"?i[1]:i[0])+'</li>'}).join("")+'</ul></div>'}).join("");
+  $("#faq").innerHTML=FAQ.map(function(f){var x=L(f);return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'}).join("");
+}
+
+/* ---------- assessment ---------- */
+var scores={};PILLARS.forEach(function(p){scores[p.k]=2});
+function renderSliders(){
+  $("#sliders").innerHTML=PILLARS.map(function(p){return '<div class="slider-row"><label for="s_'+p.k+'" style="margin:0">'+esc(L(p)[0])+'</label><output id="o_'+p.k+'"></output><input type="range" min="1" max="5" step="1" id="s_'+p.k+'" value="'+scores[p.k]+'"></div>'}).join("");
+  PILLARS.forEach(function(p){var el=$("#s_"+p.k);el.addEventListener("input",function(){scores[p.k]=+el.value;updateAssessment()})});
+  updateAssessment();
+}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function updateAssessment(){
+  PILLARS.forEach(function(p){$("#o_"+p.k).textContent=scores[p.k]+" · "+LEVELS[lang][scores[p.k]-1]});
+  var vals=PILLARS.map(function(p){return scores[p.k]});
+  var avg=vals.reduce(function(a,b){return a+b},0)/vals.length;
+  $("#overall").textContent=avg.toFixed(1)+" / 5";
+  $("#overallLevel").textContent=t("overall")+": "+LEVELS[lang][Math.min(4,Math.floor(avg+1e-9)-1)];
+  var low=PILLARS.map(function(p,i){return{p:p,v:vals[i],i:i}}).sort(function(a,b){return a.v-b.v||a.i-b.i}).slice(0,3);
+  $("#recs").innerHTML=low.map(function(o){return '<li><b>'+esc(L(o.p)[0])+':</b> '+esc(RECS[o.p.k][lang])+'</li>'}).join("");
+  drawRadar(vals);
+}
+function drawRadar(vals){
+  var n=vals.length,cx=220,cy=220,R=150,ink=cssVar("--ink-2"),line=cssVar("--line"),teal=cssVar("--teal"),gold=cssVar("--gold");
+  var rtl=lang==="ar";
+  function pt(i,r){var a=-Math.PI/2+(rtl?-1:1)*2*Math.PI*i/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  var s="";
+  for(var lv=1;lv<=5;lv++){s+='<polygon points="'+vals.map(function(_,i){return pt(i,R*lv/5).join(",")}).join(" ")+'" fill="none" stroke="'+line+'" stroke-width="1"/>'}
+  vals.forEach(function(_,i){var p=pt(i,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+line+'"/>'});
+  s+='<polygon points="'+vals.map(function(_,i){return pt(i,R*3/5).join(",")}).join(" ")+'" fill="none" stroke="'+gold+'" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  s+='<polygon points="'+vals.map(function(v,i){return pt(i,R*v/5).join(",")}).join(" ")+'" fill="'+teal+'" fill-opacity=".22" stroke="'+teal+'" stroke-width="2.5" stroke-linejoin="round"/>';
+  vals.forEach(function(v,i){var p=pt(i,R*v/5);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+teal+'"/>'});
+  PILLARS.forEach(function(p,i){var q=pt(i,R+26);var anchor=Math.abs(q[0]-cx)<10?"middle":(q[0]>cx?"start":"end");
+    var label=L(p)[0];if(label.length>18)label=label.split(/ & | و/)[0];
+    s+='<text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="'+anchor+'" font-size="12" font-weight="600" fill="'+ink+'" style="font-family:inherit">'+esc(label)+'</text>'});
+  s+='<text x="'+cx+'" y="430" text-anchor="middle" font-size="11" fill="'+gold+'">- - - '+(lang==="ar"?"مستوى «مُعرَّف» المستهدف (3)":"“Defined” target (3)")+'</text>';
+  $("#radar").innerHTML=s;
+}
+
+/* ---------- Arabic name matching demo ---------- */
+var AR_MAP={"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ة":"ه","ى":"ي","ؤ":"و","ئ":"ي","ء":""};
+var AR_PART=["بن","ابن","بنت","ال","آل","ابو","ام"],LA_PART=["bin","ben","ibn","bint","al","el","ul","aal","abu","bu","umm"];
+var LA_VAR=[[/\b(mohamm?[ae]d|muhamm?[ae]d|mohamad|mhd|mohd|md)\b/g,"muhammad"],[/\b(abdall?ah|abdull?ah)\b/g,"abd allah"],[/\b(abdul|abdel|abd el|abd al|abd ul|abdal|abdol)(?!lah\b)\s*/g,"abd "],[/\babd(?=[a-z]{3,})/g,"abd "],[/\b(abdall?ah|abdull?ah)\b/g,"abd allah"],[/\ballah\b/g,"allah"],[/\b(ahmad|ahmed)\b/g,"ahmad"],[/\b(husse?in|hussain|husain)\b/g,"husayn"],[/\b(hasan|hassan)\b/g,"hasan"],[/\b(yousef|yusuf|youssef|yousif)\b/g,"yusuf"],[/\b(omar|umar)\b/g,"umar"],[/\b(khal[ei]d)\b/g,"khalid"],[/\b(fatima|fatma|fatimah)\b/g,"fatima"]];
+var TRANSLIT={"ا":"a","ب":"b","ت":"t","ث":"th","ج":"j","ح":"h","خ":"kh","د":"d","ذ":"dh","ر":"r","ز":"z","س":"s","ش":"sh","ص":"s","ض":"d","ط":"t","ظ":"z","ع":"","غ":"gh","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"y"};
+function isAr(s){return /[؀-ۿ]/.test(s)}
+function normAr(s){s=s.normalize("NFKC").replace(/[ؐ-ًؚ-ٰٟ]/g,"").replace(/ـ/g,"");s=s.replace(/[أإآٱةىؤئء]/g,function(c){return AR_MAP[c]});
+  var out=[];s.split(/[\s\-_.,]+/).forEach(function(tk){if(!tk)return;if(tk.indexOf("عبد")===0&&tk.length>3){out.push("عبد",tk.slice(3));return}out.push(tk)});return out}
+function normLa(s){s=s.normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/['`]/g,"").replace(/[\-_.,]+/g," ");
+  s=s.replace(/\b(al|el)(?!lah\b)(?=[a-z]{3,})/g,"$1 ");LA_VAR.forEach(function(v){s=s.replace(v[0],v[1])});s=s.replace(/(.)\1+/g,"$1");return s.trim().split(/\s+/).filter(Boolean)}
+/* skeleton: consonant outline used to compare Arabic vs Latin script */
+function skelLa(w){return w.replace(/^abd/,"bd").replace(/[aeiouy]/g,"").replace(/kh/g,"k").replace(/sh/g,"s").replace(/th|dh/g,"d").replace(/gh/g,"g").replace(/q/g,"k").replace(/w/g,"").replace(/(.)\1+/g,"$1")}
+function skelAr(w){var r="";for(var i=0;i<w.length;i++){var c=w[i];if(c==="ا"||c==="و"||c==="ي"||c==="ع")continue;r+=(TRANSLIT[c]||"")}return skelLa(r)}
+function keyTokens(name){var ar=isAr(name);var toks=ar?normAr(name):normLa(name);var part=ar?AR_PART:LA_PART;
+  toks=toks.filter(function(x){return part.indexOf(x)<0});
+  if(ar)toks=toks.map(function(x){return(x.indexOf("ال")===0&&x.length>4&&x!=="الله")?x.slice(2):x});
+  return{display:toks.slice().sort().join(" "),skel:toks.map(function(x){return ar?skelAr(x):skelLa(x)}).filter(Boolean)}}
+function lev(a,b){var m=a.length,n=b.length,d=[];for(var i=0;i<=m;i++){d[i]=[i]}for(var j=1;j<=n;j++)d[0][j]=j;
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function sim(a,b){var A=keyTokens(a),B=keyTokens(b);if(!A.skel.length||!B.skel.length)return{s:0,A:A,B:B};
+  var used={},tot=0;A.skel.forEach(function(x){var best=0,bi=-1;B.skel.forEach(function(y,j){if(used[j])return;var sc=1-lev(x,y)/Math.max(x.length,y.length,1);if(sc>best){best=sc;bi=j}});if(bi>=0)used[bi]=1;tot+=best});
+  var s=tot/Math.max(A.skel.length,B.skel.length);return{s:s,A:A,B:B}}
+function updateDemo(){var r=sim($("#nameA").value,$("#nameB").value);var pct=Math.round(r.s*100);
+  $("#simBar").style.width=pct+"%";var v=r.s>=.85?t("match_hi"):r.s>=.65?t("match_mid"):t("match_lo");
+  $("#verdict").textContent=pct+"% · "+v;$("#keyA").textContent=t("key")+" A: "+(r.A.display||"–");$("#keyB").textContent=t("key")+" B: "+(r.B.display||"–")}
+["#nameA","#nameB"].forEach(function(id){$(id).addEventListener("input",updateDemo)});
+
+/* ---------- language + theme ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.dataset.i18n;el.textContent=lang==="ar"&&T.ar[k]?T.ar[k]:el.dataset.en.replace(/&amp;/g,"&")});
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){var k=el.dataset.i18nHtml;el.innerHTML=lang==="ar"&&T.ar[k]?T.ar[k]:el.dataset.en});
+  $("#langBtn").textContent=lang==="ar"?"English":"العربية";
+  renderStatic();renderSliders();updateDemo();
+}
+$("#langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("aimm-lang",lang)}catch(e){}applyLang()});
+$("#themeBtn").addEventListener("click",function(){var cur=document.documentElement.dataset.theme;var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"light":"dark";updateAssessment()});
+$("#yr").textContent=new Date().getFullYear();
+
+applyLang();
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}
+else document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
+})();
+</script>
+</body>
+</html>
