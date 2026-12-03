@@ -153,9 +153,53 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- motion upgrade ---------- */
+.progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold),var(--teal));box-shadow:0 0 12px rgba(217,180,90,.55);transition:width .08s linear}
+/* animated aurora glow behind the hero */
+.hero .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero .aurora span{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.45;mix-blend-mode:screen;will-change:transform;animation:drift 20s ease-in-out infinite}
+.hero .aurora span:nth-child(1){width:420px;height:420px;top:-130px;inset-inline-start:-70px;background:radial-gradient(circle,#D9B45A,transparent 70%)}
+.hero .aurora span:nth-child(2){width:500px;height:500px;top:-60px;inset-inline-end:-90px;background:radial-gradient(circle,#3CB7B5,transparent 70%);animation-duration:25s;animation-delay:-5s}
+.hero .aurora span:nth-child(3){width:380px;height:380px;bottom:-180px;inset-inline-start:34%;background:radial-gradient(circle,#2f6bd6,transparent 70%);animation-duration:29s;animation-delay:-9s}
+.hero .wrap{position:relative;z-index:1}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(42px,30px) scale(1.14)}66%{transform:translate(-32px,22px) scale(.9)}}
+/* shimmering gold accent in the headline */
+.hero h1 em{background:linear-gradient(100deg,#D9B45A 0%,#f6ead0 46%,#D9B45A 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+/* slow-rotating hero geometry */
+.hero-pattern{animation:spin 90s linear infinite}
+html[dir="rtl"] .hero-pattern{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* stat tiles */
+.stat{transition:transform .3s ease,border-color .3s,background .3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(217,180,90,.55);background:rgba(255,255,255,.08)}
+.stat b{font-variant-numeric:tabular-nums}
+/* card / step / pillar lift */
+.card,.step,.pillar{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.card:hover,.step:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(11,31,58,.14)}
+.pillar:hover{transform:translateY(-4px)}
+.card:hover .icon{transform:scale(1.08) rotate(-3deg)}
+.btn-gold{background-image:linear-gradient(100deg,var(--gold),#d7ab52,var(--gold));background-size:200% 100%;transition:transform .15s ease,background-position .4s ease}
+.btn-gold:hover{background-position:100% 0}
+/* staggered reveal for injected grids */
+.reveal-stagger>*{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal-stagger.in>*{opacity:1;transform:none}
+.reveal-stagger.in>*:nth-child(2){transition-delay:.06s}
+.reveal-stagger.in>*:nth-child(3){transition-delay:.12s}
+.reveal-stagger.in>*:nth-child(4){transition-delay:.18s}
+.reveal-stagger.in>*:nth-child(5){transition-delay:.24s}
+.reveal-stagger.in>*:nth-child(n+6){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  .hero .aurora span,.hero h1 em,.hero-pattern{animation:none}
+  .hero h1 em{-webkit-text-fill-color:#D9B45A}
+  .reveal-stagger>*{opacity:1;transform:none;transition:none}
+  .card:hover,.step:hover,.pillar:hover,.stat:hover,.card:hover .icon{transform:none}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -180,6 +224,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <svg class="hero-pattern" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#D9B45A" stroke-width="1.2"><path d="M100 10 126 74 190 100 126 126 100 190 74 126 10 100 74 74Z"/><path d="M100 40 117 83 160 100 117 117 100 160 83 117 40 100 83 83Z"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="30"/></g></svg>
   <div class="wrap">
     <span class="eyebrow" data-i18n="hero_eyebrow">AIMM Consulting · Banking &amp; Financial Services</span>
@@ -189,10 +234,10 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a class="btn btn-gold" href="#assessment" data-i18n="cta_assess">Take the 2-minute maturity check</a>
       <a class="btn btn-ghost" href="#contact" data-i18n="cta_talk">Talk to a senior consultant</a>
     </div>
-    <div class="stats">
-      <div class="stat"><b>8</b><span data-i18n="stat1">Arab banking jurisdictions covered</span></div>
-      <div class="stat"><b>14</b><span data-i18n="stat2">BCBS 239 principles mapped to controls</span></div>
-      <div class="stat"><b>39</b><span data-i18n="stat3">Ready-made governance accelerators</span></div>
+    <div class="stats reveal-stagger">
+      <div class="stat"><b data-count="8">8</b><span data-i18n="stat1">Arab banking jurisdictions covered</span></div>
+      <div class="stat"><b data-count="14">14</b><span data-i18n="stat2">BCBS 239 principles mapped to controls</span></div>
+      <div class="stat"><b data-count="39">39</b><span data-i18n="stat3">Ready-made governance accelerators</span></div>
       <div class="stat"><b>AR · EN</b><span data-i18n="stat4">Bilingual by design, from glossary to dashboards</span></div>
     </div>
   </div>
@@ -223,7 +268,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2 data-i18n="reg_title">One governance framework, eight regulators</h2>
       <p data-i18n="reg_lead">We map every control to the local central bank and data-protection regime, so group banks operate one framework with country overlays.</p>
     </div>
-    <div class="grid g4" id="countries"></div>
+    <div class="grid g4 reveal-stagger" id="countries"></div>
     <p class="note" data-i18n="reg_note">Summary for orientation only. Regulations change — every engagement confirms the current version with the regulator and the bank's legal counsel.</p>
   </div>
 </section>
@@ -236,7 +281,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2 data-i18n="fw_title">Ten pillars, aligned to DAMA-DMBOK and BCBS 239</h2>
       <p data-i18n="fw_lead">Each pillar has a policy, an owner, measurable controls and evidence your auditors and supervisors can test.</p>
     </div>
-    <div class="pillars" id="pillars"></div>
+    <div class="pillars reveal-stagger" id="pillars"></div>
   </div>
 </section>
 
@@ -247,7 +292,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <span class="eyebrow" data-i18n="svc_eyebrow">What we deliver</span>
       <h2 data-i18n="svc_title">Services built for banks</h2>
     </div>
-    <div class="grid g3" id="servicesGrid"></div>
+    <div class="grid g3 reveal-stagger" id="servicesGrid"></div>
   </div>
 </section>
 
@@ -320,7 +365,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2 data-i18n="ap_title">From assessment to an operating governance function</h2>
       <p data-i18n="ap_lead">Senior-led, agile sprints with visible value every two weeks — the same delivery model AIMM uses across MDM and data quality programmes.</p>
     </div>
-    <div class="steps" id="steps"></div>
+    <div class="steps reveal-stagger" id="steps"></div>
   </div>
 </section>
 
@@ -332,7 +377,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2 data-i18n="acc_title">39 ready-made governance playbooks</h2>
       <p data-i18n="acc_lead">Playbooks, rule libraries, bilingual templates and the AIMM Governance Studio — a browser-based workbench that runs inside the bank, so data never leaves your environment.</p>
     </div>
-    <div class="grid g4" id="accGrid"></div>
+    <div class="grid g4 reveal-stagger" id="accGrid"></div>
   </div>
 </section>
 
@@ -564,8 +609,28 @@ $("#themeBtn").addEventListener("click",function(){var cur=document.documentElem
 $("#yr").textContent=new Date().getFullYear();
 
 applyLang();
-if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}
-else document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
+
+/* ---------- motion: reveal, counters, scroll progress ---------- */
+var reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){var target=parseInt(el.getAttribute("data-count"),10);if(isNaN(target))return;
+  if(reduceMotion){el.textContent=target;return}
+  var start=null,dur=1200;el.textContent="0";
+  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step)}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(e.target)})},{threshold:.12});
+  document.querySelectorAll(".reveal,.reveal-stagger").forEach(function(el){io.observe(el)});
+}else{
+  document.querySelectorAll(".reveal,.reveal-stagger").forEach(function(el){el.classList.add("in")});
+  document.querySelectorAll("[data-count]").forEach(function(el){el.textContent=el.getAttribute("data-count")});
+}
+/* thin scroll-progress bar */
+var prog=$("#prog");
+function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
