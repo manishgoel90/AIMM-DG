@@ -148,6 +148,16 @@ details p{margin:10px 0 0}
 /* cta */
 .cta{background:linear-gradient(135deg,#0B1F3A,#0d3a4a);color:#EEF2F8;border-radius:24px;padding:44px 28px;text-align:center}
 .cta p{color:#C3CCDB;max-width:620px;margin:0 auto 22px}
+.lead{max-width:540px;margin:0 auto 16px}
+.lead-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lead-row input{flex:1 1 240px;min-width:0;padding:.8em 1.05em;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.96);color:#0B1F3A;font:inherit}
+.lead-row input::placeholder{color:#8798ad}
+.lead-row input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.lead-row input.invalid{outline:2px solid #ff9f8c;border-color:#ff9f8c}
+.lead-row .btn{flex:0 0 auto}
+.lead-msg{min-height:1.25em;margin:.65em 0 0;font-size:.9rem;font-weight:600}
+.lead-msg.err{color:#ffd0c4}
+.lead-msg.ok{color:#bfe9d2}
 footer{padding:36px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -399,8 +409,15 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
       <span class="eyebrow" data-i18n="ct_eyebrow">Let's talk about your data</span>
       <h2 data-i18n="ct_title">Start with a two-week governance diagnostic</h2>
       <p data-i18n="ct_lead">We assess maturity, identify your critical data elements and deliver a regulator-ready roadmap — in English and Arabic.</p>
+      <form id="leadForm" class="lead" novalidate>
+        <div class="lead-row">
+          <input type="email" id="leadEmail" name="email" autocomplete="email" maxlength="254" spellcheck="false" placeholder="name@yourbank.com" aria-label="Work email" required>
+          <button type="submit" class="btn btn-gold" id="leadBtn" data-i18n="lead_btn">Request the diagnostic</button>
+        </div>
+        <p class="lead-msg" id="leadMsg" aria-live="polite"></p>
+      </form>
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-        <a class="btn btn-gold" href="mailto:info@aimmconsulting.in?subject=Bank%20Data%20Governance%20Diagnostic" data-i18n="ct_btn">Email info@aimmconsulting.in</a>
+        <a class="btn btn-ghost" href="mailto:info@aimmconsulting.in?subject=Bank%20Data%20Governance%20Diagnostic" data-i18n="ct_btn">Email info@aimmconsulting.in</a>
         <a class="btn btn-ghost" href="https://aimmconsulting.in" target="_blank" rel="noopener" data-i18n="ct_site">Visit aimmconsulting.in</a>
       </div>
     </div>
@@ -512,10 +529,11 @@ var T={ar:{
  faq_eyebrow:"أسئلة",faq_title:"الأسئلة الشائعة",
  ct_eyebrow:"لنتحدث عن بياناتك",ct_title:"ابدأ بتشخيص للحوكمة خلال أسبوعين",ct_lead:"نقيّم النضج ونحدد العناصر الحرجة للبيانات ونسلم خارطة طريق جاهزة للجهات الرقابية بالعربية والإنجليزية.",
  ct_btn:"راسلنا: info@aimmconsulting.in",ct_site:"زر موقع aimmconsulting.in",
+ lead_btn:"اطلب التشخيص",lead_err:"يرجى إدخال بريد إلكتروني صحيح.",lead_ok:"جارٍ فتح بريدك الإلكتروني…",
  ft_loc:"غورغاون، الهند · نخدم دول الخليج والشرق الأوسط وشمال أفريقيا",ft_disc:"المراجع التنظيمية استرشادية وليست استشارة قانونية.",
  reg:"الجهة الرقابية",law:"حماية البيانات",focus:"محاور التركيز",match_hi:"مطابقة مرجحة — يُرسل للدمج التلقائي أو المراجعة",match_mid:"مطابقة محتملة — يُرسل لمراجعة أمين البيانات",match_lo:"غير متطابق",key:"مفتاح المطابقة",overall:"الدرجة الإجمالية"
 }};
-var EN={reg:"Regulator",law:"Data protection",focus:"Focus areas",match_hi:"Likely match — auto-merge or review",match_mid:"Possible match — route to data steward",match_lo:"Not a match",key:"Match key",overall:"Overall"};
+var EN={reg:"Regulator",law:"Data protection",focus:"Focus areas",match_hi:"Likely match — auto-merge or review",match_mid:"Possible match — route to data steward",match_lo:"Not a match",key:"Match key",overall:"Overall",lead_btn:"Request the diagnostic",lead_err:"Please enter a valid work email.",lead_ok:"Opening your email…"};
 document.querySelectorAll("[data-i18n],[data-i18n-html]").forEach(function(el){el.dataset.en=el.innerHTML});
 
 var lang="en";
@@ -607,6 +625,25 @@ function applyLang(){
 $("#langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("aimm-lang",lang)}catch(e){}applyLang()});
 $("#themeBtn").addEventListener("click",function(){var cur=document.documentElement.dataset.theme;var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"light":"dark";updateAssessment()});
 $("#yr").textContent=new Date().getFullYear();
+
+/* ---------- contact lead form: email validation + mailto ---------- */
+var LEAD_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var leadForm=$("#leadForm"),leadEmail=$("#leadEmail"),leadMsg=$("#leadMsg");
+function validLead(v){return !!v&&v.length<=254&&v.indexOf("..")<0&&LEAD_RE.test(v)}
+if(leadForm){
+  leadForm.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var v=leadEmail.value.trim();
+    if(!validLead(v)){
+      leadEmail.classList.add("invalid");leadMsg.className="lead-msg err";leadMsg.textContent=t("lead_err");leadEmail.focus();return;
+    }
+    leadEmail.classList.remove("invalid");leadMsg.className="lead-msg ok";leadMsg.textContent=t("lead_ok");
+    var subj=encodeURIComponent("Bank Data Governance Diagnostic");
+    var body=encodeURIComponent((lang==="ar"?"بريدي الإلكتروني للعمل: ":"My work email: ")+v+"\n\n"+(lang==="ar"?"يرجى التواصل معي بخصوص تشخيص حوكمة البيانات لمدة أسبوعين.":"Please get in touch about a two-week data governance diagnostic."));
+    window.location.href="mailto:info@aimmconsulting.in?subject="+subj+"&body="+body;
+  });
+  leadEmail.addEventListener("input",function(){leadEmail.classList.remove("invalid");if(leadMsg.textContent){leadMsg.textContent="";leadMsg.className="lead-msg"}});
+}
 
 applyLang();
 
