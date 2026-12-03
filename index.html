@@ -77,6 +77,9 @@ header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .hero h1 em{font-style:normal;color:#D9B45A}
 .hero .lead{font-size:clamp(1.02rem,1.6vw,1.22rem);max-width:720px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-dl{display:inline-flex;align-items:center;gap:.5em;margin-top:18px;color:#D9B45A;font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,gap .2s}
+.hero-dl svg{flex:0 0 auto}
+.hero-dl:hover{border-bottom-color:#D9B45A;gap:.75em}
 .hero-pattern{position:absolute;inset:auto -80px -120px auto;width:520px;opacity:.12;pointer-events:none}
 html[dir="rtl"] .hero-pattern{inset:auto auto -120px -80px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:52px}
@@ -269,6 +272,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
       <a class="btn btn-gold" href="#assessment" data-i18n="cta_assess">Take the 2-minute maturity check</a>
       <a class="btn btn-ghost" href="#contact" data-i18n="cta_talk">Talk to a senior consultant</a>
     </div>
+    <a class="hero-dl" href="#resource"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span data-i18n="hero_dl">Free: GCC data governance readiness checklist (EN/AR PDF)</span></a>
     <div class="stats reveal-stagger">
       <div class="stat"><b data-count="8">8</b><span data-i18n="stat1">Arab banking jurisdictions covered</span></div>
       <div class="stat"><b data-count="14">14</b><span data-i18n="stat2">BCBS 239 principles mapped to controls</span></div>
@@ -572,7 +576,7 @@ var T={ar:{
  brand_sub:"حوكمة البيانات المصرفية",nav_reg:"التنظيم",nav_fw:"الإطار",nav_svc:"الخدمات",nav_assess:"التقييم الذاتي",nav_app:"المنهجية",
  hero_eyebrow:"إيم للاستشارات · القطاع المصرفي والخدمات المالية",hero_title:"حوكمة بيانات بمعايير مصرفية <em>للعالم العربي</em>",
  hero_lead:"نساعد البنوك في السعودية والإمارات وقطر والبحرين والكويت وعُمان ومصر والأردن على تحويل البيانات إلى أصل موثوق ومنظم، جاهز للرقابة المصرفية وقوانين الخصوصية والذكاء الاصطناعي.",
- cta_assess:"قيّم نضج بنكك خلال دقيقتين",cta_talk:"تحدث مع مستشار أول",
+ cta_assess:"قيّم نضج بنكك خلال دقيقتين",cta_talk:"تحدث مع مستشار أول",hero_dl:"مجاناً: قائمة جاهزية حوكمة البيانات لبنوك الخليج (PDF عربي/إنجليزي)",
  stat1:"ولايات مصرفية عربية نغطيها",stat2:"مبدأً من مبادئ بازل 239 مرتبطة بالضوابط",stat3:"أداة تسريع جاهزة للحوكمة",stat4:"ثنائية اللغة من المسرد حتى لوحات المعلومات",
  ch_eyebrow:"لماذا تلجأ إلينا البنوك",ch_title:"مشكلات البيانات في البنوك هي مشكلات رقابية",ch_lead:"لم يعد المشرفون يسألون عن الرقم فقط، بل عن كيفية إنتاجه. هذه هي الضغوط الأربعة التي نراها في كل بنك عربي.",
  ch1_t:"تدقيق رقابي متزايد",ch1_d:"تتطلب مبادئ تجميع بيانات المخاطر (بازل 239) والمعيار الدولي 9 والتقارير الاحترازية بيانات قابلة للتتبع ومُسوّاة ومعتمدة.",
