@@ -158,6 +158,31 @@ details p{margin:10px 0 0}
 .lead-msg{min-height:1.25em;margin:.65em 0 0;font-size:.9rem;font-weight:600}
 .lead-msg.err{color:#ffd0c4}
 .lead-msg.ok{color:#bfe9d2}
+/* lead magnet / resource */
+.resource{display:grid;gap:26px;grid-template-columns:1fr;align-items:center;background:linear-gradient(135deg,#0B1F3A,#0d3a4a);color:#EEF2F8;border-radius:24px;padding:30px 24px;overflow:hidden}
+@media(min-width:820px){.resource{grid-template-columns:.78fr 1.22fr;padding:40px}}
+.resource .eyebrow{color:var(--gold)}
+.resource h2{color:#fff;margin-bottom:.4em}
+.resource p{color:#C3CCDB;margin:0 0 14px}
+.resource .recs{color:#C7D2E2;margin:0 0 4px;padding-inline-start:1.1em}
+.resource .recs li{margin-bottom:5px}
+.resource .recs li::marker{color:var(--gold)}
+.resource .lead{max-width:none;margin:16px 0 0}
+.resource .lead-row{justify-content:flex-start}
+.resource-art{display:flex;justify-content:center}
+.doc{background:#fff;color:#0B1F3A;width:210px;border-radius:12px;padding:16px 15px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-3deg);transition:transform .3s ease}
+.resource:hover .doc{transform:rotate(0)}
+.doc-top{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.doc-top svg{width:20px;height:20px}
+.doc-top b{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:#6B778C}
+.doc h4{margin:0 0 3px;font-size:.84rem;line-height:1.25;color:#0B1F3A}
+.doc .bar{height:4px;width:54px;background:var(--gold);border-radius:2px;margin:7px 0 11px}
+.doc-check{display:flex;align-items:center;gap:7px;margin:7px 0}
+.doc-check i{flex:0 0 auto;width:11px;height:11px;border:1.5px solid #B8902F;border-radius:2px}
+.doc-check em{height:7px;border-radius:2px;background:#E6ECF4;flex:1}
+.doc-check:nth-child(odd) em{width:80%;flex:none}
+@media (prefers-reduced-motion:reduce){.doc{transform:none}}
+html[dir="rtl"] .doc{transform:rotate(3deg)}
 footer{padding:36px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -391,6 +416,44 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
   </div>
 </section>
 
+<!-- LEAD MAGNET -->
+<section id="resource">
+  <div class="wrap">
+    <div class="resource reveal">
+      <div class="resource-art">
+        <div class="doc" aria-hidden="true">
+          <div class="doc-top"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B1F3A"/><path d="M18 46 32 16l14 30M23 36h18" stroke="#C8A24A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>AIMM</b></div>
+          <h4 data-i18n="res_title">GCC Bank Data Governance Readiness Checklist</h4>
+          <div class="bar"></div>
+          <div class="doc-check"><i></i><em></em></div>
+          <div class="doc-check"><i></i><em></em></div>
+          <div class="doc-check"><i></i><em></em></div>
+          <div class="doc-check"><i></i><em></em></div>
+          <div class="doc-check"><i></i><em></em></div>
+        </div>
+      </div>
+      <div class="resource-body">
+        <span class="eyebrow" data-i18n="res_eyebrow">Free resource</span>
+        <h2 data-i18n="res_title">GCC Bank Data Governance Readiness Checklist</h2>
+        <p data-i18n="res_lead">A practical 10-pillar self-check your CDO office can run in an afternoon — bilingual (English/Arabic), aligned to BCBS 239 and GCC data-protection law.</p>
+        <ul class="recs">
+          <li data-i18n="res_b1">10 governance pillars · 20 concrete checkpoints</li>
+          <li data-i18n="res_b2">Bilingual English / Arabic, print-ready PDF</li>
+          <li data-i18n="res_b3">A simple maturity score your Board will understand</li>
+        </ul>
+        <form id="dlForm" class="lead" novalidate>
+          <div class="lead-row">
+            <input type="email" id="dlEmail" name="email" autocomplete="email" maxlength="254" spellcheck="false" placeholder="name@yourbank.com" aria-label="Work email" required>
+            <button type="submit" class="btn btn-gold" id="dlBtn" data-i18n="res_btn">Get the checklist</button>
+          </div>
+          <input type="text" id="dlHp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <p class="lead-msg" id="dlMsg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section>
   <div class="wrap" style="max-width:860px">
@@ -414,6 +477,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
           <input type="email" id="leadEmail" name="email" autocomplete="email" maxlength="254" spellcheck="false" placeholder="name@yourbank.com" aria-label="Work email" required>
           <button type="submit" class="btn btn-gold" id="leadBtn" data-i18n="lead_btn">Request the diagnostic</button>
         </div>
+        <input type="text" id="leadHp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="lead-msg" id="leadMsg" aria-live="polite"></p>
       </form>
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
@@ -530,10 +594,14 @@ var T={ar:{
  ct_eyebrow:"لنتحدث عن بياناتك",ct_title:"ابدأ بتشخيص للحوكمة خلال أسبوعين",ct_lead:"نقيّم النضج ونحدد العناصر الحرجة للبيانات ونسلم خارطة طريق جاهزة للجهات الرقابية بالعربية والإنجليزية.",
  ct_btn:"راسلنا: info@aimmconsulting.in",ct_site:"زر موقع aimmconsulting.in",
  lead_btn:"اطلب التشخيص",lead_err:"يرجى إدخال بريد إلكتروني صحيح.",lead_ok:"جارٍ فتح بريدك الإلكتروني…",
+ lead_sending:"جارٍ الإرسال…",lead_success:"شكراً لك — سنتواصل معك خلال يوم عمل واحد.",lead_fail:"تعذّر الإرسال — يتم فتح بريدك بدلاً من ذلك…",
+ res_eyebrow:"مورد مجاني",res_title:"قائمة جاهزية حوكمة البيانات لبنوك الخليج",res_lead:"تقييم ذاتي عملي من عشر ركائز يمكن لمكتب رئيس البيانات إنجازه خلال وقت قصير — ثنائي اللغة (عربي/إنجليزي)، ومتوافق مع مبادئ بازل 239 وقوانين حماية البيانات الخليجية.",
+ res_b1:"عشر ركائز للحوكمة · 20 نقطة تحقق عملية",res_b2:"ملف PDF ثنائي اللغة (عربي/إنجليزي) جاهز للطباعة",res_b3:"درجة نضج مبسطة يفهمها مجلس الإدارة",
+ res_btn:"احصل على القائمة",res_ok:"جارٍ التنزيل… تحقق من مجلد التنزيلات.",
  ft_loc:"غورغاون، الهند · نخدم دول الخليج والشرق الأوسط وشمال أفريقيا",ft_disc:"المراجع التنظيمية استرشادية وليست استشارة قانونية.",
  reg:"الجهة الرقابية",law:"حماية البيانات",focus:"محاور التركيز",match_hi:"مطابقة مرجحة — يُرسل للدمج التلقائي أو المراجعة",match_mid:"مطابقة محتملة — يُرسل لمراجعة أمين البيانات",match_lo:"غير متطابق",key:"مفتاح المطابقة",overall:"الدرجة الإجمالية"
 }};
-var EN={reg:"Regulator",law:"Data protection",focus:"Focus areas",match_hi:"Likely match — auto-merge or review",match_mid:"Possible match — route to data steward",match_lo:"Not a match",key:"Match key",overall:"Overall",lead_btn:"Request the diagnostic",lead_err:"Please enter a valid work email.",lead_ok:"Opening your email…"};
+var EN={reg:"Regulator",law:"Data protection",focus:"Focus areas",match_hi:"Likely match — auto-merge or review",match_mid:"Possible match — route to data steward",match_lo:"Not a match",key:"Match key",overall:"Overall",lead_btn:"Request the diagnostic",lead_err:"Please enter a valid work email.",lead_ok:"Opening your email…",lead_sending:"Sending…",lead_success:"Thank you — we'll be in touch within one business day.",lead_fail:"Couldn't send — opening your email instead…",res_eyebrow:"Free resource",res_title:"GCC Bank Data Governance Readiness Checklist",res_lead:"A practical 10-pillar self-check your CDO office can run in an afternoon — bilingual (English/Arabic), aligned to BCBS 239 and GCC data-protection law.",res_b1:"10 governance pillars · 20 concrete checkpoints",res_b2:"Bilingual English / Arabic, print-ready PDF",res_b3:"A simple maturity score your Board will understand",res_btn:"Get the checklist",res_ok:"Downloading… check your Downloads folder."};
 document.querySelectorAll("[data-i18n],[data-i18n-html]").forEach(function(el){el.dataset.en=el.innerHTML});
 
 var lang="en";
@@ -626,23 +694,61 @@ $("#langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try
 $("#themeBtn").addEventListener("click",function(){var cur=document.documentElement.dataset.theme;var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"light":"dark";updateAssessment()});
 $("#yr").textContent=new Date().getFullYear();
 
-/* ---------- contact lead form: email validation + mailto ---------- */
+/* ---------- contact lead form: email validation + capture ---------- */
+/* Formspree endpoint. When empty, the form falls back to opening a mailto. */
+var LEAD_ENDPOINT="";
 var LEAD_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-var leadForm=$("#leadForm"),leadEmail=$("#leadEmail"),leadMsg=$("#leadMsg");
+var leadForm=$("#leadForm"),leadEmail=$("#leadEmail"),leadMsg=$("#leadMsg"),leadBtn=$("#leadBtn"),leadHp=$("#leadHp");
 function validLead(v){return !!v&&v.length<=254&&v.indexOf("..")<0&&LEAD_RE.test(v)}
+function leadMailto(v){
+  var subj=encodeURIComponent("Bank Data Governance Diagnostic");
+  var body=encodeURIComponent((lang==="ar"?"بريدي الإلكتروني للعمل: ":"My work email: ")+v+"\n\n"+(lang==="ar"?"يرجى التواصل معي بخصوص تشخيص حوكمة البيانات لمدة أسبوعين.":"Please get in touch about a two-week data governance diagnostic."));
+  window.location.href="mailto:info@aimmconsulting.in?subject="+subj+"&body="+body;
+}
 if(leadForm){
   leadForm.addEventListener("submit",function(ev){
     ev.preventDefault();
+    if(leadHp&&leadHp.value)return; /* honeypot: silently drop bots */
     var v=leadEmail.value.trim();
     if(!validLead(v)){
       leadEmail.classList.add("invalid");leadMsg.className="lead-msg err";leadMsg.textContent=t("lead_err");leadEmail.focus();return;
     }
-    leadEmail.classList.remove("invalid");leadMsg.className="lead-msg ok";leadMsg.textContent=t("lead_ok");
-    var subj=encodeURIComponent("Bank Data Governance Diagnostic");
-    var body=encodeURIComponent((lang==="ar"?"بريدي الإلكتروني للعمل: ":"My work email: ")+v+"\n\n"+(lang==="ar"?"يرجى التواصل معي بخصوص تشخيص حوكمة البيانات لمدة أسبوعين.":"Please get in touch about a two-week data governance diagnostic."));
-    window.location.href="mailto:info@aimmconsulting.in?subject="+subj+"&body="+body;
+    leadEmail.classList.remove("invalid");
+    if(!LEAD_ENDPOINT){ leadMsg.className="lead-msg ok";leadMsg.textContent=t("lead_ok");leadMailto(v);return; }
+    var orig=leadBtn.textContent;
+    leadBtn.disabled=true;leadBtn.textContent=t("lead_sending");leadMsg.className="lead-msg";leadMsg.textContent="";
+    fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
+      body:JSON.stringify({email:v,_subject:"New diagnostic lead — AIMM website",language:lang,source:"governance.aimmconsulting.in"})})
+    .then(function(r){ if(!r.ok)throw 0; leadForm.reset(); leadMsg.className="lead-msg ok"; leadMsg.textContent=t("lead_success"); })
+    .catch(function(){ leadMsg.className="lead-msg err"; leadMsg.textContent=t("lead_fail"); leadMailto(v); })
+    .then(function(){ leadBtn.disabled=false; leadBtn.textContent=orig; });
   });
   leadEmail.addEventListener("input",function(){leadEmail.classList.remove("invalid");if(leadMsg.textContent){leadMsg.textContent="";leadMsg.className="lead-msg"}});
+}
+
+/* best-effort lead capture (no-op until LEAD_ENDPOINT is set) */
+function captureLead(email,note){
+  if(!LEAD_ENDPOINT)return;
+  try{fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
+    body:JSON.stringify({email:email,_subject:note,language:lang,source:"governance.aimmconsulting.in"})}).catch(function(){})}catch(e){}
+}
+
+/* ---------- lead magnet: email-gated checklist download ---------- */
+var CHECKLIST_URL="aimm-gcc-data-governance-checklist.pdf";
+var dlForm=$("#dlForm"),dlEmail=$("#dlEmail"),dlMsg=$("#dlMsg"),dlHp=$("#dlHp");
+if(dlForm){
+  dlForm.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    if(dlHp&&dlHp.value)return;
+    var v=dlEmail.value.trim();
+    if(!validLead(v)){ dlEmail.classList.add("invalid");dlMsg.className="lead-msg err";dlMsg.textContent=t("lead_err");dlEmail.focus();return; }
+    dlEmail.classList.remove("invalid");
+    captureLead(v,"Checklist download — AIMM website");
+    var a=document.createElement("a");a.href=CHECKLIST_URL;a.download="AIMM-GCC-Data-Governance-Checklist.pdf";a.rel="noopener";
+    document.body.appendChild(a);a.click();a.remove();
+    dlMsg.className="lead-msg ok";dlMsg.textContent=t("res_ok");dlForm.reset();
+  });
+  dlEmail.addEventListener("input",function(){dlEmail.classList.remove("invalid");if(dlMsg.textContent){dlMsg.textContent="";dlMsg.className="lead-msg"}});
 }
 
 applyLang();
