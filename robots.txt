@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://governance.aimmconsulting.in/sitemap.xml
