@@ -269,6 +269,43 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
   .reveal-stagger>*{opacity:1;transform:none;transition:none}
   .card:hover,.step:hover,.pillar:hover,.stat:hover,.card:hover .icon{transform:none}
 }
+/* ---------- Aimee assistant ---------- */
+.ai-fab{position:fixed;inset-block-end:20px;inset-inline-end:20px;z-index:60;display:flex;align-items:center;gap:9px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#0B1F3A,#1b2a6b);color:#fff;border-radius:999px;padding:11px 18px 11px 12px;font:inherit;font-weight:700;font-size:.92rem;
+  box-shadow:0 10px 30px rgba(11,31,58,.30);transition:transform .15s,box-shadow .15s}
+.ai-fab:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(11,31,58,.38)}
+.ai-fab svg{width:30px;height:30px;flex:none}
+.ai-fab .ai-live{width:8px;height:8px;border-radius:50%;background:#49d17f;box-shadow:0 0 0 3px rgba(73,209,127,.22)}
+.ai-panel{position:fixed;inset-block-end:20px;inset-inline-end:20px;z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 40px));
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 64px rgba(11,31,58,.34);display:none;flex-direction:column;overflow:hidden}
+.ai-panel.open{display:flex;animation:aiIn .22s ease}
+@keyframes aiIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.ai-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:linear-gradient(135deg,#0B1F3A,#1b2a6b);color:#fff}
+.ai-head svg{width:38px;height:38px;flex:none}
+.ai-head b{font-size:1rem;display:block;line-height:1.15}
+.ai-head small{font-size:.73rem;color:#C3CCDB;font-weight:500}
+.ai-head .ai-x{margin-inline-start:auto;background:rgba(255,255,255,.14);border:none;color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:1.2rem;line-height:1;display:grid;place-items:center}
+.ai-body{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.ai-msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere}
+.ai-msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-end-start-radius:4px;color:var(--ink)}
+.ai-msg.me{align-self:flex-end;background:linear-gradient(135deg,#0B1F3A,#1b2a6b);color:#fff;border-end-end-radius:4px}
+.ai-msg a{color:var(--teal);font-weight:600}
+.ai-msg.me a{color:#D9B45A}
+.ai-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.ai-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:aiBlink 1.1s infinite ease-in-out}
+.ai-typing i:nth-child(2){animation-delay:.18s}.ai-typing i:nth-child(3){animation-delay:.36s}
+@keyframes aiBlink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.ai-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 15px 10px;background:var(--bg)}
+.ai-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 12px;font:inherit;font-size:.79rem;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s}
+.ai-chip:hover{border-color:var(--gold);color:var(--ink)}
+.ai-foot{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line);background:var(--surface)}
+.ai-foot input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 15px;font:inherit;font-size:.9rem}
+.ai-foot input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.ai-foot button{border:none;cursor:pointer;background:linear-gradient(180deg,#E7C66B,#B8902F);color:#0B1F3A;border-radius:999px;width:42px;height:42px;flex:none;display:grid;place-items:center}
+.ai-foot button svg{width:18px;height:18px}
+.ai-note{font-size:.67rem;color:var(--muted);text-align:center;padding:0 12px 9px;background:var(--surface)}
+@media (prefers-reduced-motion:reduce){.ai-panel.open{animation:none}.ai-fab{transition:none}.ai-typing i{animation:none}}
+@media (max-width:460px){.ai-fab .ai-label{display:none}.ai-fab{padding:12px}}
 </style>
 </head>
 <body>
@@ -901,6 +938,145 @@ if("IntersectionObserver" in window){
 var prog=$("#prog");
 function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%"}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+<script>
+/* ========== Aimee — AIMM's in-browser data-governance guide ==========
+   100% client-side. No network calls, no data leaves the browser.
+   Answers common DG questions; routes advanced ones to info@aimmconsulting.in. */
+(function(){
+  var MAIL="info@aimmconsulting.in";
+  var MARK='<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#E7C66B" stroke-width="1.8" opacity=".6" stroke-linejoin="round"><rect x="17" y="17" width="30" height="30"/><rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)"/></g><path d="M22 46 32 19 42 46" fill="none" stroke="#E7C66B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 36.5h11" fill="none" stroke="#E7C66B" stroke-width="5" stroke-linecap="round"/></svg>';
+  var SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>';
+  var m='<a href="mailto:'+MAIL+'">'+MAIL+'</a>';
+  // knowledge base — checked in order; first keyword hit wins
+  var KB=[
+   {k:["hi","hello","hey","salam","salaam","مرحب","السلام","اهلا","أهلا","هاي"],
+    en:"Hello! I'm Aimee, AIMM's data-governance guide. Ask me about BCBS 239, PDPL, NDMO, data quality, Arabic customer MDM, AI governance — or how we help banks.",
+    ar:"مرحباً! أنا Aimee، مرشدتك في حوكمة البيانات من AIMM. اسألني عن BCBS 239 وحماية البيانات (PDPL) وNDMO وجودة البيانات ومطابقة الأسماء العربية وحوكمة الذكاء الاصطناعي — أو كيف نساعد البنوك."},
+   {k:["who are you","what are you","your name","are you a bot","are you human","aimee","من انت","من أنت","ما انت","اسمك"],
+    en:"I'm Aimee — AIMM Consulting's assistant for bank data governance. I answer common questions on frameworks, data quality and our services. For anything bank-specific or advanced, I'll point you to our senior consultants.",
+    ar:"أنا Aimee — مساعِدة AIMM لحوكمة بيانات البنوك. أجيب عن الأسئلة الشائعة حول الأطر وجودة البيانات وخدماتنا. وللأسئلة المتقدمة أو الخاصة ببنكك، أحيلك إلى كبار مستشارينا."},
+   {k:["thank","thanks","shukran","appreciate","شكر","مشكور"],
+    en:"You're welcome! For anything bank-specific, our team is at "+m+". 😊",
+    ar:"على الرحب والسعة! ولأي أمر خاص ببنكك، فريقنا على "+m+". 😊"},
+   {k:["bye","goodbye","see you","مع السلامة","وداع","اللقاء"],
+    en:"Thanks for stopping by! Reach us anytime at "+m+".",
+    ar:"شكراً لزيارتك! تواصل معنا في أي وقت على "+m+"."},
+   {k:["bcbs","239","rdarr","risk data aggregation","risk data","تجميع بيانات المخاطر","بيانات المخاطر"],
+    en:"BCBS 239 sets 14 principles for risk data aggregation and reporting — accuracy, completeness, timeliness and adaptability. We assess all 14 and build a prioritised remediation roadmap. Try our free <a href='#assessment'>maturity check</a>.",
+    ar:"يضع BCBS 239 أربعة عشر مبدأً لتجميع بيانات المخاطر وإعداد تقاريرها — الدقة والاكتمال والتوقيت والقدرة على التكيّف. نقيّمها جميعاً ونبني خارطة طريق للمعالجة. جرّب <a href='#assessment'>التقييم الذاتي</a> المجاني."},
+   {k:["pdpl","privacy","personal data","gdpr","data protection","خصوصية","البيانات الشخصية","حماية البيانات"],
+    en:"The GCC's Personal Data Protection Laws (KSA, UAE, Qatar, Bahrain, Oman, Egypt, Jordan) govern consent, records of processing, cross-border transfers and data-subject rights. We assess your gaps and build the privacy programme. Regulations change — we confirm the current version with the regulator and legal counsel each engagement.",
+    ar:"تنظّم قوانين حماية البيانات الشخصية في الخليج (السعودية والإمارات وقطر والبحرين وعُمان ومصر والأردن) الموافقة وسجل المعالجة والنقل عبر الحدود وحقوق أصحاب البيانات. نقيّم فجواتك ونبني برنامج الخصوصية. تتغيّر الأنظمة — ونؤكد الإصدار الساري مع الجهة الرقابية والمستشار القانوني في كل مشروع."},
+   {k:["ndmo","sdaia","sama","saudi","ksa","nca","سدايا","ساما","السعودية","الوطنية للبيانات"],
+    en:"In Saudi Arabia, NDMO (under SDAIA) sets the national Data Management & Personal Data Protection standards, alongside SAMA's supervisory expectations and national data classification. We assess against the NDMO domains and assemble your evidence pack.",
+    ar:"في السعودية، يضع مكتب إدارة البيانات الوطنية (NDMO) التابع لسدايا معايير إدارة البيانات وحماية البيانات الشخصية، إلى جانب توقعات ساما والتصنيف الوطني للبيانات. نقيّم مقابل مجالات NDMO ونجهّز حزمة الأدلة."},
+   {k:["ifrs 9","ifrs9","ecl","expected credit","provision","staging","sicr","الخسائر الائتمانية","المعيار التاسع"],
+    en:"IFRS 9 ECL depends on clean staging, SICR triggers, days-past-due, PD/LGD/EAD inputs and ECL-to-GL reconciliation. We govern the data behind the model and build auditor-ready evidence.",
+    ar:"تعتمد الخسائر الائتمانية المتوقعة وفق IFRS 9 على مرحلة التصنيف ومؤشرات الزيادة الجوهرية وأيام التأخر ومدخلات PD/LGD/EAD ومطابقة ECL بدفتر الأستاذ. نحوكم البيانات خلف النموذج ونبني أدلة جاهزة للمدقق."},
+   {k:["data quality","quality rule","dq ","scorecard","جودة البيانات","جودة"],
+    en:"Data quality covers completeness, accuracy, validity, consistency, timeliness and uniqueness — measured per critical data element with rules, thresholds and scorecards. We define the rules and can monitor them on an ongoing basis.",
+    ar:"تشمل جودة البيانات الاكتمال والدقة والصلاحية والاتساق والتوقيت والتفرّد — تُقاس لكل عنصر بيانات حرج بقواعد وحدود ولوحات نتائج. نحدّد القواعد ويمكننا مراقبتها باستمرار."},
+   {k:["mdm","master data","duplicate","golden record","single customer","single view","arabic name","name matching","survivorship","cif","الأسماء العربية","مطابقة","المكرر","رؤية موحدة","البيانات الرئيسية"],
+    en:"Generic tools miss Arabic name variants (Mohammed / Muhammad / محمد), nasab chains and Hijri dates — creating duplicate customers. Our customer MDM uses Arabic-aware matching and survivorship for a true single customer view. See the live demo in the <a href='#arabic'>Arabic data</a> section.",
+    ar:"تُغفل الأدوات العامة صيغ الأسماء العربية (محمد / Mohammed / Muhammad) وسلاسل النسب والتواريخ الهجرية — فتنشأ عملاء مكرّرون. تستخدم إدارة البيانات الرئيسية لدينا مطابقةً تراعي العربية لتكوين رؤية موحّدة للعميل. شاهد العرض في قسم <a href='#arabic'>البيانات العربية</a>."},
+   {k:["glossary","business term","data dictionary","bilingual","terminology","المسرد","مسرد","القاموس","المصطلحات"],
+    en:"A bilingual (English/Arabic, RTL) business glossary gives every term one approved definition and owner. We author it, run the approval workflow and keep Arabic terminology consistent.",
+    ar:"يمنح المسرد التجاري ثنائي اللغة (عربي/إنجليزي) كل مصطلح تعريفاً واحداً معتمَداً ومالكاً. نؤلّفه وندير سير الاعتماد ونحافظ على اتساق المصطلحات العربية."},
+   {k:["ai ","genai","generative","artificial intelligence","machine learning","model risk","bias","ai-ready","ai ready","الذكاء الاصطناعي","ذكاء اصطناعي"],
+    en:"AI/GenAI governance covers use-case inventory and risk tiering, training-data lineage and consent, bias testing, model risk management and explainability — aligned to SDAIA AI Ethics. We make your data AI-ready and governable.",
+    ar:"تشمل حوكمة الذكاء الاصطناعي حصر حالات الاستخدام وتصنيف مخاطرها وتتبّع بيانات التدريب والموافقة واختبار التحيّز وإدارة مخاطر النماذج وقابلية التفسير — بما يتوافق مع مبادئ سدايا لأخلاقيات الذكاء الاصطناعي. نجعل بياناتك جاهزة للذكاء الاصطناعي وقابلة للحوكمة."},
+   {k:["maturity","assessment","where do i start","where to start","roadmap","baseline","diagnostic","gap assessment","النضج","التقييم","خارطة طريق","من أين أبدأ","تشخيص"],
+    en:"The best starting point is a maturity baseline across 10 dimensions, then a prioritised roadmap. Take our free 2-minute <a href='#assessment'>self-assessment</a>, or ask about the Governance Diagnostic.",
+    ar:"أفضل بداية هي قياس النضج عبر عشرة أبعاد ثم خارطة طريق مرتّبة بالأولوية. جرّب <a href='#assessment'>التقييم الذاتي</a> المجاني خلال دقيقتين، أو اسأل عن تشخيص الحوكمة."},
+   {k:["lineage","traceab","where does this number","النسب","تتبع","مصدر الرقم"],
+    en:"Data lineage traces each reported number back through transformations to its source system — essential for BCBS 239 and audit. We map it at the level your regulator expects.",
+    ar:"يتتبّع نَسب البيانات كل رقم في التقارير رجوعاً عبر التحويلات إلى نظامه المصدر — وهو أساسي لـ BCBS 239 والتدقيق. نرسمه بالمستوى الذي تتوقّعه جهتك الرقابية."},
+   {k:["cde","critical data element","key data element","العناصر الحرجة","البيانات الحرجة"],
+    en:"Critical Data Elements are the data that matters most — the fields behind regulatory returns, risk models and financials. We identify, prioritise and build a CDE register with owners and DQ coverage.",
+    ar:"عناصر البيانات الحرجة هي أهم البيانات — الحقول خلف التقارير الرقابية ونماذج المخاطر والقوائم المالية. نحدّدها ونرتّبها ونبني سجلّاً لها مع المُلّاك وتغطية الجودة."},
+   {k:["islamic","shariah","sharia","murabaha","ijara","sukuk","takaful","الإسلامية","الشريعة","مرابحة","صكوك"],
+    en:"We govern Islamic-banking data too — Shariah-compliant product data (Murabaha, Ijara, Sukuk…), profit-rate vs interest fields, and segregation of Islamic-window data, aligned to AAOIFI/IFSB.",
+    ar:"نحوكم بيانات الصيرفة الإسلامية أيضاً — بيانات المنتجات المتوافقة مع الشريعة (مرابحة، إجارة، صكوك…) وحقول معدّل الربح مقابل الفائدة وفصل بيانات النافذة الإسلامية، بما يتوافق مع AAOIFI/IFSB."},
+   {k:["catalog","catalogue","collibra","purview","alation","atlan","informatica","metadata","datahub","الفهرس","فهرس","البيانات الوصفية"],
+    en:"We plan and roll out data catalogs (Collibra, Informatica, Purview, Alation, Atlan and others) — the metamodel, onboarding waves, lineage and Arabic/bilingual metadata.",
+    ar:"نخطّط ونطبّق فهارس البيانات (Collibra وInformatica وPurview وAlation وAtlan وغيرها) — النموذج الوصفي وموجات الإدراج والنَسب والبيانات الوصفية ثنائية اللغة."},
+   {k:["retention","how long","keep record","records schedule","archive","purge","الاحتفاظ","مدة حفظ","الأرشفة"],
+    en:"A records-retention schedule says how long to keep each record type, with legal hold and defensible deletion — balancing AML 'keep' against privacy 'delete'. Exact periods are always confirmed with local regulation and legal counsel.",
+    ar:"يحدّد جدول الاحتفاظ بالسجلات مدة حفظ كل نوع، مع الحجز القانوني والحذف المُبرَّر — موازِناً بين «الاحتفاظ» لمكافحة غسل الأموال و«الحذف» للخصوصية. تُؤكَّد المدد دائماً مع الأنظمة المحلية والمستشار القانوني."},
+   {k:["consent","preference","opt-out","opt out","lawful basis","الموافقة","التفضيلات","الأساس القانوني"],
+    en:"We design consent and preference management — lawful-basis mapping, a consent ledger, and a preference centre across branch, mobile, web and call-centre, with bilingual notices.",
+    ar:"نصمّم إدارة الموافقة والتفضيلات — ربط الأساس القانوني وسجلّ موافقات ومركز تفضيلات عبر الفرع والجوال والويب ومركز الاتصال، بإشعارات ثنائية اللغة."},
+   {k:["studio","software","platform","demo","product","app","الاستوديو","البرنامج","المنصة","عرض توضيحي"],
+    en:"Governance Studio is our browser-based software that runs inside your bank — your data never leaves. 14 governance modules, a banking rule library and an Arabic MDM engine, on-prem or private cloud. <a href='#packages'>See packages</a> or <a href='#contact'>book a demo</a>.",
+    ar:"Governance Studio برنامجنا العامل داخل بنكك عبر المتصفّح — بياناتك لا تغادر أبداً. أربعة عشر وحدة حوكمة ومكتبة قواعد مصرفية ومحرّك مطابقة عربي، على خوادمك أو سحابتك الخاصة. انظر <a href='#packages'>الباقات</a> أو <a href='#contact'>احجز عرضاً</a>."},
+   {k:["price","pricing","cost","how much","fees","investment","budget","packages","package","tiers","السعر","التكلفة","كم","الأسعار","الباقات","باقات","الاستثمار"],
+    en:"Engagements range from a 2-week Diagnostic to a full Programme, the Governance Studio licence and a Managed Data Quality retainer — see <a href='#packages'>Packages</a> for indicative investment. Final scope and pricing are confirmed in a written proposal — email "+m+".",
+    ar:"تتراوح المشاريع من تشخيص لأسبوعين إلى برنامج متكامل وترخيص Governance Studio واشتراك جودة بيانات مُدارة — انظر <a href='#packages'>الباقات</a> للاستثمار الاسترشادي. يُعتمد النطاق والسعر النهائي في عرض مكتوب — راسِلنا على "+m+"."},
+   {k:["services","what do you do","what do you offer","how can you help","help me with","offering","capabilit","الخدمات","ماذا تقدمون","كيف تساعدون","خدماتكم"],
+    en:"AIMM delivers bank data governance end-to-end: diagnostics, operating model & policies, data quality, bilingual glossary & catalogue, Arabic customer MDM, IFRS 9 / BCBS 239 / PDPL / NDMO readiness and AI governance — plus the Governance Studio software. See <a href='#services'>Services</a>.",
+    ar:"تقدّم AIMM حوكمة بيانات البنوك بالكامل: التشخيص ونموذج التشغيل والسياسات وجودة البيانات والمسرد والفهرس ثنائي اللغة وإدارة البيانات الرئيسية للعملاء بالعربية وجاهزية IFRS 9 / BCBS 239 / PDPL / NDMO وحوكمة الذكاء الاصطناعي — إضافةً إلى برنامج Governance Studio. انظر <a href='#services'>الخدمات</a>."},
+   {k:["data governance","governance","ما هي الحوكمة","حوكمة البيانات","ما هي حوكمة"],
+    en:"Data governance is how a bank makes its data accurate, well-owned, documented and compliant — the people, policies and controls behind every trusted number. AIMM builds it end-to-end. Ask about any piece, or see <a href='#framework'>our framework</a>.",
+    ar:"حوكمة البيانات هي كيف يجعل البنك بياناته دقيقة ومملوكة وموثّقة وممتثلة — الأشخاص والسياسات والضوابط خلف كل رقم موثوق. تبنيها AIMM بالكامل. اسأل عن أي جزء، أو انظر <a href='#framework'>إطارنا</a>."},
+   {k:["contact","talk","consultant","reach","email","call","speak","get in touch","book","meeting","تواصل","اتصال","مستشار","بريد","راسل","اجتماع","احجز"],
+    en:"You can reach our senior consultants at "+m+", or use the <a href='#contact'>contact form</a>. Happy to help!",
+    ar:"يمكنك الوصول إلى كبار مستشارينا على "+m+"، أو عبر <a href='#contact'>نموذج التواصل</a>. يسعدنا مساعدتك!"}
+  ];
+  function reply(q){
+    var s=(" "+q.toLowerCase()+" ");
+    for(var i=0;i<KB.length;i++){var ks=KB[i].k;for(var j=0;j<ks.length;j++){if(s.indexOf(ks[j])>-1)return KB[i];}}
+    return null;
+  }
+  var T={
+    en:{title:"Aimee",sub:"Data-governance guide",open:"Ask Aimee",ph:"Ask a data-governance question…",
+        note:"Aimee answers in your browser — no data is sent anywhere.",
+        welcome:"Hi, I'm <b>Aimee</b> 👋 AIMM's data-governance guide. Ask me anything about bank data governance. For advanced, bank-specific questions I'll connect you with our consultants.",
+        adv:"That's a great question — for a precise, bank-specific answer it's best handled by our senior consultants. Please reach out at "+m+" and we'll get back to you. Meanwhile I can explain BCBS 239, PDPL, NDMO, data quality, Arabic MDM, AI governance or our services.",
+        chips:["What is BCBS 239?","Arabic customer MDM","Your packages","Talk to a consultant"]},
+    ar:{title:"Aimee",sub:"مرشدة حوكمة البيانات",open:"اسأل Aimee",ph:"اطرح سؤالاً عن حوكمة البيانات…",
+        note:"تجيب Aimee داخل متصفحك — لا تُرسَل أي بيانات إلى أي جهة.",
+        welcome:"مرحباً، أنا <b>Aimee</b> 👋 مرشدتك في حوكمة البيانات من AIMM. اسألني أي شيء عن حوكمة بيانات البنوك. وللأسئلة المتقدمة الخاصة ببنكك سأوصلك بمستشارينا.",
+        adv:"سؤال ممتاز — وللحصول على إجابة دقيقة خاصة ببنكك يُفضَّل أن يتولّاه كبار مستشارينا. تواصل معنا على "+m+" وسنعاود التواصل. ويمكنني الآن شرح BCBS 239 أو PDPL أو NDMO أو جودة البيانات أو MDM العربية أو حوكمة الذكاء الاصطناعي أو خدماتنا.",
+        chips:["ما هو BCBS 239؟","مطابقة الأسماء العربية","باقاتكم","تحدّث إلى مستشار"]}
+  };
+  function L(){return document.documentElement.lang==="ar"?"ar":"en";}
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, started=false;
+  // build DOM
+  var fab=document.createElement("button");fab.className="ai-fab";fab.type="button";
+  var panel=document.createElement("div");panel.className="ai-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Aimee");
+  panel.innerHTML='<div class="ai-head">'+MARK+'<div><b class="ai-t"></b><small class="ai-s"></small></div><button class="ai-x" type="button" aria-label="Close">×</button></div>'+
+    '<div class="ai-body"></div><div class="ai-chips"></div>'+
+    '<form class="ai-foot"><input type="text" autocomplete="off" aria-label="Message Aimee"><button type="submit" aria-label="Send">'+SEND+'</button></form>'+
+    '<div class="ai-note"></div>';
+  document.body.appendChild(fab);document.body.appendChild(panel);
+  var body=panel.querySelector(".ai-body"),chips=panel.querySelector(".ai-chips"),
+      form=panel.querySelector(".ai-foot"),input=form.querySelector("input"),
+      titleEl=panel.querySelector(".ai-t"),subEl=panel.querySelector(".ai-s"),noteEl=panel.querySelector(".ai-note");
+  function esc(x){var d=document.createElement("div");d.textContent=x;return d.innerHTML;}
+  function add(cls,html){var el=document.createElement("div");el.className="ai-msg "+cls;el.innerHTML=html;body.appendChild(el);body.scrollTop=body.scrollHeight;return el;}
+  function botSay(html){
+    if(reduce){add("bot",html);return;}
+    var tp=document.createElement("div");tp.className="ai-typing";tp.innerHTML="<i></i><i></i><i></i>";body.appendChild(tp);body.scrollTop=body.scrollHeight;
+    setTimeout(function(){tp.remove();add("bot",html);},480);
+  }
+  function renderChips(){var t=T[L()];chips.innerHTML="";t.chips.forEach(function(c){var b=document.createElement("button");b.className="ai-chip";b.type="button";b.textContent=c;b.addEventListener("click",function(){ask(c);});chips.appendChild(b);});}
+  function chrome(){var t=T[L()];titleEl.textContent=t.title;subEl.textContent=t.sub;input.placeholder=t.ph;noteEl.textContent=t.note;
+    fab.innerHTML=MARK+'<span class="ai-label">'+esc(t.open)+'</span><span class="ai-live" aria-hidden="true"></span>';
+    fab.setAttribute("aria-label",t.open);renderChips();}
+  function ask(q){q=(q||"").trim();if(!q)return;add("me",esc(q));input.value="";
+    var hit=reply(q);botSay(hit?hit[L()]:T[L()].adv);}
+  function openPanel(){panel.classList.add("open");fab.style.display="none";
+    if(!started){started=true;add("bot",T[L()].welcome);}
+    setTimeout(function(){input.focus();},60);}
+  function closePanel(){panel.classList.remove("open");fab.style.display="";}
+  fab.addEventListener("click",openPanel);
+  panel.querySelector(".ai-x").addEventListener("click",closePanel);
+  form.addEventListener("submit",function(e){e.preventDefault();ask(input.value);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open"))closePanel();});
+  var lb=document.getElementById("langBtn");if(lb)lb.addEventListener("click",function(){setTimeout(chrome,0);});
+  chrome();
 })();
 </script>
 </body>
