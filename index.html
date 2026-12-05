@@ -162,9 +162,6 @@ html[lang="ar"] .pkg-tag{letter-spacing:0}
 .pkg-name{font-size:1.12rem;font-weight:800;margin:.3em 0 .1em}
 .pkg-meta{font-size:.82rem;color:var(--muted);margin-bottom:12px}
 .pkg-price{font-size:1.1rem;font-weight:800;color:var(--ink)}
-.pkg-price-link{display:inline-block;text-decoration:none;color:var(--teal);transition:color .15s,transform .15s}
-.pkg-price-link:hover{color:var(--gold);transform:translateX(2px)}
-.pkgcard.feature .pkg-price-link{color:var(--gold)}
 .pkg-badge{position:absolute;top:-11px;inset-inline-end:18px;background:var(--gold);color:#0B1F3A;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:.3em .7em;border-radius:999px}
 .pkg-list{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:9px;flex:1}
 .pkg-list li{display:flex;gap:9px;font-size:.88rem;color:var(--ink-2);align-items:flex-start}
@@ -460,7 +457,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
         <span class="pkg-tag" data-i18n="pk1_tag">Land · Start here</span>
         <div class="pkg-name" data-i18n="pk1_name">Governance Diagnostic</div>
         <div class="pkg-meta" data-i18n="pk1_meta">2 weeks · fixed scope</div>
-        <a class="pkg-price pkg-price-link" href="#contact" data-i18n="pk1_price">Request pricing →</a>
+        <div class="pkg-price" data-i18n="pk1_price">From $25,000</div>
         <ul class="pkg-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk1_a">Maturity assessment across 10 pillars</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk1_b">Critical data element (CDE) shortlist</span></li>
@@ -474,7 +471,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
         <span class="pkg-tag" data-i18n="pk2_tag">Expand</span>
         <div class="pkg-name" data-i18n="pk2_name">Governance Programme</div>
         <div class="pkg-meta" data-i18n="pk2_meta">3–9 months · senior-led sprints</div>
-        <a class="pkg-price pkg-price-link" href="#contact" data-i18n="pk2_price">Request pricing →</a>
+        <div class="pkg-price" data-i18n="pk2_price">From $180,000</div>
         <ul class="pkg-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk2_a">Operating model, policies &amp; council</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk2_b">DQ rules, scorecards &amp; issue management</span></li>
@@ -489,7 +486,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
         <span class="pkg-tag" data-i18n="pk3_tag">Recur · Software</span>
         <div class="pkg-name" data-i18n="pk3_name">Governance Studio</div>
         <div class="pkg-meta" data-i18n="pk3_meta">Annual licence · per bank</div>
-        <a class="pkg-price pkg-price-link" href="#contact" data-i18n="pk3_price">Request pricing →</a>
+        <div class="pkg-price" data-i18n="pk3_price">From $60,000 / year</div>
         <ul class="pkg-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk3_a">Runs inside your bank — data never leaves</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk3_b">14 governance modules, browser-based</span></li>
@@ -503,7 +500,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
         <span class="pkg-tag" data-i18n="pk4_tag">Sustain · Recurring</span>
         <div class="pkg-name" data-i18n="pk4_name">Managed Data Quality</div>
         <div class="pkg-meta" data-i18n="pk4_meta">Monthly retainer</div>
-        <a class="pkg-price pkg-price-link" href="#contact" data-i18n="pk4_price">Request pricing →</a>
+        <div class="pkg-price" data-i18n="pk4_price">From $9,000 / month</div>
         <ul class="pkg-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk4_a">Ongoing DQ monitoring &amp; observability</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pk4_b">Monthly scorecards to the DG council</span></li>
@@ -513,7 +510,7 @@ html[dir="rtl"] .hero-pattern{animation-direction:reverse}
         <a class="btn btn-ghost" href="#contact" data-i18n="pk4_cta">Talk to a consultant</a>
       </div>
     </div>
-    <p class="pkg-note" data-i18n="pk_note">Pricing is scoped to each bank and shared in a written proposal. Deliverables available in English, Arabic or bilingual.</p>
+    <p class="pkg-note" data-i18n="pk_note">Indicative starting investment — final scope and pricing are confirmed in a written proposal. Deliverables available in English, Arabic or bilingual.</p>
   </div>
 </section>
 
@@ -687,15 +684,15 @@ var T={ar:{
  hero_lead:"نساعد البنوك في السعودية والإمارات وقطر والبحرين والكويت وعُمان ومصر والأردن على تحويل البيانات إلى أصل موثوق ومنظم، جاهز للرقابة المصرفية وقوانين الخصوصية والذكاء الاصطناعي.",
  cta_assess:"قيّم نضج بنكك خلال دقيقتين",cta_talk:"تحدث مع مستشار أول",nav_pkg:"الباقات",
  pk_eyebrow:"الباقات والاستثمار",pk_title:"من تشخيص خلال أسبوعين إلى ضمان مستمر",pk_lead:"ابدأ بخطوة صغيرة منخفضة المخاطر ثم توسّع. تعمل البرمجيات داخل بنكك، وتُقاد الخدمات بخبراء كبار وتُقدَّم بالعربية أو الإنجليزية أو بلغتين.",
- pk1_tag:"البداية",pk1_name:"تشخيص الحوكمة",pk1_meta:"أسبوعان · نطاق محدد",pk1_price:"اطلب عرض السعر ←",
+ pk1_tag:"البداية",pk1_name:"تشخيص الحوكمة",pk1_meta:"أسبوعان · نطاق محدد",pk1_price:"من 25,000 دولار",
  pk1_a:"تقييم النضج عبر عشر ركائز",pk1_b:"قائمة أولية بالعناصر الحرجة للبيانات",pk1_c:"رؤية الفجوات الرقابية (بازل 239 / حماية البيانات)",pk1_d:"خارطة طريق مرتبة وجاهزة لمجلس الإدارة",pk1_cta:"اطلب التشخيص",
- pk2_tag:"التوسّع",pk2_name:"برنامج الحوكمة",pk2_meta:"3–9 أشهر · دورات يقودها خبراء كبار",pk2_price:"اطلب عرض السعر ←",
+ pk2_tag:"التوسّع",pk2_name:"برنامج الحوكمة",pk2_meta:"3–9 أشهر · دورات يقودها خبراء كبار",pk2_price:"من 180,000 دولار",
  pk2_a:"نموذج التشغيل والسياسات والمجلس",pk2_b:"قواعد الجودة وبطاقات الأداء وإدارة المشكلات",pk2_c:"مسرد ثنائي اللغة وفهرس وتتبع",pk2_d:"إدارة بيانات العملاء مع مطابقة الأسماء العربية",pk2_cta:"تحدث مع مستشار",
- pk3_badge:"متجدد",pk3_tag:"برمجيات متجددة",pk3_name:"استوديو الحوكمة",pk3_meta:"ترخيص سنوي · لكل بنك",pk3_price:"اطلب عرض السعر ←",
+ pk3_badge:"متجدد",pk3_tag:"برمجيات متجددة",pk3_name:"استوديو الحوكمة",pk3_meta:"ترخيص سنوي · لكل بنك",pk3_price:"من 60,000 دولار سنوياً",
  pk3_a:"يعمل داخل بنكك — لا تغادر البيانات بيئتكم",pk3_b:"14 وحدة حوكمة تعمل في المتصفح",pk3_c:"مكتبة قواعد مصرفية + محرك مطابقة عربي",pk3_d:"داخل مقر البنك أو سحابته الخاصة؛ تعمل دون اتصال",pk3_cta:"احجز عرض الاستوديو",
- pk4_tag:"الاستدامة · متجدد",pk4_name:"جودة البيانات المُدارة",pk4_meta:"اشتراك شهري",pk4_price:"اطلب عرض السعر ←",
+ pk4_tag:"الاستدامة · متجدد",pk4_name:"جودة البيانات المُدارة",pk4_meta:"اشتراك شهري",pk4_price:"من 9,000 دولار شهرياً",
  pk4_a:"مراقبة مستمرة لجودة البيانات",pk4_b:"بطاقات أداء شهرية لمجلس الحوكمة",pk4_c:"فرز المشكلات وتحليل الأسباب ودعم المعالجة",pk4_d:"رصد التغيّرات الرقابية",pk4_cta:"تحدث مع مستشار",
- pk_note:"يُحدَّد السعر لكل بنك ويُشارَك في عرض مكتوب. تتوفر المخرجات بالعربية أو الإنجليزية أو بلغتين.",
+ pk_note:"استثمار ابتدائي استرشادي — يُعتمد النطاق والسعر النهائي في عرض مكتوب. تتوفر المخرجات بالعربية أو الإنجليزية أو بلغتين.",
  stat1:"ولايات مصرفية عربية نغطيها",stat2:"مبدأً من مبادئ بازل 239 مرتبطة بالضوابط",stat3:"أداة تسريع جاهزة للحوكمة",stat4:"ثنائية اللغة من المسرد حتى لوحات المعلومات",
  ch_eyebrow:"لماذا تلجأ إلينا البنوك",ch_title:"مشكلات البيانات في البنوك هي مشكلات رقابية",ch_lead:"لم يعد المشرفون يسألون عن الرقم فقط، بل عن كيفية إنتاجه. هذه هي الضغوط الأربعة التي نراها في كل بنك عربي.",
  ch1_t:"تدقيق رقابي متزايد",ch1_d:"تتطلب مبادئ تجميع بيانات المخاطر (بازل 239) والمعيار الدولي 9 والتقارير الاحترازية بيانات قابلة للتتبع ومُسوّاة ومعتمدة.",
