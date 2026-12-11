@@ -156,6 +156,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}
   <section class="finish">
    <button class="btn pri" id="finish" disabled>Finish and download</button>
    <p class="seal" id="seal"></p>
+   <p class="hint" id="cta" hidden>Signed. Need clean, channel-ready product data? <a href="https://aimmconsulting.in" style="color:var(--pen);font-weight:600">Talk to AIMM Consulting</a></p>
   </section>
   <details class="legal">
    <summary>About legal validity</summary>
@@ -461,7 +462,7 @@ $('#finish').onclick=async()=>{
   const out=await pdf.save(),outName=fname.replace(/\.pdf$/i,'')+'-signed.pdf';
   lastOut={bytes:out,name:outName};
   $('#seal').textContent='Sealed · certificate '+certId+' · signed file SHA-256 '+(await sha(out)).slice(0,24)+'…';
-  btn.textContent='Download again';await download(out,outName);
+  btn.textContent='Download again';$('#cta').hidden=false;await download(out,outName);
  }catch(e){console.error(e);btn.textContent='Finish and download';toast(/encrypt/i.test(e?.message||'')?'This PDF is encrypted and cannot be changed.':'Could not seal the PDF. '+(e?.message||''),true)}
  finally{btn.disabled=false}
 };
