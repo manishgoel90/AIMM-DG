@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMM Consulting LLP | Master Data Management, Data Governance & PIM Consulting</title>
+<meta name="description" content="AIMM Consulting LLP is a specialist Master Data Management, Data Quality, Data Governance and PIM/PXM consultancy serving US and global enterprises, founded by Manish Goel and Ankita Pandey, helping organizations become AI-ready with trusted data — with US business-hours coverage.">
+<meta name="keywords" content="Master Data Management consultant, MDM consulting, Data Governance consultancy, Data Quality consulting, PIM PXM consultant, Product Information Management consulting, Informatica MDM consultant, Salsify implementation partner, Reltio Stibo Syndigo consulting, AI data readiness consulting, MDM consulting USA, offshore data management consulting, US data governance consultant, enterprise data consulting">
+<meta name="author" content="AIMM Consulting LLP">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A0B1F">
+<link rel="canonical" href="https://www.aimmconsulting.in/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIMM Consulting LLP | Master Data Management, Data Governance & PIM Consulting">
+<meta property="og:description" content="Specialist MDM, Data Quality, Data Governance and PIM/PXM consulting — helping enterprises build trusted, AI-ready data foundations.">
+<meta property="og:url" content="https://www.aimmconsulting.in/">
+<meta property="og:image" content="https://www.aimmconsulting.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIMM Consulting LLP | Master Data Management, Data Governance & PIM Consulting">
+<meta name="twitter:description" content="Specialist MDM, Data Quality, Data Governance and PIM/PXM consulting — helping enterprises build trusted, AI-ready data foundations.">
+<meta name="twitter:image" content="https://www.aimmconsulting.in/og-image.png">
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "AIMM Consulting LLP",
+  "url": "https://www.aimmconsulting.in/",
+  "logo": "https://www.aimmconsulting.in/favicon.png",
+  "image": "https://www.aimmconsulting.in/og-image.png",
+  "description": "Specialist Master Data Management, Data Quality, Data Governance and Product Information Management (PIM/PXM) consultancy in Gurgaon, helping enterprises become AI-ready with trusted data.",
+  "email": "info@aimmconsulting.in",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "C-40, Greenwood City, Sector 45",
+    "addressLocality": "Gurgaon",
+    "addressRegion": "Haryana",
+    "postalCode": "122001",
+    "addressCountry": "IN"
+  },
+  "areaServed": ["United States", "India", "Global"],
+  "founder": [
+    { "@type": "Person", "name": "Manish Goel" },
+    { "@type": "Person", "name": "Ankita Pandey" }
+  ]
+}
+</script>
+
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --bg: #0A0B1F;
+    --bg-soft: #11122B;
+    --bg-card: #14152F;
+    --bg-card-hover: #1A1B3B;
+    --border: rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.16);
+
+    --blue: #3D63FF;
+    --blue-light: #7C9BFF;
+    --pink: #FF2E8C;
+    --pink-light: #FF8AC4;
+    --cyan: #45D8E8;
+
+    --text: #F3F2FA;
+    --text-muted: #A6A3C9;
+    --text-faint: #6E6B96;
+
+    --grad-1: linear-gradient(120deg, var(--blue) 0%, var(--pink) 100%);
+    --grad-2: linear-gradient(120deg, var(--cyan) 0%, var(--blue) 100%);
+
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --maxw: 1180px;
+
+    /* surface tokens */
+    --glass-card: rgba(20,21,47,0.55);
+    --glass-card-hover: rgba(26,27,59,0.7);
+    --glass-strong: rgba(20,21,47,0.6);
+    --glass-nav: rgba(10,11,31,0.78);
+    --glass-input: rgba(10,11,31,0.7);
+    --glass-border: rgba(255,255,255,0.08);
+    --footer-bg: rgba(8,9,24,0.9);
+    --aurora-opacity: 0.65;
+    --noise-opacity: 0.025;
+    --grad-text: linear-gradient(120deg, var(--blue-light) 0%, var(--pink) 60%, var(--cyan) 100%);
+    --card-glow-shadow: 0 24px 56px -20px rgba(61,99,255,0.45);
+    --scan-mix: rgba(255,255,255,0.02);
+    --accent-cyan: #45D8E8;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:90px; }
+  .skip-link{
+    position:absolute; left:-999px; top:auto;
+    background:var(--grad-1); color:#fff; padding:10px 18px; border-radius:8px; z-index:1100; font-size:14px; font-weight:600;
+  }
+  .skip-link:focus{ left:16px; top:16px; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-cyan);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px; border-radius:50%;
+    background:var(--grad-1);
+    box-shadow:0 0 12px var(--pink);
+  }
+  h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; }
+  .section-head{ max-width:680px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(32px,4.5vw,52px); margin-bottom:16px; line-height:1.1; letter-spacing:-0.025em; }
+  .section-head p{ color:var(--text-muted); font-size:17px; }
+  .grad-text{
+    background:var(--grad-text);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  section{ position:relative; padding:96px 0; }
+  @media (max-width:720px){ section{ padding:64px 0; } }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px; border-radius:100px; font-weight:600; font-size:15px;
+    transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--grad-1); color:#fff;
+    box-shadow:0 8px 24px -8px rgba(255,46,140,0.55);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -8px rgba(255,46,140,0.7); }
+  .btn-ghost{
+    background:var(--glass-card); border:1px solid var(--border-strong); color:var(--text);
+  }
+  .btn-ghost:hover{ background:var(--glass-card-hover); }
+  .btn-sm{ padding:10px 18px; font-size:13.5px; }
+
+  /* ============ SCROLL PROGRESS ============ */
+  .scroll-progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:var(--grad-1); z-index:1000;
+    box-shadow:0 0 10px rgba(255,46,140,0.6);
+    transition:width .08s linear;
+  }
+
+  /* ============ AMBIENT BACKDROP ============ */
+  .aurora{
+    position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0;
+  }
+  .aurora span{
+    position:absolute; border-radius:50%; filter:blur(90px); opacity:var(--aurora-opacity);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(1){ width:700px; height:700px; background:radial-gradient(circle, #3D63FF, #1a2a8f); top:-220px; left:-180px; }
+  .aurora span:nth-child(2){ width:600px; height:600px; background:radial-gradient(circle, #FF2E8C, #9b1458); top:-80px; right:-150px; animation-delay:-5s; }
+  .aurora span:nth-child(3){ width:500px; height:500px; background:radial-gradient(circle, #45D8E8, #1a7080); bottom:-160px; left:35%; animation-delay:-10s; }
+  @keyframes drift{
+    0%{ transform:translate(0,0) scale(1) rotate(0deg); }
+    100%{ transform:translate(60px,50px) scale(1.25) rotate(8deg); }
+  }
+
+  /* page-wide gentle noise texture */
+  body::before{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:var(--noise-opacity);
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:128px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .aurora span{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:sticky; top:0; z-index:200;
+    background:var(--glass-nav);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{ display:flex; align-items:center; gap:11px; }
+  .logo-mark{ width:34px; height:34px; flex-shrink:0; }
+  .logo-text{ font-family:var(--font-display); font-weight:700; font-size:19px; line-height:1; }
+  .logo-sub{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.18em; color:var(--text-faint); text-transform:uppercase; }
+
+  nav.links{ display:flex; align-items:center; gap:30px; }
+  nav.links a{
+    font-size:14.5px; color:var(--text-muted); font-weight:500;
+    transition:color .2s ease; position:relative;
+  }
+  nav.links a:hover{ color:var(--text); }
+  .nav-cta{ display:flex; align-items:center; gap:16px; }
+  .menu-toggle{ display:none; width:40px; height:40px; align-items:center; justify-content:center; }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after{
+    content:''; display:block; width:20px; height:2px; background:var(--text); border-radius:2px; position:relative;
+    transition:.25s ease;
+  }
+  .menu-toggle span::before{ position:absolute; top:-7px; }
+  .menu-toggle span::after{ position:absolute; top:7px; }
+
+  @media (max-width:880px){
+    nav.links{ display:none; }
+    .nav-cta .btn-primary.desktop-only{ display:none; }
+    .menu-toggle{ display:flex; }
+  }
+
+  .mobile-panel{
+    position:fixed; inset:0; z-index:300;
+    background:var(--glass-nav);
+    backdrop-filter:blur(10px);
+    display:flex; flex-direction:column;
+    padding:24px 28px 40px;
+    transform:translateX(100%);
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  .mobile-panel.open{ transform:translateX(0); }
+  .mobile-panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:48px; }
+  .mobile-close{ width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:26px; color:var(--text); }
+  .mobile-panel nav{ display:flex; flex-direction:column; gap:30px; flex:1; }
+  .mobile-panel nav a{ font-family:var(--font-display); font-size:30px; font-weight:600; color:var(--text-muted); }
+  .mobile-panel nav a:active, .mobile-panel nav a:hover{ color:var(--text); }
+  .mobile-panel .btn{ width:100%; margin-top:auto; }
+
+  /* ============ HERO ============ */
+  .hero{ padding-top:110px; padding-bottom:90px; }
+  .hero-inner{ position:relative; z-index:1; max-width:var(--maxw); }
+  .hero h1{ font-size:clamp(34px,6vw,58px); line-height:1.08; margin-bottom:22px; }
+  .hero p.lead{ font-size:18px; color:var(--text-muted); max-width:560px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px; }
+
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:52px; align-items:center; }
+  .hero-visual{ position:relative; }
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ margin-top:8px; }
+  }
+
+  .trust-row{
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .trust-pill{
+    display:flex; align-items:center; gap:8px;
+    padding:9px 16px; border-radius:100px;
+    background:var(--bg-card); border:1px solid var(--border);
+    font-size:12.5px; color:var(--text-muted); font-family:var(--font-mono);
+  }
+  .trust-pill b{ color:var(--text); font-weight:500; }
+
+  .stats-row{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border);
+    border-radius:var(--radius-md); overflow:hidden; margin-top:56px;
+    position:relative; z-index:1;
+  }
+  .stat-cell{ background:var(--bg-soft); padding:26px 22px; text-align:left; }
+  .stat-num{ font-family:var(--font-display); font-size:clamp(26px,3.4vw,38px); font-weight:700; }
+  .stat-label{ font-size:12.5px; color:var(--text-muted); margin-top:4px; }
+  @media (max-width:640px){ .stats-row{ grid-template-columns:1fr; } }
+
+  /* ============ AI DATA QUALITY WIDGET (hero visual) ============ */
+  .dq-widget{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:24px 22px; position:relative; overflow:hidden;
+    box-shadow:var(--card-glow-shadow);
+  }
+  .dq-widget::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad-1);
+  }
+  .dq-head{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .dq-dot{
+    width:8px; height:8px; border-radius:50%; background:var(--cyan); flex-shrink:0;
+    box-shadow:0 0 10px var(--cyan); animation:dqPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes dqPulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.45; transform:scale(.7); } }
+  .dq-title{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); flex:1; }
+  .dq-score{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); }
+  .dq-score b{ color:var(--accent-cyan); font-size:13px; }
+
+  .dq-table{ position:relative; display:flex; flex-direction:column; gap:9px; }
+  .dq-scanline{
+    position:absolute; left:-4px; right:-4px; top:0; height:2px; z-index:2;
+    background:linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+    box-shadow:0 0 16px 2px rgba(77,216,232,0.55);
+  }
+
+  .dq-row{
+    display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center;
+    padding:11px 13px; border-radius:10px; max-height:68px; overflow:hidden;
+    background:var(--scan-mix); border:1px solid var(--border);
+    transition:max-height .5s ease, opacity .5s ease, margin .5s ease, padding .5s ease, border-color .4s ease, background .4s ease;
+  }
+  .dq-row.is-clean{ border-color:rgba(77,216,232,0.32); background:rgba(77,216,232,0.045); }
+  .dq-row.dq-collapse.is-clean{ max-height:0; opacity:0; margin:0; padding:0 13px; border-width:0; }
+
+  .dq-info{ position:relative; height:38px; min-width:0; }
+  .dq-line{
+    position:absolute; left:0; top:0; right:0; display:flex; flex-direction:column; gap:2px;
+    transition:opacity .4s ease;
+  }
+  .dq-line .dq-name{ font-size:13.5px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dq-line .dq-meta{ font-size:11.5px; color:var(--text-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dq-line.dq-clean{ opacity:0; }
+  .dq-row.is-clean .dq-line.dq-dirty{ opacity:0; }
+  .dq-row.is-clean .dq-line.dq-clean{ opacity:1; }
+  .dq-merge-tag{ display:none; font-family:var(--font-mono); color:var(--pink-light); }
+  .dq-row.merged .dq-merge-tag{ display:inline; }
+
+  .dq-badge{ position:relative; display:inline-flex; height:24px; min-width:118px; flex-shrink:0; }
+  .dq-badge .dq-line{ position:absolute; inset:0; flex-direction:row; align-items:center; justify-content:center; gap:0; }
+  .dq-badge .dq-name{ font-family:var(--font-mono); font-size:11px; padding:4px 11px; border-radius:100px; white-space:nowrap; }
+  .dq-badge .dq-dirty .dq-name{ background:rgba(255,184,77,0.13); color:#FFB84D; }
+  .dq-badge .dq-clean .dq-name{ background:rgba(77,216,232,0.15); color:var(--accent-cyan); }
+
+  .dq-foot{ margin-top:16px; display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; color:var(--text-faint); }
+  @media (max-width:560px){
+    .dq-row{ grid-template-columns:1fr; }
+    .dq-badge{ justify-self:start; }
+  }
+
+  /* ============ CARD SPOTLIGHT HOVER ============ */
+  .card, .team-card, .plan-card, .testi-card{ position:relative; isolation:isolate; }
+
+  /* ============ NETWORK CANVAS BACKDROP ============ */
+  .network-canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0.5; pointer-events:none; z-index:0; }
+  #why-us{ overflow:hidden; }
+  #why-us .wrap{ position:relative; z-index:1; }
+
+  /* ============ LIVE AI DASHBOARD ============ */
+  .dash-shell{
+    background:var(--glass-strong); backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border); border-radius:var(--radius-lg);
+    padding:26px; position:relative; overflow:hidden;
+    box-shadow:var(--card-glow-shadow);
+  }
+  .dash-shell::before{ content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad-1); }
+  .dash-topbar{ display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+  .dash-live{
+    display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:11px;
+    text-transform:uppercase; letter-spacing:0.1em; color:#4ADE80;
+    padding:5px 12px; border-radius:100px; background:rgba(74,222,128,0.1); border:1px solid rgba(74,222,128,0.25);
+  }
+  .dash-live .live-dot{ width:7px; height:7px; border-radius:50%; background:#4ADE80; box-shadow:0 0 10px #4ADE80; animation:livePulse 1.5s ease-in-out infinite; }
+  @keyframes livePulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+  .dash-title{ font-family:var(--font-mono); font-size:12px; color:var(--text-muted); letter-spacing:0.05em; }
+  .dash-clock{ margin-left:auto; font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+
+  .dash-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+  @media (max-width:760px){ .dash-grid{ grid-template-columns:repeat(2,1fr); } }
+  .kpi{
+    background:var(--scan-mix); border:1px solid var(--glass-border); border-radius:14px; padding:16px 18px;
+    position:relative; overflow:hidden;
+  }
+  .kpi-label{ font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-faint); margin-bottom:8px; }
+  .kpi-value{ font-family:var(--font-display); font-size:26px; font-weight:700; line-height:1; }
+  .kpi-value .unit{ font-size:14px; color:var(--text-muted); font-weight:500; }
+  .kpi-trend{ font-family:var(--font-mono); font-size:10.5px; margin-top:7px; display:flex; align-items:center; gap:4px; }
+  .kpi-trend.up{ color:#4ADE80; }
+  .kpi-trend.warn{ color:#FFB84D; }
+
+  .dash-lower{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; }
+  @media (max-width:820px){ .dash-lower{ grid-template-columns:1fr; } }
+
+  .dash-panel{ background:var(--scan-mix); border:1px solid var(--glass-border); border-radius:14px; padding:18px; }
+  .dash-panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .dash-panel-head h4{ font-size:13.5px; font-family:var(--font-mono); font-weight:500; color:var(--text-muted); letter-spacing:0.04em; }
+  .dash-panel-head .tag{ font-family:var(--font-mono); font-size:10px; color:var(--accent-cyan); }
+
+  /* animated bar chart */
+  .chart{ display:flex; align-items:flex-end; gap:10px; height:130px; padding-top:8px; }
+  .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
+  .bar{ width:100%; border-radius:6px 6px 0 0; background:var(--grad-1); transition:height .8s cubic-bezier(.4,0,.2,1); min-height:4px; position:relative; }
+  .bar.alt{ background:var(--grad-2); }
+  .bar-label{ font-family:var(--font-mono); font-size:9.5px; color:var(--text-faint); }
+
+  /* live activity feed */
+  .feed{ display:flex; flex-direction:column; gap:0; max-height:158px; overflow:hidden; position:relative; }
+  .feed-item{
+    display:flex; align-items:center; gap:10px; padding:8px 0; font-size:12.5px;
+    border-bottom:1px solid var(--glass-border); animation:feedIn .5s ease;
+  }
+  @keyframes feedIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:translateY(0); } }
+  .feed-ic{ width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  .feed-ic.ok{ background:rgba(74,222,128,0.13); }
+  .feed-ic.merge{ background:rgba(255,46,140,0.13); }
+  .feed-ic.enrich{ background:rgba(69,216,232,0.13); }
+  .feed-txt{ flex:1; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .feed-txt b{ color:var(--text); font-weight:600; }
+  .feed-time{ font-family:var(--font-mono); font-size:10px; color:var(--text-faint); flex-shrink:0; }
+
+  .dash-foot{ margin-top:18px; padding-top:16px; border-top:1px solid var(--glass-border); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .dash-progress-wrap{ flex:1; min-width:180px; }
+  .dash-progress-label{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); margin-bottom:6px; }
+  .dash-progress-bar{ height:6px; border-radius:100px; background:var(--scan-mix); overflow:hidden; border:1px solid var(--glass-border); }
+  .dash-progress-fill{ height:100%; background:var(--grad-1); width:0%; transition:width 1s ease; border-radius:100px; }
+
+  /* ============ MARQUEE PLATFORM STRIP ============ */
+  .platform-strip{
+    overflow:hidden; padding:22px 0; border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06);
+    background:var(--glass-nav); backdrop-filter:blur(10px); position:relative; z-index:1;
+  }
+  .marquee-track{
+    display:flex; gap:0; width:max-content;
+    animation:marquee 28s linear infinite;
+  }
+  @keyframes marquee{ 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+  .marquee-item{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:0 32px; font-family:var(--font-mono); font-size:13px; color:var(--text-faint);
+    white-space:nowrap; border-right:1px solid rgba(255,255,255,0.06);
+    transition:color .3s ease;
+  }
+  .marquee-item:hover{ color:var(--text-muted); }
+  .marquee-item span.m-dot{ width:6px; height:6px; border-radius:50%; background:var(--grad-1); flex-shrink:0; }
+  @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
+
+  /* ============ ABOUT ============ */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;
+  }
+  .about-grid p{ color:var(--text-muted); font-size:16.5px; margin-bottom:18px; }
+  .mission-card{
+    background:var(--glass-strong);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,46,140,0.2);
+    border-radius:var(--radius-md);
+    padding:34px; position:relative; overflow:hidden;
+    box-shadow:0 0 0 1px rgba(61,99,255,0.1) inset, 0 24px 48px -16px rgba(255,46,140,0.15);
+  }
+  .mission-card::before{
+    content:''; position:absolute; top:0; left:0; width:4px; height:100%;
+    background:var(--grad-1); box-shadow:0 0 20px rgba(255,46,140,0.6);
+  }
+  .mission-card::after{
+    content:''; position:absolute; top:-50px; right:-50px; width:200px; height:200px;
+    background:radial-gradient(circle, rgba(61,99,255,0.12), transparent 70%); border-radius:50%; pointer-events:none;
+  }
+  .mission-card .label{ font-family:var(--font-mono); font-size:11.5px; color:var(--accent-cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; display:block; }
+  .mission-card blockquote{ font-family:var(--font-display); font-size:21px; line-height:1.45; font-weight:500; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ============ CARD GRIDS (services / why-us) ============ */
+  .grid{ display:grid; gap:18px; }
+  .grid-4{ grid-template-columns:repeat(4,1fr); }
+  .grid-3{ grid-template-columns:repeat(3,1fr); }
+  .grid-2{ grid-template-columns:repeat(2,1fr); }
+  @media (max-width:980px){ .grid-4{ grid-template-columns:repeat(2,1fr); } .grid-3{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:620px){ .grid-4, .grid-3, .grid-2{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--glass-card);
+    backdrop-filter:blur(16px) saturate(180%);
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-md);
+    padding:28px;
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
+    position:relative; overflow:hidden; isolation:isolate;
+  }
+  .card::before{
+    content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(circle 300px at var(--mx,50%) var(--my,0%), rgba(255,46,140,0.09), transparent 70%);
+    transition:opacity .4s ease; opacity:0; z-index:0;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,46,140,0.35);
+    box-shadow:0 0 0 1px rgba(255,46,140,0.12), var(--card-glow-shadow);
+    background:var(--glass-card-hover);
+  }
+  .card:hover::before{ opacity:1; }
+  .card > *{ position:relative; z-index:1; }
+  .card .icon{
+    width:48px; height:48px; border-radius:14px; margin-bottom:18px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--grad-1); font-size:20px;
+    box-shadow:0 8px 24px -8px rgba(255,46,140,0.55);
+  }
+  .card h3{ font-size:17px; margin-bottom:9px; }
+  .card p{ font-size:14px; color:var(--text-muted); line-height:1.65; }
+
+  /* ============ PROCESS ============ */
+  .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  .process-grid::before{
+    content:''; position:absolute; top:34px; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  }
+  .process-step{ padding:0 22px 0 0; position:relative; }
+  .process-num{
+    width:68px; height:68px; border-radius:50%; background:var(--grad-1);
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+    font-weight:700; position:relative; z-index:1; color:#fff; font-size:18px;
+    box-shadow:0 0 0 8px rgba(61,99,255,0.1), 0 8px 24px -8px rgba(255,46,140,0.5);
+    font-family:var(--font-mono);
+  }
+  .process-step h4{ font-size:16.5px; margin-bottom:8px; }
+  .process-step p{ font-size:14px; color:var(--text-muted); }
+  @media (max-width:880px){ .process-grid{ grid-template-columns:1fr; gap:28px; } .process-grid::before{ display:none; } }
+
+  /* ============ SECTORS ============ */
+  .sector-row{ display:flex; flex-wrap:wrap; gap:12px; }
+  .sector-chip{
+    display:flex; align-items:center; gap:10px;
+    padding:13px 22px; border-radius:100px;
+    background:var(--glass-strong); backdrop-filter:blur(10px);
+    border:1px solid var(--glass-border);
+    font-size:14px; color:var(--text-muted); font-weight:500;
+    transition:.3s ease;
+  }
+  .sector-chip:hover{ border-color:rgba(255,46,140,0.4); color:var(--text); background:rgba(255,46,140,0.06); }
+  .sector-chip .dot{ width:8px; height:8px; border-radius:50%; background:var(--grad-1); flex-shrink:0; box-shadow:0 0 8px rgba(255,46,140,0.5); }
+
+  /* ============ TEAM ============ */
+  .team-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px; }
+  @media (max-width:760px){ .team-grid{ grid-template-columns:1fr; } }
+  .team-card{
+    background:var(--glass-card);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-lg);
+    padding:34px; display:flex; gap:22px; align-items:flex-start;
+    transition:.4s ease; position:relative; overflow:hidden;
+  }
+  .team-card::before{
+    content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%), rgba(61,99,255,0.08), transparent 70%);
+    transition:opacity .4s ease; opacity:0;
+  }
+  .team-card:hover{ border-color:rgba(61,99,255,0.35); box-shadow:0 20px 50px -20px rgba(61,99,255,0.35); }
+  .team-card:hover::before{ opacity:1; }
+  .avatar-ring{
+    width:84px; height:84px; border-radius:50%; flex-shrink:0;
+    background:var(--grad-1); display:flex; align-items:center; justify-content:center; padding:3px;
+    box-shadow:0 0 0 4px rgba(61,99,255,0.15), 0 8px 24px -8px rgba(255,46,140,0.4);
+  }
+  .avatar-ring .avatar{
+    width:100%; height:100%; border-radius:50%; background:var(--bg-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:22px; color:var(--text);
+  }
+  .team-card h4{ font-size:19px; margin-bottom:3px; position:relative; z-index:1; }
+  .team-role{ font-family:var(--font-mono); font-size:11.5px; color:var(--pink-light); letter-spacing:0.04em; margin-bottom:12px; display:block; position:relative; z-index:1; }
+  .team-card p.bio{ font-size:14px; color:var(--text-muted); margin-bottom:14px; position:relative; z-index:1; }
+  .team-link{ font-size:13px; color:var(--accent-cyan); font-weight:500; display:inline-flex; align-items:center; gap:5px; position:relative; z-index:1; }
+  .team-link:hover{ text-decoration:underline; }
+
+  /* ============ TESTIMONIALS ============ */
+  .testi-note{ font-size:13px; color:var(--text-faint); font-style:italic; margin-bottom:30px; }
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:880px){ .testi-grid{ grid-template-columns:1fr; } }
+  .testi-card{
+    background:var(--glass-card); backdrop-filter:blur(16px);
+    border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:28px;
+    transition:.35s ease; position:relative; overflow:hidden;
+  }
+  .testi-card:hover{ border-color:rgba(255,46,140,0.25); box-shadow:0 20px 50px -20px rgba(255,46,140,0.2); }
+  .stars{ color:var(--pink); font-size:14px; margin-bottom:14px; letter-spacing:2px; text-shadow:0 0 10px rgba(255,46,140,0.5); }
+  .testi-card p{ font-size:14px; color:var(--text-muted); margin-bottom:18px; }
+  .testi-author{ font-size:14px; font-weight:600; }
+  .testi-role{ font-size:12.5px; color:var(--text-faint); }
+
+  /* ============ ENGAGEMENT ============ */
+  .plan-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:920px){ .plan-grid{ grid-template-columns:1fr; } }
+  .plan-card{
+    background:var(--glass-card); backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border); border-radius:var(--radius-lg);
+    padding:32px; display:flex; flex-direction:column; position:relative;
+    transition:.35s ease;
+  }
+  .plan-card:hover{ transform:translateY(-4px); border-color:rgba(61,99,255,0.3); box-shadow:0 24px 60px -20px rgba(61,99,255,0.3); }
+  .plan-card.featured{ border:1px solid transparent; background:linear-gradient(var(--glass-strong),var(--glass-strong)) padding-box, var(--grad-1) border-box; box-shadow:0 0 40px -10px rgba(255,46,140,0.25); }
+  .plan-badge{
+    position:absolute; top:-13px; right:28px; background:var(--grad-1); color:#fff;
+    font-size:11px; font-weight:600; padding:5px 14px; border-radius:100px; font-family:var(--font-mono); letter-spacing:0.04em;
+    box-shadow:0 4px 16px rgba(255,46,140,0.4);
+  }
+  .plan-card .label{ font-family:var(--font-mono); font-size:11.5px; color:var(--accent-cyan); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px; }
+  .plan-card h3{ font-size:21px; margin-bottom:18px; }
+  .plan-card ul{ display:flex; flex-direction:column; gap:11px; margin-bottom:26px; flex:1; }
+  .plan-card ul li{ font-size:14px; color:var(--text-muted); display:flex; gap:9px; align-items:flex-start; }
+  .plan-card ul li::before{ content:'—'; color:var(--pink-light); flex-shrink:0; }
+
+  /* ============ FAQ ============ */
+  .faq-list{ display:flex; flex-direction:column; gap:1px; border-top:1px solid var(--border); }
+  .faq-item{ border-bottom:1px solid var(--border); }
+  .faq-q{
+    width:100%; display:flex; justify-content:space-between; align-items:center;
+    padding:22px 4px; text-align:left; font-family:var(--font-display); font-size:16.5px; font-weight:500;
+  }
+  .faq-q:hover{ color:var(--pink-light); }
+  .faq-q .plus{ font-size:22px; color:var(--text-faint); transition:transform .3s ease; flex-shrink:0; margin-left:16px; font-family:var(--font-mono); }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); color:var(--pink); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+  .faq-a p{ padding:0 4px 22px; color:var(--text-muted); font-size:14.5px; max-width:680px; }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:48px; }
+  @media (max-width:920px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-info-card{
+    background:var(--glass-card); backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border); border-radius:var(--radius-lg); padding:30px;
+  }
+  .info-row{ display:flex; gap:16px; margin-bottom:26px; align-items:flex-start; }
+  .info-row .ic{ width:38px; height:38px; border-radius:10px; background:var(--grad-1); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; box-shadow:0 4px 14px rgba(255,46,140,0.35); }
+  .info-row h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-faint); margin-bottom:5px; font-family:var(--font-mono); font-weight:500; }
+  .info-row p{ font-size:15px; color:var(--text-muted); line-height:1.5; }
+
+  .form-card{
+    background:var(--glass-strong); backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border); border-radius:var(--radius-lg); padding:34px;
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media (max-width:560px){ .form-row{ grid-template-columns:1fr; } }
+  .field label{ font-size:13px; color:var(--text-muted); margin-bottom:7px; display:block; }
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--glass-input); border:1px solid var(--glass-border); border-radius:10px;
+    padding:12px 14px; color:var(--text); font-family:var(--font-body); font-size:14.5px;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--blue-light); box-shadow:0 0 0 3px rgba(61,99,255,0.15);
+  }
+  .field{ margin-bottom:16px; }
+  .form-card .btn{ width:100%; margin-top:6px; }
+  .success-box{ text-align:center; padding:30px 10px; }
+  .success-box .check{
+    width:58px; height:58px; border-radius:50%; background:var(--grad-1); display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px; font-size:26px; box-shadow:0 0 30px rgba(255,46,140,0.4);
+  }
+  .success-box h4{ font-size:19px; margin-bottom:8px; }
+  .success-box p{ color:var(--text-muted); font-size:14.5px; margin-bottom:20px; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid rgba(255,255,255,0.07); padding:64px 0 30px;
+    background:var(--footer-bg); backdrop-filter:blur(20px);
+  }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; margin-bottom:48px; }
+  @media (max-width:860px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:540px){ .footer-grid{ grid-template-columns:1fr; } }
+  .footer-grid h5{ font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-faint); margin-bottom:18px; font-family:var(--font-mono); font-weight:500; }
+  .footer-grid ul{ display:flex; flex-direction:column; gap:11px; }
+  .footer-grid ul a{ font-size:14px; color:var(--text-muted); transition:color .2s ease; }
+  .footer-grid ul a:hover{ color:var(--text); }
+  .footer-brand p{ color:var(--text-muted); font-size:14px; margin:14px 0; max-width:280px; }
+  .founders-line{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.07); padding-top:26px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--text-faint);
+  }
+
+  /* ============ WHATSAPP FAB ============ */
+  .wa-fab{
+    position:fixed; bottom:24px; right:24px; z-index:400;
+    width:56px; height:56px; border-radius:50%; background:var(--grad-1);
+    display:flex; align-items:center; justify-content:center; font-size:24px;
+    box-shadow:0 10px 28px -6px rgba(255,46,140,0.6), 0 0 0 0 rgba(255,46,140,0.4);
+    transition:transform .25s ease;
+    animation:fabPulse 3s ease-in-out infinite;
+  }
+  @keyframes fabPulse{
+    0%,100%{ box-shadow:0 10px 28px -6px rgba(255,46,140,0.6), 0 0 0 0 rgba(255,46,140,0.3); }
+    50%{ box-shadow:0 10px 28px -6px rgba(255,46,140,0.6), 0 0 0 10px rgba(255,46,140,0); }
+  }
+  .wa-fab:hover{ transform:scale(1.1); }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .75s ease, transform .75s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  /* ============ DQ STUDIO PRODUCT SECTION ============ */
+  .dqs-grid{ display:grid; grid-template-columns:1fr 1.05fr; gap:36px; align-items:center; }
+  @media (max-width:900px){ .dqs-grid{ grid-template-columns:1fr; } }
+  .dqs-list{ list-style:none; display:flex; flex-direction:column; gap:14px; margin:26px 0 30px; }
+  .dqs-list li{ display:flex; align-items:flex-start; gap:12px; color:var(--text-muted); font-size:15px; line-height:1.55; }
+  .dqs-ic{ width:22px; height:22px; border-radius:6px; background:rgba(74,222,128,0.13); color:#4ADE80; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; margin-top:2px; }
+  .dqs-cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .dqs-preview{ padding:22px; }
+  .dqs-chat{ display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+  .dqs-bubble{ padding:11px 14px; border-radius:10px; font-size:13px; line-height:1.55; }
+  .dqs-bubble.dqs-q{ background:rgba(61,99,255,0.14); color:var(--text); align-self:flex-end; max-width:88%; }
+  .dqs-bubble.dqs-a{ background:var(--glass-nav); border:1px solid var(--glass-border); color:var(--text-muted); max-width:96%; }
+  .dqs-ring-wrap{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+  .dqs-ring{ width:64px; height:64px; border-radius:50%; background:conic-gradient(#4ADE80 0 88%, rgba(255,255,255,0.08) 0); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .dqs-ring-inner{ width:50px; height:50px; border-radius:50%; background:var(--bg-card); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:14px; }
+  .dqs-kpis{ margin-bottom:18px; }
+  @media (max-width:560px){
+    .dqs-preview{ padding:18px; }
+    .dqs-list li{ font-size:14px; }
+    .dqs-cta-row .btn{ width:100%; }
+    .dqs-ring{ width:56px; height:56px; }
+    .dqs-ring-inner{ width:44px; height:44px; font-size:12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#hero">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="40" x2="40" y2="0">
+            <stop offset="0" stop-color="#3D63FF"/>
+            <stop offset="1" stop-color="#FF2E8C"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 4 L36 34 H4 Z" stroke="url(#logoGrad)" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
+        <path d="M20 16 L28 32 H12 Z" fill="url(#logoGrad)" opacity="0.9"/>
+      </svg>
+      <span>
+        <span class="logo-text">AIMM</span><br>
+        <span class="logo-sub">Consulting LLP</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#dq-studio">DQ Studio</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why-us">Why AIMM</a>
+      <a href="#how-we-work">How We Work</a>
+      <a href="#live-dashboard">Platform</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://governance.aimmconsulting.in/sign/" target="_blank" rel="noopener">Free PDF Signer</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://calendly.com/manish-goel2690" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm desktop-only">Book a Call</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <div class="mobile-panel-head">
+    <a class="logo" href="#hero">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M20 4 L36 34 H4 Z" stroke="url(#logoGrad)" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
+        <path d="M20 16 L28 32 H12 Z" fill="url(#logoGrad)" opacity="0.9"/>
+      </svg>
+      <span><span class="logo-text">AIMM</span></span>
+    </a>
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav>
+    <a href="#dq-studio" class="mlink">DQ Studio</a>
+    <a href="#about" class="mlink">About</a>
+    <a href="#services" class="mlink">Services</a>
+    <a href="#why-us" class="mlink">Why AIMM</a>
+    <a href="#how-we-work" class="mlink">How We Work</a>
+    <a href="#live-dashboard" class="mlink">Platform</a>
+    <a href="#team" class="mlink">Team</a>
+    <a href="#faq" class="mlink">FAQ</a>
+    <a href="https://governance.aimmconsulting.in/sign/" class="mlink" target="_blank" rel="noopener">Free PDF Signer</a>
+  </nav>
+  <a href="https://calendly.com/manish-goel2690" target="_blank" rel="noopener noreferrer" class="btn btn-primary mlink">Book a Call</a>
+</div>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">MDM · Data Governance · PIM · AI-Ready Data</span>
+          <h1>Master data your business can <span class="grad-text">actually trust</span></h1>
+          <p class="lead">AIMM Consulting LLP is a specialist Master Data Management, Data Quality, Data Governance and Product Information Management (PIM/PXM) consultancy — helping US and global enterprises build the clean, governed data foundation that AI and analytics actually need to work, with US business-hours coverage and world-class delivery.</p>
+          <div class="hero-actions">
+            <a href="https://calendly.com/manish-goel2690" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Data Strategy Call</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-pill">📍 <b>Gurgaon, India · Serving US &amp; Global clients</b></span>
+            <span class="trust-pill">🕐 US business-hours coverage (EST/PST overlap)</span>
+            <span class="trust-pill">Certified: Salsify ProductXM · Informatica IDMC · ITIL</span>
+            <span class="trust-pill"><b>LLPIN:</b> ACY-7598</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="15">0</span>+</div><div class="stat-label">Years founder MDM/PIM expertise</div></div>
+            <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="100">0</span>%</div><div class="stat-label">Senior-partner led engagements</div></div>
+            <div class="stat-cell"><div class="stat-num">7+</div><div class="stat-label">Platforms: Informatica, Salsify, Reltio, Stibo &amp; more</div></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="dq-widget" id="dqWidget">
+            <div class="dq-head">
+              <span class="dq-dot"></span>
+              <span class="dq-title">AI Data Quality Engine — Live Preview</span>
+              <span class="dq-score">Score: <b id="dqScore">42</b>%</span>
+            </div>
+            <div class="dq-table">
+              <div class="dq-scanline" id="dqScan"></div>
+
+              <div class="dq-row" data-trigger="0.16">
+                <div class="dq-info">
+                  <span class="dq-line dq-dirty">
+                    <span class="dq-name">Rahul Sharma</span>
+                    <span class="dq-meta">rahul.sharma@gmail.com · Region: —</span>
+                  </span>
+                  <span class="dq-line dq-clean">
+                    <span class="dq-name">Rahul Sharma <span class="dq-merge-tag">🔗 2 records merged</span></span>
+                    <span class="dq-meta">rahul.sharma@gmail.com · Region: North</span>
+                  </span>
+                </div>
+                <span class="dq-badge">
+                  <span class="dq-line dq-dirty"><span class="dq-name">⚠ Incomplete</span></span>
+                  <span class="dq-line dq-clean"><span class="dq-name">✓ Verified</span></span>
+                </span>
+              </div>
+
+              <div class="dq-row dq-collapse" data-trigger="0.34" data-merge-target="0">
+                <div class="dq-info">
+                  <span class="dq-line dq-dirty">
+                    <span class="dq-name">R. SHARMA</span>
+                    <span class="dq-meta">rahulsharma@gmall.com</span>
+                  </span>
+                </div>
+                <span class="dq-badge">
+                  <span class="dq-line dq-dirty"><span class="dq-name">⚠ Duplicate</span></span>
+                </span>
+              </div>
+
+              <div class="dq-row" data-trigger="0.52">
+                <div class="dq-info">
+                  <span class="dq-line dq-dirty">
+                    <span class="dq-name">acme pvt ltd</span>
+                    <span class="dq-meta">accounts@acme</span>
+                  </span>
+                  <span class="dq-line dq-clean">
+                    <span class="dq-name">Acme Pvt Ltd</span>
+                    <span class="dq-meta">accounts@acme.com</span>
+                  </span>
+                </div>
+                <span class="dq-badge">
+                  <span class="dq-line dq-dirty"><span class="dq-name">⚠ Invalid Email</span></span>
+                  <span class="dq-line dq-clean"><span class="dq-name">✓ Verified</span></span>
+                </span>
+              </div>
+
+              <div class="dq-row" data-trigger="0.70">
+                <div class="dq-info">
+                  <span class="dq-line dq-dirty">
+                    <span class="dq-name">blue t shirt</span>
+                    <span class="dq-meta">SKU-2291 · Category: —</span>
+                  </span>
+                  <span class="dq-line dq-clean">
+                    <span class="dq-name">Blue T-Shirt</span>
+                    <span class="dq-meta">SKU-2291 · Category: Apparel</span>
+                  </span>
+                </div>
+                <span class="dq-badge">
+                  <span class="dq-line dq-dirty"><span class="dq-name">⚠ Incomplete</span></span>
+                  <span class="dq-line dq-clean"><span class="dq-name">✓ Verified</span></span>
+                </span>
+              </div>
+
+              <div class="dq-row" data-trigger="0.87">
+                <div class="dq-info">
+                  <span class="dq-line dq-dirty">
+                    <span class="dq-name">Priya  Patel</span>
+                    <span class="dq-meta">priya.patel@@mail.com</span>
+                  </span>
+                  <span class="dq-line dq-clean">
+                    <span class="dq-name">Priya Patel</span>
+                    <span class="dq-meta">priya.patel@mail.com</span>
+                  </span>
+                </div>
+                <span class="dq-badge">
+                  <span class="dq-line dq-dirty"><span class="dq-name">⚠ Format Error</span></span>
+                  <span class="dq-line dq-clean"><span class="dq-name">✓ Verified</span></span>
+                </span>
+              </div>
+            </div>
+            <div class="dq-foot"><span class="dq-dot"></span><span id="dqStatus">Scanning master records…</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AIMM DATA QUALITY STUDIO — PRODUCT -->
+  <section id="dq-studio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Introducing</span>
+        <h2>AIMM Data Quality Studio — <span class="grad-text">try it live</span></h2>
+        <p>Our AI-driven data quality engine, productized. Upload a supplier, customer, or product extract and watch it get profiled, cleansed, de-duplicated, and enriched — with fleet-wide health monitoring and an AI assistant built in.</p>
+      </div>
+
+      <div class="dqs-grid reveal">
+        <div class="dqs-features">
+          <ul class="dqs-list">
+            <li><span class="dqs-ic">✓</span> AI-powered cleansing — standardize, de-duplicate, and enrich supplier, customer &amp; product masters</li>
+            <li><span class="dqs-ic">✓</span> Fleet-wide health monitoring — availability, completeness, validity, compliance, and duplicates</li>
+            <li><span class="dqs-ic">✓</span> AI Assist — ask plain-English questions about your data health, grounded in real signals</li>
+            <li><span class="dqs-ic">✓</span> Before/after quality scoring with a full audit-trail change log</li>
+            <li><span class="dqs-ic">✓</span> Exportable, client-ready data quality reports</li>
+          </ul>
+          <div class="dqs-cta-row">
+            <a href="#contact" class="btn btn-primary" id="dqStudioCta">Request Live Access →</a>
+            <a href="#contact" class="btn btn-ghost">Book a Demo</a>
+          </div>
+        </div>
+
+        <div class="dash-shell dqs-preview">
+          <div class="dash-topbar">
+            <span class="dash-live" style="color:var(--accent-cyan);background:rgba(69,216,232,0.1);border-color:rgba(69,216,232,0.25);"><span class="live-dot" style="background:var(--accent-cyan);box-shadow:0 0 10px var(--accent-cyan);"></span>Preview</span>
+            <span class="dash-title">Fleet Overview &amp; AI Assist</span>
+          </div>
+
+          <div class="dqs-ring-wrap">
+            <div class="dqs-ring"><div class="dqs-ring-inner">88%</div></div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:15px;">2 sources monitored</div>
+              <div style="color:var(--text-faint);font-size:12.5px;">4 open issues across the fleet</div>
+            </div>
+          </div>
+
+          <div class="dash-grid dqs-kpis">
+            <div class="kpi"><div class="kpi-label">Completeness</div><div class="kpi-value">92<span class="unit">%</span></div></div>
+            <div class="kpi"><div class="kpi-label">Validity</div><div class="kpi-value">89<span class="unit">%</span></div></div>
+            <div class="kpi"><div class="kpi-label">Compliance</div><div class="kpi-value">95<span class="unit">%</span></div></div>
+            <div class="kpi"><div class="kpi-label">Duplicates</div><div class="kpi-value">3</div></div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-panel-head"><h4>✦ AIMM Assist</h4><span class="tag">Preview</span></div>
+            <div class="dqs-chat">
+              <div class="dqs-bubble dqs-q">Which sources need the most attention?</div>
+              <div class="dqs-bubble dqs-a">Supplier Master — 83% quality, 4 open issues. Customer Master is clean at 96%.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM MARQUEE STRIP -->
+  <div class="platform-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- set 1 -->
+      <span class="marquee-item"><span class="m-dot"></span>Informatica MDM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Salsify ProductXM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Reltio MDM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Stibo STEP</span>
+      <span class="marquee-item"><span class="m-dot"></span>Syndigo CXH</span>
+      <span class="marquee-item"><span class="m-dot"></span>Oracle PDH</span>
+      <span class="marquee-item"><span class="m-dot"></span>Akeneo PIM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Informatica IDMC</span>
+      <span class="marquee-item"><span class="m-dot"></span>Data Governance</span>
+      <span class="marquee-item"><span class="m-dot"></span>Master Data Management</span>
+      <span class="marquee-item"><span class="m-dot"></span>AI Data Readiness</span>
+      <span class="marquee-item"><span class="m-dot"></span>PIM / PXM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Data Quality</span>
+      <!-- set 2 (duplicate for seamless loop) -->
+      <span class="marquee-item"><span class="m-dot"></span>Informatica MDM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Salsify ProductXM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Reltio MDM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Stibo STEP</span>
+      <span class="marquee-item"><span class="m-dot"></span>Syndigo CXH</span>
+      <span class="marquee-item"><span class="m-dot"></span>Oracle PDH</span>
+      <span class="marquee-item"><span class="m-dot"></span>Akeneo PIM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Informatica IDMC</span>
+      <span class="marquee-item"><span class="m-dot"></span>Data Governance</span>
+      <span class="marquee-item"><span class="m-dot"></span>Master Data Management</span>
+      <span class="marquee-item"><span class="m-dot"></span>AI Data Readiness</span>
+      <span class="marquee-item"><span class="m-dot"></span>PIM / PXM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Data Quality</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid reveal">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2>15 years of watching the same expensive mistake happen</h2>
+          <p>Across Master Data Management programs inside Johnson &amp; Johnson, Reckitt, and Bayer — delivered through TCS, Deloitte USI, WPP, IBM, and Accenture — one pattern repeated itself project after project: the technology was rarely what derailed things. Duplicate vendor records, mismatched product hierarchies, and unreliable customer masters quietly ate timelines and budgets long before anyone blamed the software. Nobody owned the unglamorous work of making the data trustworthy — until it broke something expensive.</p>
+          <p>AIMM Consulting exists to make that work the main event, not an afterthought. Manish Goel leads with platform-agnostic expertise across Informatica MDM/IDMC, Salsify ProductXM, Syndigo CXH, Oracle PDH/EDQ, Reltio MDM, Stibo STEP, and Akeneo — applied to your stack, not a single vendor's playbook. Ankita Pandey brings the agile discipline to deliver it in sprints, not multi-year rollouts. And increasingly, we build the AI tooling ourselves — like AIMM Data Quality Studio — so that pattern-recognition scales beyond just our own hours.</p>
+        </div>
+        <div class="mission-card">
+          <span class="label">Our Mission</span>
+          <blockquote>"We help enterprises turn fragmented, untrusted data into a governed, AI-ready foundation — the same unglamorous work that quietly makes or breaks every transformation program, delivered in sprints, not years."</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Expertise</span>
+        <h2>Data consulting solutions built for the AI era</h2>
+        <p>Specialist services across the full enterprise data lifecycle — from strategy to platform implementation to ongoing governance.</p>
+      </div>
+      <div class="grid grid-4 reveal">
+        <div class="card"><div class="icon">🗂️</div><h3>Master Data Management (MDM)</h3><p>MDM strategy, architecture and implementation across Informatica MDM/IDMC, Reltio, and other leading platforms.</p></div>
+        <div class="card"><div class="icon">✅</div><h3>Data Quality &amp; Profiling</h3><p>Data quality assessments, cleansing rules, match/merge logic, and ongoing DQ monitoring frameworks.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Data Governance</h3><p>Governance operating models, stewardship frameworks, policies, and metrics that actually get adopted by the business.</p></div>
+        <div class="card"><div class="icon">🏷️</div><h3>PIM / PXM</h3><p>Product Information Management implementation on Salsify, Syndigo, Stibo STEP, and Informatica Product 360 for clean, channel-ready product data.</p></div>
+        <div class="card"><div class="icon">🤖</div><h3>AI Data Readiness</h3><p>Assessing and remediating data foundations so GenAI, analytics, and ML initiatives aren't built on untrustworthy data.</p></div>
+        <div class="card"><div class="icon">🧭</div><h3>Data Strategy &amp; Architecture</h3><p>Target-state data architecture, platform selection, and multi-year data roadmaps aligned to business priorities.</p></div>
+        <div class="card"><div class="icon">🔁</div><h3>Data Migration &amp; Modernization</h3><p>Legacy-to-modern platform migrations with minimal business disruption and rigorous data validation.</p></div>
+        <div class="card"><div class="icon">📋</div><h3>Agile Program Delivery</h3><p>Scrum-led delivery of data programs in iterative sprints with clear sprint goals, not multi-year waterfall rollouts.</p></div>
+      </div>
+      <p style="margin-top:30px; color:var(--text-muted); font-size:14.5px;">Not sure where to start? <a href="#contact" class="team-link">Book a free 30-min consultation →</a></p>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why-us">
+    <canvas class="network-canvas" id="networkCanvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Value Proposition</span>
+        <h2>Why partner with us</h2>
+        <p>Deep platform expertise paired with agile, business-aligned delivery — not generic IT advisory.</p>
+      </div>
+      <div class="grid grid-3 reveal">
+        <div class="card"><div class="icon">🧠</div><h3>15+ Years Specialist Expertise</h3><p>Not generalists — our founder has spent 15+ years exclusively in MDM, PIM, Data Governance and Data Quality.</p></div>
+        <div class="card"><div class="icon">🔌</div><h3>Platform-Agnostic</h3><p>Hands-on across Informatica, Salsify, Syndigo, Oracle, Reltio, Stibo and Akeneo — we recommend what fits your stack, not one vendor.</p></div>
+        <div class="card"><div class="icon">🏃</div><h3>Agile, Scrum-Led Delivery</h3><p>Programs run in transparent sprints under certified Scrum leadership, with visible progress every two weeks, not silence for six months.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Senior Consultants Only</h3><p>We do not pass clients down to junior analysts. You work directly with experienced partners on every call.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Credible MCA Structure</h3><p>A legally registered LLP under the MCA, ensuring complete compliance, corporate transparency, and governance.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>US &amp; Global Delivery</h3><p>Serving enterprises across the US and worldwide, with dedicated US business-hours coverage (EST/PST overlap) so your teams are never waiting on a time-zone gap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section id="how-we-work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Methodology</span>
+        <h2>Our engagement process</h2>
+        <p>A structured, four-step path from data assessment to a governed, AI-ready foundation.</p>
+      </div>
+      <div class="process-grid reveal">
+        <div class="process-step"><div class="process-num">01</div><h4>Data Discovery Call</h4><p>A free 30-minute call to understand your data landscape, pain points, and target outcomes. <a href="https://calendly.com/manish-goel2690" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">Book directly on Calendly →</a></p></div>
+        <div class="process-step"><div class="process-num">02</div><h4>Assessment &amp; Roadmap</h4><p>We audit data quality, governance maturity and platform fit, then present a clear roadmap and proposal.</p></div>
+        <div class="process-step"><div class="process-num">03</div><h4>Agile Sprint Delivery</h4><p>Implementation runs in time-boxed sprints with sprint reviews, led by a certified Scrum Master.</p></div>
+        <div class="process-step"><div class="process-num">04</div><h4>Govern &amp; Scale</h4><p>We hand over a working governance model, train your stewards, and map the next phase of the data program.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE AI DASHBOARD -->
+  <section id="live-dashboard">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Live Platform</span>
+        <h2>AI-powered data operations, <span class="grad-text">in real time</span></h2>
+        <p>A live look at how our AI-driven data quality engine continuously profiles, cleanses, matches, and enriches enterprise master data — around the clock.</p>
+      </div>
+
+      <div class="dash-shell reveal">
+        <div class="dash-topbar">
+          <span class="dash-live"><span class="live-dot"></span>Live</span>
+          <span class="dash-title">AIMM Data Quality Engine · Enterprise Master Data Pipeline</span>
+          <span class="dash-clock" id="dashClock">--:--:--</span>
+        </div>
+
+        <div class="dash-grid">
+          <div class="kpi">
+            <div class="kpi-label">Records Processed</div>
+            <div class="kpi-value"><span id="kpiRecords">0</span></div>
+            <div class="kpi-trend up">▲ <span id="kpiRecordsRate">0</span>/sec</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Data Quality Score</div>
+            <div class="kpi-value"><span id="kpiQuality">0</span><span class="unit">%</span></div>
+            <div class="kpi-trend up">▲ improving</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Duplicates Merged</div>
+            <div class="kpi-value"><span id="kpiDupes">0</span></div>
+            <div class="kpi-trend up">▲ golden records</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Issues Flagged</div>
+            <div class="kpi-value"><span id="kpiIssues">0</span></div>
+            <div class="kpi-trend warn">● under review</div>
+          </div>
+        </div>
+
+        <div class="dash-lower">
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <h4>Records Cleansed / Hour</h4>
+              <span class="tag">last 8 hrs</span>
+            </div>
+            <div class="chart" id="dashChart">
+              <div class="bar-col"><div class="bar" style="height:40%"></div><span class="bar-label">08h</span></div>
+              <div class="bar-col"><div class="bar alt" style="height:55%"></div><span class="bar-label">09h</span></div>
+              <div class="bar-col"><div class="bar" style="height:48%"></div><span class="bar-label">10h</span></div>
+              <div class="bar-col"><div class="bar alt" style="height:70%"></div><span class="bar-label">11h</span></div>
+              <div class="bar-col"><div class="bar" style="height:62%"></div><span class="bar-label">12h</span></div>
+              <div class="bar-col"><div class="bar alt" style="height:80%"></div><span class="bar-label">13h</span></div>
+              <div class="bar-col"><div class="bar" style="height:73%"></div><span class="bar-label">14h</span></div>
+              <div class="bar-col"><div class="bar alt" style="height:90%"></div><span class="bar-label">15h</span></div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <h4>Live Activity Feed</h4>
+              <span class="tag">AI agent</span>
+            </div>
+            <div class="feed" id="dashFeed">
+              <!-- JS injects feed items -->
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-foot">
+          <div class="dash-progress-wrap">
+            <div class="dash-progress-label"><span>Current batch — customer master reconciliation</span><span id="dashPct">0%</span></div>
+            <div class="dash-progress-bar"><div class="dash-progress-fill" id="dashFill"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section id="sectors">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sectors</span>
+        <h2>Our core sector focus</h2>
+        <p>Master data, product data and governance challenges look different in every industry — we apply domain context to each.</p>
+      </div>
+      <div class="sector-row reveal">
+        <span class="sector-chip"><span class="dot"></span>Retail &amp; D2C / E-commerce</span>
+        <span class="sector-chip"><span class="dot"></span>CPG &amp; Manufacturing</span>
+        <span class="sector-chip"><span class="dot"></span>Pharma &amp; Healthcare</span>
+        <span class="sector-chip"><span class="dot"></span>Technology &amp; SaaS</span>
+        <span class="sector-chip"><span class="dot"></span>BFSI</span>
+        <span class="sector-chip"><span class="dot"></span>Supply Chain &amp; Logistics</span>
+        <span class="sector-chip"><span class="dot"></span>Real Estate &amp; Construction</span>
+        <span class="sector-chip"><span class="dot"></span>Professional Services</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Leadership</span>
+        <h2>Meet the partners</h2>
+        <p>Founder-led data expertise, paired with agile delivery discipline, on every engagement.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="avatar-ring"><div class="avatar">MG</div></div>
+          <div>
+            <h4>Manish Goel</h4>
+            <span class="team-role">Co-Founder &amp; Designated Partner — MDM, Data Governance &amp; PIM</span>
+            <p class="bio">Enterprise Solution Architect with 15+ years specializing in Master Data Management, Data Quality, Data Governance and Product Information Management — hands-on across Informatica MDM/IDMC, Salsify ProductXM, Syndigo CXH, Oracle PDH/EDQ, Reltio MDM, Stibo STEP, Informatica Product 360 and Akeneo. Certified in Salsify ProductXM, Informatica Cloud Lakehouse Data Management (IDMC), and ITIL.</p>
+            <a href="https://linkedin.com" class="team-link" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="avatar-ring"><div class="avatar">AP</div></div>
+          <div>
+            <h4>Ankita Pandey</h4>
+            <span class="team-role">Co-Founder &amp; Designated Partner — Certified Scrum Master</span>
+            <p class="bio">Co-founder and Designated Partner at AIMM Consulting. A certified Scrum Master, Ankita leads agile delivery for every data program — running sprints, removing delivery blockers, and keeping cross-functional teams aligned to business outcomes rather than calendar dates.</p>
+            <a href="https://linkedin.com" class="team-link" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Success Stories</span>
+        <h2>What founders &amp; leaders say</h2>
+        <p class="testi-note">Sample testimonials — to be replaced with verified client feedback prior to final launch.</p>
+      </div>
+      <div class="testi-grid reveal">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"AIMM helped us untangle years of duplicate customer and vendor records across three ERPs. Their MDM implementation cut data reconciliation time by 60% within the first quarter."</p>
+          <div class="testi-author">Rajesh Singhal</div>
+          <div class="testi-role">Head of IT, NCR Manufacturing Group</div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Our product catalog was a mess across marketplaces. AIMM's PIM implementation on Salsify gave us one clean source of product data feeding every channel — and Ankita's sprint cadence kept the whole rollout on track."</p>
+          <div class="testi-author">Neha Sharma</div>
+          <div class="testi-role">VP E-commerce, StackFlow Retail</div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Before we could even pilot GenAI use cases, we needed our master data fixed. AIMM's data governance framework gave our stewards real ownership instead of a policy nobody read."</p>
+          <div class="testi-author">Vikram Malhotra</div>
+          <div class="testi-role">CIO, Malhotra Infra Group</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENT -->
+  <section id="engagement">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Engagement</span>
+        <h2>How we partner</h2>
+        <p>Clear engagement structures for data programs of every size, delivered in agile sprints.</p>
+      </div>
+      <div class="plan-grid reveal">
+        <div class="plan-card">
+          <span class="label">Project-Based</span>
+          <h3>Fixed-Scope MDM/PIM Implementation</h3>
+          <ul>
+            <li>Defined platform &amp; deliverables</li>
+            <li>Fixed timelines (typically 2–4 months)</li>
+            <li>Sprint-based milestones</li>
+            <li>Transparent commercial quote</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Get a Custom Quote →</a>
+        </div>
+        <div class="plan-card featured">
+          <span class="plan-badge">Recommended</span>
+          <span class="label">Retainer Advisory</span>
+          <h3>Ongoing Data Governance Partnership</h3>
+          <ul>
+            <li>Dedicated hours monthly</li>
+            <li>Weekly sprint check-ins</li>
+            <li>MDM, DQ &amp; governance support</li>
+            <li>Rolling 30-day cancellation</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Secure Retainer →</a>
+        </div>
+        <div class="plan-card">
+          <span class="label">Fractional Consulting</span>
+          <h3>Embedded Data Architect / Scrum Master</h3>
+          <ul>
+            <li>Embedded senior data architect</li>
+            <li>Or embedded Scrum Master for your data team</li>
+            <li>Part-time leadership embed</li>
+            <li>Minimum 3-month contract</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Request Details →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+        <p>Clear answers to common questions about MDM, data governance and how we work.</p>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q"><span>What is MDM and why does my business need it?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Master Data Management (MDM) creates one trusted, consistent record for core entities like customers, products, or vendors across all your systems. Without it, AI, analytics, and reporting initiatives end up built on duplicate, conflicting, or stale data.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Which platforms do you work with?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>We're platform-agnostic with hands-on delivery experience across Informatica MDM/IDMC, Salsify ProductXM, Syndigo CXH, Oracle PDH/EDQ, Reltio MDM, Stibo STEP, Informatica Product 360 and Akeneo. We recommend the platform that fits your environment, not a single vendor's agenda.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How long does a typical MDM or PIM engagement last?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Project-based implementations typically run 2–4 months depending on scope and platform. For ongoing data governance and stewardship, we operate on flexible monthly retainer agreements with a 30-day notice cycle.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How do you work with clients in different time zones?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>We operate a remote-first delivery model and work with clients across the US and globally. Our team maintains dedicated US business-hours coverage (EST/PST overlap) for live collaboration, stand-ups, and stakeholder reviews, while sprint delivery and data engineering continue across our own working hours — giving you effective follow-the-sun progress.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Can you help us get ready for AI and GenAI initiatives?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes — this is core to what we do. We assess your existing master and product data for quality, completeness and governance gaps, then remediate the foundation so AI/ML and GenAI initiatives aren't undermined by untrustworthy data.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How is AIMM different from large consulting firms?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Large firms often pitch with senior partners and pass implementation down to junior analysts. At AIMM, you work directly with experienced designated partners on every sprint, with delivery led by a certified Scrum Master rather than a multi-year waterfall plan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Let's talk about your data</h2>
+        <p>Schedule a free 30-minute consultation with our partners — or use the form below for a detailed proposal.</p>
+        <div style="margin-top:16px; margin-bottom:40px;">
+          <a href="https://calendly.com/manish-goel2690" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="gap:10px;">
+            <span>📅</span> Book a Free 30-Min Call on Calendly
+          </a>
+        </div>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-info-card">
+          <div class="info-row"><div class="ic">📍</div><div><h5>Head Office</h5><p>Gurgaon, India<br>Serving US &amp; Global clients</p></div></div>
+          <div class="info-row"><div class="ic">🕐</div><div><h5>Coverage</h5><p>US business-hours coverage (EST/PST overlap)</p></div></div>
+          <div class="info-row"><div class="ic">✉️</div><div><h5>Email Us</h5><p><a href="mailto:info@aimmconsulting.in">info@aimmconsulting.in</a></p></div></div>
+          <div class="info-row"><div class="ic">💼</div><div><h5>Careers / HR</h5><p><a href="mailto:hr@aimmconsulting.in">hr@aimmconsulting.in</a></p></div></div>
+          <div class="info-row"><div class="ic">🤝</div><div><h5>Founders</h5><p>Manish Goel &amp; Ankita Pandey, Designated Partners</p></div></div>
+        </div>
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="f-name">Full Name *</label><input id="f-name" name="name" type="text" required placeholder="Your name"></div>
+              <div class="field"><label for="f-company">Company Name *</label><input id="f-company" name="company" type="text" required placeholder="Company"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="f-email">Corporate Email *</label><input id="f-email" name="email" type="email" required placeholder="you@company.com"></div>
+              <div class="field"><label for="f-phone">Phone Number *</label><input id="f-phone" name="phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit number"></div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-service">Service Interested In</label>
+                <select id="f-service" name="service">
+                  <option>Master Data Management (MDM)</option>
+                  <option>Data Quality &amp; Profiling</option>
+                  <option>Data Governance</option>
+                  <option>PIM / PXM</option>
+                  <option>AI Data Readiness</option>
+                  <option>Data Strategy &amp; Architecture</option>
+                  <option>Data Migration &amp; Modernization</option>
+                  <option>Agile Program Delivery</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-budget">Expected Consulting Budget</label>
+                <select id="f-budget" name="budget">
+                  <option>Under ₹2 Lakhs</option>
+                  <option>₹2 Lakhs – ₹5 Lakhs</option>
+                  <option>₹5 Lakhs – ₹10 Lakhs</option>
+                  <option>Above ₹10 Lakhs</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="f-message">Describe Your Project *</label><textarea id="f-message" name="message" rows="4" required placeholder="Tell us about your goals..."></textarea></div>
+            <p class="field-error" id="formError" style="display:none; color:var(--pink-light); font-size:13px; margin:-6px 0 14px;"></p>
+            <button type="submit" class="btn btn-primary">Submit Proposal Request</button>
+          </form>
+          <div class="success-box" id="successBox" style="display:none;">
+            <div class="check">✓</div>
+            <h4>Request Submitted Successfully</h4>
+            <p>Your email app should now be open with this request ready to send to <strong>info@aimmconsulting.in</strong>. Hit send there to complete your request — one of our Designated Partners will respond within 24 hours.</p>
+            <button class="btn btn-ghost" id="resetForm">Submit Another Request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#hero">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><path d="M20 4 L36 34 H4 Z" stroke="url(#logoGrad)" stroke-width="3.2" stroke-linejoin="round" fill="none"/><path d="M20 16 L28 32 H12 Z" fill="url(#logoGrad)" opacity="0.9"/></svg>
+          <span class="logo-text">AIMM</span>
+        </a>
+        <p>Specialist Master Data Management, Data Quality, Data Governance &amp; PIM consultancy for the AI era.</p>
+        <p class="founders-line">Co-founded by Manish Goel &amp; Ankita Pandey</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul><li><a href="#about">About Us</a></li><li><a href="#why-us">Why AIMM</a></li><li><a href="#how-we-work">How We Work</a></li><li><a href="#team">Meet the Partners</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://governance.aimmconsulting.in/sign/" target="_blank" rel="noopener">Free PDF Signer</a></li></ul>
+      </div>
+      <div>
+        <h5>Our Services</h5>
+        <ul><li><a href="#services">Master Data Management</a></li><li><a href="#services">Data Quality &amp; Profiling</a></li><li><a href="#services">Data Governance</a></li><li><a href="#services">PIM / PXM</a></li><li><a href="#services">AI Data Readiness</a></li></ul>
+      </div>
+      <div>
+        <h5>Head Office</h5>
+        <p style="color:var(--text-muted); font-size:14px; line-height:1.6;">Gurgaon, India<br>Serving US &amp; Global clients<br><span style="color:var(--text-faint);">US business-hours coverage</span></p>
+        <p style="color:var(--text-muted); font-size:14px; margin-top:10px;">Email: <a href="mailto:info@aimmconsulting.in" style="color:var(--accent-cyan);">info@aimmconsulting.in</a></p>
+        <p style="color:var(--text-muted); font-size:14px; margin-top:4px;">Careers: <a href="mailto:hr@aimmconsulting.in" style="color:var(--accent-cyan);">hr@aimmconsulting.in</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>AIMM Consulting LLP is a registered Limited Liability Partnership under the Ministry of Corporate Affairs, Government of India. LLPIN: ACY-7598.</span>
+      <span>© 2026 AIMM Consulting LLP. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/919999999999?text=Hi%20AIMM%20Consulting,%20I%20would%20like%20to%20book%20a%20strategy%20consultation." target="_blank" rel="noopener noreferrer" aria-label="Chat with AIMM Consulting on WhatsApp">💬</a>
+
+<script>
+  // scroll progress
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+  });
+
+  // mobile menu
+  const panel = document.getElementById('mobilePanel');
+  document.getElementById('menuToggle').addEventListener('click', () => panel.classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', () => panel.classList.remove('open'));
+  document.querySelectorAll('.mlink').forEach(l => l.addEventListener('click', () => panel.classList.remove('open')));
+
+  // unified smooth-scroll for every in-page anchor link (header nav, mobile menu, footer quick links,
+  // service/plan CTAs, etc.) — accounts for the sticky header height so the target section is never
+  // hidden underneath it, which is what makes anchor links look "broken" on a page with a fixed nav.
+  const headerEl = document.querySelector('header.nav');
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const hash = link.getAttribute('href');
+      if(!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if(!target) return;
+      e.preventDefault();
+      panel.classList.remove('open');
+      const headerHeight = headerEl ? headerEl.offsetHeight : 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 16;
+      window.scrollTo({ top, behavior: 'smooth' });
+      if(history.pushState){ history.pushState(null, '', hash); }
+    });
+  });
+
+  // ===== AIMM DQ Studio — Try It Live CTA =====
+  // ⬇️ Once your app is deployed (see DEPLOY.md), paste its URL here and this
+  // button automatically becomes a real "Try It Live" link. Leave blank and it
+  // safely points to the contact form instead, asking prospects to request access.
+  const DQ_STUDIO_LIVE_URL = ""; // e.g. "https://aimm-dq-studio-production.up.railway.app"
+  const dqCta = document.getElementById('dqStudioCta');
+  if(dqCta){
+    if(DQ_STUDIO_LIVE_URL){
+      dqCta.href = DQ_STUDIO_LIVE_URL;
+      dqCta.target = '_blank';
+      dqCta.rel = 'noopener noreferrer';
+      dqCta.textContent = 'Try It Live →';
+    }
+  }
+
+  // reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // animated counters
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const tick = () => {
+          current += step;
+          if(current >= target){ el.textContent = target; return; }
+          el.textContent = current;
+          requestAnimationFrame(tick);
+        };
+        tick();
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+      if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  // contact form: validate, then hand off to the visitor's email client (mailto) since this is a
+  // static site with no backend. Swap CONTACT_ENDPOINT for a Formspree/Web3Forms URL later if you'd
+  // rather collect leads directly instead of relying on the visitor's mail app.
+  const CONTACT_EMAIL = 'info@aimmconsulting.in';
+  const form = document.getElementById('contactForm');
+  const successBox = document.getElementById('successBox');
+  const formError = document.getElementById('formError');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!form.checkValidity()){
+      formError.textContent = 'Please fill in all required fields with a valid email and 10-digit phone number.';
+      formError.style.display = 'block';
+      form.reportValidity();
+      return;
+    }
+    formError.style.display = 'none';
+
+    const data = {
+      name: document.getElementById('f-name').value,
+      company: document.getElementById('f-company').value,
+      email: document.getElementById('f-email').value,
+      phone: document.getElementById('f-phone').value,
+      service: document.getElementById('f-service').value,
+      budget: document.getElementById('f-budget').value,
+      message: document.getElementById('f-message').value
+    };
+
+    const subject = `Strategy Call Request — ${data.company}`;
+    const body =
+      `Name: ${data.name}\n` +
+      `Company: ${data.company}\n` +
+      `Email: ${data.email}\n` +
+      `Phone: ${data.phone}\n` +
+      `Service Interested In: ${data.service}\n` +
+      `Expected Budget: ${data.budget}\n\n` +
+      `Project Description:\n${data.message}`;
+
+    const mailtoLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+
+    form.style.display = 'none';
+    successBox.style.display = 'block';
+  });
+
+  document.getElementById('resetForm').addEventListener('click', () => {
+    form.reset();
+    form.style.display = 'block';
+    successBox.style.display = 'none';
+  });
+
+  // ============ reduced motion check (shared) ============
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ============ AI DATA QUALITY WIDGET ============
+  (function initDQWidget(){
+    const widget = document.getElementById('dqWidget');
+    if(!widget) return;
+    const rows = Array.from(widget.querySelectorAll('.dq-row'));
+    const scanline = document.getElementById('dqScan');
+    const scoreEl = document.getElementById('dqScore');
+    const statusEl = document.getElementById('dqStatus');
+
+    if(prefersReducedMotion){
+      rows.forEach(r => {
+        r.classList.add('is-clean');
+        if(r.dataset.mergeTarget){
+          const target = rows[parseInt(r.dataset.mergeTarget,10)];
+          if(target) target.classList.add('merged');
+        }
+      });
+      if(scanline) scanline.style.display = 'none';
+      if(scoreEl) scoreEl.textContent = '99';
+      if(statusEl) statusEl.textContent = 'All master records verified';
+      return;
+    }
+
+    const DURATION = 9000;
+    const PAUSE = 2400;
+    let start = performance.now();
+    let phase = 'scan';
+    let pauseStart = 0;
+
+    function reset(){
+      rows.forEach(r => r.classList.remove('is-clean', 'merged'));
+      if(scoreEl) scoreEl.textContent = '42';
+      if(statusEl) statusEl.textContent = 'Scanning master records…';
+      start = performance.now();
+      phase = 'scan';
+    }
+
+    function tick(now){
+      if(phase === 'scan'){
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / DURATION, 1);
+        if(scanline) scanline.style.top = (progress * 100) + '%';
+        let cleanCount = 0;
+        rows.forEach((r, i) => {
+          const t = parseFloat(r.dataset.trigger);
+          if(progress >= t && !r.classList.contains('is-clean')){
+            r.classList.add('is-clean');
+            if(r.dataset.mergeTarget){
+              const target = rows[parseInt(r.dataset.mergeTarget, 10)];
+              if(target) target.classList.add('merged');
+            }
+          }
+          if(r.classList.contains('is-clean')) cleanCount++;
+        });
+        if(scoreEl){
+          const score = Math.round(42 + (cleanCount / rows.length) * 57);
+          scoreEl.textContent = score;
+        }
+        if(progress >= 1){
+          phase = 'pause';
+          pauseStart = now;
+          if(statusEl) statusEl.textContent = 'All master records verified';
+          if(scoreEl) scoreEl.textContent = '99';
+        }
+      } else if(now - pauseStart >= PAUSE){
+        reset();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // ============ NETWORK CANVAS BACKDROP ============
+  (function initNetworkCanvas(){
+    const canvas = document.getElementById('networkCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, nodes;
+
+    function resize(){
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = canvas.width = rect.width;
+      h = canvas.height = rect.height;
+    }
+
+    function makeNodes(){
+      const count = w < 700 ? 16 : 28;
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25
+      }));
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, w, h);
+      nodes.forEach(n => {
+        n.x += n.vx; n.y += n.vy;
+        if(n.x < 0 || n.x > w) n.vx *= -1;
+        if(n.y < 0 || n.y > h) n.vy *= -1;
+      });
+      for(let i = 0; i < nodes.length; i++){
+        for(let j = i + 1; j < nodes.length; j++){
+          const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < 160){
+            ctx.strokeStyle = `rgba(124,155,255,${0.16 * (1 - dist/160)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(77,216,232,0.5)';
+        ctx.fill();
+      });
+      if(!prefersReducedMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    makeNodes();
+    draw();
+    window.addEventListener('resize', () => { resize(); makeNodes(); if(prefersReducedMotion) draw(); });
+  })();
+
+  // ============ LIVE AI DASHBOARD ============
+  (function initDashboard(){
+    const shell = document.querySelector('.dash-shell');
+    if(!shell) return;
+
+    const elRecords = document.getElementById('kpiRecords');
+    const elRate = document.getElementById('kpiRecordsRate');
+    const elQuality = document.getElementById('kpiQuality');
+    const elDupes = document.getElementById('kpiDupes');
+    const elIssues = document.getElementById('kpiIssues');
+    const elClock = document.getElementById('dashClock');
+    const feed = document.getElementById('dashFeed');
+    const chart = document.getElementById('dashChart');
+    const fill = document.getElementById('dashFill');
+    const pct = document.getElementById('dashPct');
+
+    let records = 1284700 + Math.floor(Math.random()*40000);
+    let quality = 96.2;
+    let dupes = 18450 + Math.floor(Math.random()*500);
+    let issues = 42 + Math.floor(Math.random()*20);
+    let batchPct = 12 + Math.floor(Math.random()*20);
+
+    function fmt(n){ return n.toLocaleString('en-US'); }
+
+    // clock
+    function updateClock(){
+      const d = new Date();
+      if(elClock) elClock.textContent = d.toLocaleTimeString('en-US', { hour12:false });
+    }
+    updateClock();
+
+    // feed templates
+    const feedTemplates = [
+      { ic:'ok', cls:'ok', txt:'Verified <b>{name}</b> — address standardized' },
+      { ic:'🔗', cls:'merge', txt:'Merged duplicate <b>{name}</b> → golden record' },
+      { ic:'✨', cls:'enrich', txt:'Enriched <b>{sku}</b> with category + attributes' },
+      { ic:'ok', cls:'ok', txt:'Validated email for <b>{name}</b>' },
+      { ic:'✨', cls:'enrich', txt:'Normalized vendor name <b>{company}</b>' },
+      { ic:'🔗', cls:'merge', txt:'Resolved 3-way match on <b>{name}</b>' },
+      { ic:'ok', cls:'ok', txt:'Completed missing region for <b>{company}</b>' },
+      { ic:'✨', cls:'enrich', txt:'De-duplicated <b>{sku}</b> across 2 channels' }
+    ];
+    const names = ['Rahul Sharma','Priya Patel','Amit Kumar','Sneha Reddy','Vikram Singh','Anjali Mehta','Arjun Nair','Kavya Iyer','John Carter','Maria Lopez','David Chen','Emma Wilson'];
+    const skus = ['SKU-2291','SKU-8830','SKU-1043','SKU-5567','SKU-9921','SKU-3345'];
+    const companies = ['Acme Pvt Ltd','Nova Retail','BlueSky Foods','Vertex Corp','Orion Traders','Summit Goods'];
+
+    function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+    function makeFeedItem(){
+      const t = pick(feedTemplates);
+      let txt = t.txt.replace('{name}', pick(names)).replace('{sku}', pick(skus)).replace('{company}', pick(companies));
+      const icon = t.ic === 'ok' ? '✓' : t.ic;
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-US', { hour12:false });
+      const row = document.createElement('div');
+      row.className = 'feed-item';
+      row.innerHTML = '<span class="feed-ic '+t.cls+'">'+icon+'</span><span class="feed-txt">'+txt+'</span><span class="feed-time">'+time+'</span>';
+      return row;
+    }
+
+    // seed feed
+    for(let i=0;i<5;i++){ feed.appendChild(makeFeedItem()); }
+
+    function updateKPIs(){
+      const inc = 40 + Math.floor(Math.random()*80);
+      records += inc;
+      if(elRecords) elRecords.textContent = fmt(records);
+      if(elRate) elRate.textContent = inc;
+
+      quality += (Math.random()-0.35)*0.08;
+      quality = Math.max(95.5, Math.min(99.4, quality));
+      if(elQuality) elQuality.textContent = quality.toFixed(1);
+
+      if(Math.random() > 0.4){ dupes += Math.floor(Math.random()*4)+1; }
+      if(elDupes) elDupes.textContent = fmt(dupes);
+
+      issues += Math.floor(Math.random()*5) - 2;
+      issues = Math.max(8, issues);
+      if(elIssues) elIssues.textContent = issues;
+
+      batchPct += Math.random()*3;
+      if(batchPct >= 100){ batchPct = 4 + Math.random()*8; }
+      if(fill) fill.style.width = batchPct.toFixed(0)+'%';
+      if(pct) pct.textContent = batchPct.toFixed(0)+'%';
+    }
+
+    function shuffleChart(){
+      if(!chart) return;
+      chart.querySelectorAll('.bar').forEach(bar => {
+        const h = 35 + Math.floor(Math.random()*60);
+        bar.style.height = h+'%';
+      });
+    }
+
+    if(prefersReducedMotion){
+      // static populated state
+      if(elRecords) elRecords.textContent = fmt(records);
+      if(elRate) elRate.textContent = '62';
+      if(elQuality) elQuality.textContent = quality.toFixed(1);
+      if(elDupes) elDupes.textContent = fmt(dupes);
+      if(elIssues) elIssues.textContent = issues;
+      if(fill) fill.style.width = '68%';
+      if(pct) pct.textContent = '68%';
+      return;
+    }
+
+    // only run heavy loops when the dashboard is on screen
+    let running = false;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { running = e.isIntersecting; });
+    }, { threshold: 0.15 });
+    io.observe(shell);
+
+    setInterval(updateClock, 1000);
+    setInterval(() => { if(running) updateKPIs(); }, 900);
+    setInterval(() => {
+      if(!running) return;
+      const item = makeFeedItem();
+      feed.insertBefore(item, feed.firstChild);
+      while(feed.children.length > 6){ feed.removeChild(feed.lastChild); }
+    }, 2200);
+    setInterval(() => { if(running) shuffleChart(); }, 3500);
+  })();
+
+  // ============ CARD SPOTLIGHT HOVER ============
+  if(!prefersReducedMotion){
+    document.querySelectorAll('.card, .team-card, .plan-card, .testi-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%';
+        const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%';
+        card.style.setProperty('--mx', x);
+        card.style.setProperty('--my', y);
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
