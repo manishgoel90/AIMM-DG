@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free PDF Signer — Sign PDFs Online, No Upload | AIMM Sign</title>
+<meta name="description" content="Sign any PDF free in your browser. Draw, type or upload a signature, add initials, names, dates and text, and download a signed PDF with a certificate of completion. Files never leave your device.">
+<meta property="og:title" content="AIMM Sign — Free private PDF signer">
+<meta property="og:description" content="Sign PDFs in your browser. No upload, no signup.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, trustworthy — a notary's desk, not a toy.
+   IDEA: the signing table — white paper on a grey desk, one blue pen.
+   PICTURE: the document itself, large, with live fields sitting on it.
+   COLOUR and TYPE: white + ink, ultramarine pen as the single brand colour; Space Grotesk + Inter, script faces for signatures.
+   LAYOUT: tool rail | pages | signer panel; stacks to tools, pages, panel on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--desk:light-dark(#e7e9ee,#08090c);--ink:light-dark(#12141a,#eceef3);--mute:light-dark(#5b6170,#9aa1b1);--line:light-dark(#dfe2e8,#262a33);--pen:light-dark(#2b35e8,#7d86ff);--penbg:light-dark(#eef0ff,#1b1e3a);--ok:light-dark(#0b7a4b,#48d597);--bad:#d33a2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
+.btn.pri{background:var(--pen);border-color:var(--pen);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--pen);font-weight:600;min-height:36px;padding:0 6px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pen) 45%,transparent);outline-offset:2px}
+.hint{color:var(--mute);font-size:13px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;align-items:center;gap:14px;padding:10px max(2vw,14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;white-space:nowrap;color:inherit;text-decoration:none}.brand b{color:var(--pen)}
+.trust{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
+.top .sp{flex:1}.docname{font-weight:600;max-width:30ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.trust{display:none}}
+</style>
+<header class="top">
+ <a class="brand" href="https://aimmconsulting.in" title="AIMM Consulting"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--pen)"/><path d="M6 21.5c3-1 4.6-8.5 7-8.5s-.4 7.5 3 7.5 3-5 5.2-5 1.8 3 4.8 3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><path d="M7 25h18" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/></svg>AIMM <b>Sign</b></a>
+ <span class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Files are processed on your device and never uploaded</span>
+ <span class="sp"></span>
+ <span class="docname" id="docName"></span>
+ <button class="btn" id="openBtn">Open PDF</button>
+ <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+</header>
+
+<style>
+.app{flex:1;min-height:0;display:grid;grid-template-columns:210px minmax(0,1fr) 310px}
+.rail{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.rail h3{font:600 12px Inter,sans-serif;color:var(--mute);margin:10px 8px 6px}
+.tool{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;font-weight:500;width:100%}
+.tool:hover{background:var(--penbg)}.tool.on{background:var(--penbg);border-color:var(--pen);color:var(--pen)}.tool svg{flex:none}
+.sigbox{display:flex;flex-direction:column;gap:6px}
+.sigprev{border:1px dashed var(--line);border-radius:10px;padding:6px 8px;min-height:58px;display:grid;place-items:center;background:#fff;color:#5b6170;font-size:13px;width:100%}
+.sigprev img{max-height:44px;max-width:100%}
+.stage{background:var(--desk);overflow:auto;padding:28px 24px;position:relative}
+.stage.over{outline:3px dashed var(--pen);outline-offset:-10px}
+.pages{display:flex;flex-direction:column;align-items:center;gap:30px}
+.pg{position:relative;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1),0 10px 30px rgba(0,0,0,.10);width:100%;max-width:880px}
+.pg canvas{display:block;width:100%;height:auto}.pg .lay{position:absolute;inset:0}
+.pgn{position:absolute;right:0;top:-22px;font-size:12px;color:var(--mute)}
+.placing .pg{cursor:crosshair}
+.panel{border-left:1px solid var(--line);padding:18px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+@media(max-width:980px){body{height:auto}.app{grid-template-columns:minmax(0,1fr)}
+ .rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding:8px}
+ .rail h3,.rail .sigbox{display:none}.tool{width:auto;flex:none}.stage{min-height:72vh;padding:26px 12px}.panel{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<main class="app">
+ <nav class="rail" aria-label="Fields">
+  <h3>Place on page</h3>
+  <button class="tool" data-tool="signature"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c3-1 4-9 6.5-9S9 16 12 16s3-4 5-4 1.5 2.5 4 2.5"/><path d="M3 21h18"/></svg>Signature</button>
+  <button class="tool" data-tool="initials"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 18V6l5 8V6M14 18l2.5-12L19 18M15 14h3"/></svg>Initials</button>
+  <button class="tool" data-tool="name"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Full name</button>
+  <button class="tool" data-tool="date"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Date</button>
+  <button class="tool" data-tool="text"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+  <button class="tool" data-tool="check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12.5l3 3 6-7"/></svg>Checkmark</button>
+  <div class="sigbox">
+   <h3>Your signature</h3>
+   <button class="sigprev" data-edit="signature" aria-label="Edit signature"></button>
+   <h3>Your initials</h3>
+   <button class="sigprev" data-edit="initials" aria-label="Edit initials"></button>
+  </div>
+ </nav>
+
+ <section class="stage" id="stage">
+<style>
+.empty{max-width:640px;margin:4vh auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.empty h1{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+.empty p{color:var(--mute);max-width:52ch;margin:0;font-size:16px}
+.empty .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ill{width:min(300px,70vw);height:auto}
+.steps{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--mute);font-size:13px;margin-top:6px}
+.steps b{color:var(--ink);font-weight:600}
+</style>
+  <div class="empty" id="empty">
+   <svg class="ill" viewBox="0 0 300 220" aria-hidden="true">
+    <rect x="62" y="22" width="176" height="196" rx="6" fill="#000" opacity=".08"/>
+    <rect x="56" y="14" width="176" height="196" rx="6" fill="#fff" stroke="#d9dce3"/>
+    <g fill="#e3e6ec"><rect x="76" y="38" width="96" height="9" rx="3" fill="#c9cdd6"/><rect x="76" y="60" width="136" height="6" rx="3"/><rect x="76" y="74" width="128" height="6" rx="3"/><rect x="76" y="88" width="136" height="6" rx="3"/><rect x="76" y="102" width="92" height="6" rx="3"/><rect x="76" y="124" width="136" height="6" rx="3"/><rect x="76" y="138" width="110" height="6" rx="3"/></g>
+    <rect x="72" y="158" width="104" height="36" rx="4" fill="#eef0ff" stroke="#2b35e8" stroke-dasharray="4 3"/>
+    <path d="M80 184c6-2 8-16 13-16s-1 14 6 14 6-9 10-9 4 6 9 6 6-4 10-4 4 3 8 3" fill="none" stroke="#2b35e8" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="214" cy="176" r="24" fill="#2b35e8"/><path d="M203 176l7 7 14-15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(38 252 70)"><rect x="244" y="20" width="16" height="96" rx="4" fill="#12141a"/><rect x="244" y="20" width="16" height="22" rx="4" fill="#2b35e8"/><path d="M244 116h16l-8 16z" fill="#c9cdd6"/></g>
+   </svg>
+   <h1>Sign any PDF in under a minute</h1>
+   <p>Drop a PDF here or open one. Place your signature, initials, name, date and text, then download a sealed copy with a certificate of completion.</p>
+   <div class="row"><button class="btn pri" id="open2">Choose a PDF</button><button class="btn" id="sample">Try a sample agreement</button></div>
+   <div class="steps"><span><b>1</b> Open</span><span><b>2</b> Place fields</span><span><b>3</b> Finish and download</span></div>
+  </div>
+<style>
+.f{position:absolute;border:1.5px dashed transparent;border-radius:3px;touch-action:none;cursor:move}
+.f:hover,.f.sel{border-color:var(--pen);background:rgba(43,53,232,.06)}
+.f img{width:100%;height:100%;object-fit:contain;object-position:left center;pointer-events:none;display:block}
+.f input{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#111;padding:0 2px;font-family:Helvetica,Arial,sans-serif;outline:none;cursor:text}
+.f input::placeholder{color:#8a90a0}
+.f[data-t=text] input,.f[data-t=name] input,.f[data-t=date] input{background:rgba(43,53,232,.05)}
+.f .g{position:absolute;left:-20px;top:50%;transform:translateY(-50%);width:18px;height:26px;border-radius:4px;background:var(--pen);color:#fff;display:none;place-items:center;font-size:11px;line-height:1}
+.f .x{position:absolute;top:-14px;right:-14px;width:28px;height:28px;border-radius:50%;background:var(--pen);color:#fff;border:2px solid #fff;display:none;font-size:15px;line-height:1;padding:0}
+.f .rz{position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#fff;border:2px solid var(--pen);border-radius:3px;cursor:nwse-resize;display:none}
+.f:hover .x,.f.sel .x,.f:hover .rz,.f.sel .rz{display:block}.f:hover .g,.f.sel .g{display:grid}
+</style>
+  <div class="pages" id="pages"></div>
+ </section>
+
+<style>
+.panel h2{font-size:17px}
+.panel label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute);margin-top:10px}
+.panel input{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:400}
+.phrow{display:flex;align-items:center;gap:4px}.phrow h2{flex:1}
+.flist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.flist button{width:100%;display:flex;justify-content:space-between;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:none;text-align:left}
+.flist button.sel{border-color:var(--pen);color:var(--pen)}.flist span{color:var(--mute);font-size:13px;white-space:nowrap}
+.finish{display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--line)}
+.seal{font-size:12px;color:var(--ok);overflow-wrap:anywhere;margin:0}
+.legal{font-size:13px;color:var(--mute)}.legal summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
+.legal p{margin:6px 0 0}
+</style>
+ <aside class="panel">
+  <section>
+   <h2>Signer</h2>
+   <label>Full name<input id="sName" placeholder="Priya Sharma" autocomplete="name"></label>
+   <label>Email (optional)<input id="sEmail" type="email" placeholder="priya@company.com" autocomplete="email"></label>
+  </section>
+  <section>
+   <div class="phrow"><h2>Fields <span id="fCount" class="hint"></span></h2><button class="lnk" id="undo">Undo</button><button class="lnk" id="clear">Clear</button></div>
+   <ul class="flist" id="fList"></ul>
+   <p class="hint" id="hint" style="margin-top:8px">Pick a field on the left, then click the page to place it. Drag to move, use the corner to resize.</p>
+  </section>
+  <section class="finish">
+   <button class="btn pri" id="finish" disabled>Finish and download</button>
+   <p class="seal" id="seal"></p>
+  </section>
+  <details class="legal">
+   <summary>About legal validity</summary>
+   <p>AIMM Sign applies your signature as an image, flattens it into the PDF and appends a certificate with the original file's SHA-256 fingerprint, the signer's details and the time. That suits most everyday agreements.</p>
+   <p>Some documents need a certified signature, such as Aadhaar eSign or a Digital Signature Certificate under India's IT Act, 2000. Those are not applied here.</p>
+  </details>
+ </aside>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,12,20,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.card{background:var(--bg);border-radius:16px;width:min(600px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.mh{display:flex;align-items:center}.mh h2{flex:1;font-size:22px}
+.ic{width:44px;height:44px;border:0;background:none;font-size:24px;border-radius:10px}
+.tabs{display:flex;gap:4px;background:var(--penbg);padding:4px;border-radius:12px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--mute)}
+.tabs button.on{background:var(--bg);color:var(--pen);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#pad{width:100%;aspect-ratio:1040/360;background:#fff linear-gradient(#c9cdd6,#c9cdd6) no-repeat 6% 74%/88% 1px;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair;display:block}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.tp input{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fonts{display:grid;gap:8px;margin-top:10px}
+.fonts button{min-height:76px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:38px;text-align:left;padding:0 18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fonts button.on{border-color:var(--pen);box-shadow:0 0 0 2px var(--pen) inset}
+.up{display:grid;place-items:center;min-height:160px;border:1.5px dashed var(--line);border-radius:12px;background:#fff;color:#5b6170;cursor:pointer;text-align:center;padding:12px}
+.up img{max-height:120px;max-width:100%}.up img:not([src]){display:none}
+.mf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mf .sp{flex:1}
+.inks{display:flex;gap:8px;align-items:center}
+.ink{width:32px;height:32px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);padding:0}
+.ink.on{box-shadow:0 0 0 2px var(--pen)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#12141a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--bad)}
+</style>
+<div class="modal" id="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="mT">
+ <div class="mh"><h2 id="mT">Create your signature</h2><button class="ic" id="mClose" aria-label="Close">×</button></div>
+ <div class="tabs" role="tablist"><button data-t="draw" class="on">Draw</button><button data-t="type">Type</button><button data-t="upload">Upload</button></div>
+ <div class="tp" data-p="draw"><canvas id="pad" width="1040" height="360"></canvas><div class="prow"><span class="hint">Sign with a mouse, finger or stylus</span><button class="lnk" id="padClear">Clear</button></div></div>
+ <div class="tp" data-p="type" hidden><input id="typeIn" placeholder="Type your name"><div class="fonts" id="fonts"></div></div>
+ <div class="tp" data-p="upload" hidden><label class="up"><input type="file" id="upIn" accept="image/png,image/jpeg,image/webp" hidden><span id="upTxt">Choose a photo or scan of your signature</span><img id="upPrev" alt="Uploaded signature preview"></label><p class="hint" style="margin-top:6px">A white or light background is removed automatically.</p></div>
+ <div class="mf"><div class="inks"><span class="hint">Ink</span><button class="ink on" data-c="#111111" style="background:#111" aria-label="Black ink"></button><button class="ink" data-c="#1a3fd6" style="background:#1a3fd6" aria-label="Blue ink"></button></div><span class="sp"></span><button class="btn" id="mCancel">Cancel</button><button class="btn pri" id="mSave">Use this</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return JSON.parse(localStorage.getItem('aimmsign.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('aimmsign.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const winAnsi=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x20-\x7E\xA0-\xFF]/g,'?');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const initialsOf=n=>n.trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join('').toUpperCase().slice(0,3);
+const IMG=t=>t==='signature'||t==='initials';
+const LABEL={signature:'Signature',initials:'Initials',name:'Full name',date:'Date',text:'Text',check:'Checkmark'};
+const DEF={signature:[.26,.065],initials:[.09,.05],name:[.26,.03],date:[.17,.03],text:[.3,.03],check:[.03,.023]};
+
+let src=null,fname='',pageCount=0,fields=[],hist=[],tool=null,selId=null,pending=null,lastOut=null,drag=null;
+const sig=store.get('sig')||{signature:null,initials:null};
+const signer=store.get('signer')||{name:'',email:''};
+$('#sName').value=signer.name;$('#sEmail').value=signer.email;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='toast show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',3400)}
+
+/* ---------- open ---------- */
+async function openBytes(bytes,name){
+ if(!window.pdfjsLib)return toast('The PDF engine is still loading. Try again in a moment.',true);
+ try{
+  const pdf=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  src=bytes;fname=name;fields=[];hist=[];selId=null;lastOut=null;$('#seal').textContent='';$('#finish').textContent='Finish and download';
+  $('#docName').textContent=name;$('#empty').hidden=true;
+  const wrap=$('#pages');wrap.innerHTML='';pageCount=pdf.numPages;
+  const target=Math.min(wrap.clientWidth||880,880)*Math.min(window.devicePixelRatio||1,2)*1.2;
+  for(let i=1;i<=pdf.numPages;i++){
+   const page=await pdf.getPage(i),v1=page.getViewport({scale:1});
+   const div=document.createElement('div');div.className='pg';div.dataset.p=i-1;
+   div.innerHTML='<span class="pgn">Page '+i+' of '+pdf.numPages+'</span><canvas></canvas><div class="lay"></div>';
+   wrap.appendChild(div);
+   const vp=page.getViewport({scale:Math.min(target/v1.width,4)}),c=div.querySelector('canvas');
+   c.width=vp.width;c.height=vp.height;
+   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  }
+  renderFields();toast('Opened '+name+' · '+pdf.numPages+' page'+(pdf.numPages>1?'s':''));
+ }catch(e){console.error(e);toast(e?.name==='PasswordException'?'This PDF is password-protected. Remove the password and try again.':'Could not open this file as a PDF.',true)}
+}
+async function readFile(f){if(!f)return;if(!/pdf/i.test(f.type)&&!/\.pdf$/i.test(f.name))return toast('Please choose a PDF file.',true);openBytes(new Uint8Array(await f.arrayBuffer()),f.name)}
+$('#openBtn').onclick=$('#open2').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''};
+const stage=$('#stage');
+stage.addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('over')});
+stage.addEventListener('dragleave',e=>{if(e.target===stage)stage.classList.remove('over')});
+stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('over');readFile(e.dataTransfer.files[0])});
+
+$('#sample').onclick=async()=>{
+ const{PDFDocument,StandardFonts,rgb}=PDFLib,d=await PDFDocument.create(),p=d.addPage([612,792]);
+ const f=await d.embedFont(StandardFonts.Helvetica),b=await d.embedFont(StandardFonts.HelveticaBold);
+ const wrapT=(t,size)=>{const out=[];let line='';for(const w of t.split(' ')){const tr=line?line+' '+w:w;if(f.widthOfTextAtSize(tr,size)>468){out.push(line);line=w}else line=tr}if(line)out.push(line);return out};
+ p.drawText('MUTUAL NON-DISCLOSURE AGREEMENT',{x:72,y:712,size:16,font:b});
+ p.drawText('Sample document for trying AIMM Sign. Not a real agreement.',{x:72,y:692,size:9.5,font:f,color:rgb(.42,.44,.5)});
+ const paras=['This Mutual Non-Disclosure Agreement is entered into between Northwind Retail Pvt Ltd and Lakeside Data Services LLP, each a Party, to protect confidential information shared while evaluating a product data management engagement.','1. Confidential Information. Each Party may disclose product catalogues, pricing, supplier lists, system designs and business plans. The receiving Party will use such information only to evaluate the engagement.','2. Obligations. The receiving Party will protect Confidential Information with at least reasonable care, limit access to people who need it, and not disclose it to any third party without prior written consent.','3. Term. This Agreement remains in force for two years from the date of the last signature below. Obligations survive for three years after it ends.','4. Governing Law. This Agreement is governed by the laws of India, and the courts at Gurugram, Haryana have exclusive jurisdiction.'];
+ let y=652;for(const t of paras){for(const l of wrapT(t,10.5)){p.drawText(l,{x:72,y,size:10.5,font:f,color:rgb(.12,.12,.14)});y-=15.5}y-=10}
+ for(const[x,who]of[[72,'Northwind Retail Pvt Ltd'],[330,'Lakeside Data Services LLP']]){
+  p.drawText(who,{x,y:250,size:10.5,font:b});
+  for(const[yy,l]of[[200,'Signature'],[160,'Name'],[120,'Date']]){p.drawLine({start:{x,y:yy},end:{x:x+210,y:yy},thickness:.8,color:rgb(.55,.57,.62)});p.drawText(l,{x,y:yy-12,size:8.5,font:f,color:rgb(.42,.44,.5)})}
+ }
+ openBytes(await d.save(),'Sample-NDA.pdf');
+};
+
+/* ---------- tools & placing ---------- */
+function setTool(t){
+ if(t&&!src){toast('Open a PDF first.',true);return}
+ tool=tool===t?null:t;$$('.tool').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));
+ stage.classList.toggle('placing',!!tool);
+ $('#hint').textContent=tool?'Click the page where the '+LABEL[tool].toLowerCase()+' should go. Press Esc to cancel.':'Pick a field on the left, then click the page to place it. Drag to move, use the corner to resize.';
+}
+$$('.tool').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+const pushHist=()=>{invalidate();hist.push(JSON.stringify(fields));if(hist.length>100)hist.shift()};
+function place(type,page,px,py){
+ if(IMG(type)&&!sig[type]){pending={type,page,px,py};openModal(type);return}
+ const pg=$('.pg[data-p="'+page+'"]'),pa=pg.clientWidth/pg.clientHeight;
+ let[w,h]=DEF[type];if(IMG(type))h=Math.min(.12,w*pa/sig[type].ar);if(type==='check')h=w*pa;
+ const f={id:uid(),type,page,w,h,x:Math.max(0,Math.min(1-w,px-w/2)),y:Math.max(0,Math.min(1-h,py-h/2)),
+  value:type==='name'?($('#sName').value.trim()):type==='date'?today():''};
+ pushHist();fields.push(f);selId=f.id;setTool(null);renderFields();
+ if(type==='text'||(type==='name'&&!f.value))$('.f[data-id="'+f.id+'"] input')?.focus();
+}
+$('#pages').addEventListener('click',e=>{
+ const x=e.target.closest('.x');if(x){removeField(x.parentElement.dataset.id);return}
+ if(e.target.closest('.f'))return;
+ const pg=e.target.closest('.pg');if(!pg)return;
+ if(!tool){select(null);return}
+ const r=pg.getBoundingClientRect();place(tool,+pg.dataset.p,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+});
+function select(id){selId=id;$$('.f').forEach(el=>el.classList.toggle('sel',el.dataset.id===id));$$('#fList button').forEach(el=>el.classList.toggle('sel',el.dataset.id===id))}
+function removeField(id){pushHist();fields=fields.filter(f=>f.id!==id);if(selId===id)selId=null;renderFields()}
+function undo(){if(!hist.length)return toast('Nothing to undo.');fields=JSON.parse(hist.pop());renderFields()}
+$('#undo').onclick=undo;
+$('#clear').onclick=()=>{if(!fields.length)return;pushHist();fields=[];renderFields();toast('All fields cleared. Undo brings them back.')};
+
+function fieldHTML(f,H){
+ const st=`left:${f.x*100}%;top:${f.y*100}%;width:${f.w*100}%;height:${f.h*100}%`;
+ let inner;
+ if(IMG(f.type))inner=sig[f.type]?`<img src="${sig[f.type].src}" alt="${f.type}">`:'';
+ else if(f.type==='check')inner='<svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ else inner=`<span class="g" aria-hidden="true">⋮⋮</span><input data-id="${f.id}" value="${esc(f.value)}" placeholder="${f.type==='name'?'Full name':f.type==='text'?'Type here':''}" aria-label="${LABEL[f.type]}" style="font-size:${Math.max(8,f.h*H*.6).toFixed(1)}px">`;
+ return `<div class="f${f.id===selId?' sel':''}" data-id="${f.id}" data-t="${f.type}" style="${st}">${inner}<button class="x" aria-label="Remove field">×</button><span class="rz"></span></div>`;
+}
+function renderFields(){
+ $$('.pg').forEach(pg=>{const p=+pg.dataset.p,H=pg.clientHeight;pg.querySelector('.lay').innerHTML=fields.filter(f=>f.page===p).map(f=>fieldHTML(f,H)).join('')});
+ $('#fList').innerHTML=fields.slice().sort((a,b)=>a.page-b.page||a.y-b.y).map(f=>`<li><button data-id="${f.id}" class="${f.id===selId?'sel':''}">${LABEL[f.type]}<span>${(f.value&&!IMG(f.type)?esc(String(f.value).slice(0,18))+' · ':'')}p.${f.page+1}</span></button></li>`).join('');
+ $('#fCount').textContent=fields.length?'('+fields.length+')':'';
+ $('#finish').disabled=!src||!fields.length;
+}
+$('#fList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;select(b.dataset.id);$('.f[data-id="'+b.dataset.id+'"]')?.scrollIntoView({behavior:'smooth',block:'center'})});
+$('#pages').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT'){pushHist();select(e.target.dataset.id)}});
+$('#pages').addEventListener('input',e=>{const f=fields.find(q=>q.id===e.target.dataset.id);if(f)f.value=e.target.value});
+$('#pages').addEventListener('focusout',e=>{if(e.target.tagName==='INPUT')renderList()});
+const renderList=()=>{if(!drag)renderFields()};
+
+/* ---------- drag & resize ---------- */
+$('#pages').addEventListener('pointerdown',e=>{
+ const fe=e.target.closest('.f');if(!fe||e.target.closest('.x')||e.target.tagName==='INPUT')return;
+ const f=fields.find(q=>q.id===fe.dataset.id),r=fe.closest('.pg').getBoundingClientRect();
+ drag={f,fe,r,rz:e.target.classList.contains('rz'),sx:e.clientX,sy:e.clientY,o:{...f},moved:false};
+ fe.setPointerCapture(e.pointerId);select(f.id);e.preventDefault();
+});
+window.addEventListener('pointermove',e=>{
+ if(!drag)return;const{f,fe,r,o}=drag,dx=(e.clientX-drag.sx)/r.width,dy=(e.clientY-drag.sy)/r.height;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<3)return;pushHist();drag.moved=true}
+ if(drag.rz){
+  if(IMG(f.type)||f.type==='check'){f.w=Math.max(.02,Math.min(o.w+dx,1-f.x));f.h=o.h*f.w/o.w;if(f.y+f.h>1){f.h=1-f.y;f.w=o.w*f.h/o.h}}
+  else{f.w=Math.max(.03,Math.min(o.w+dx,1-f.x));f.h=Math.max(.015,Math.min(o.h+dy,1-f.y))}
+  fe.style.width=f.w*100+'%';fe.style.height=f.h*100+'%';
+  const inp=fe.querySelector('input');if(inp)inp.style.fontSize=Math.max(8,f.h*r.height*.6)+'px';
+ }else{f.x=Math.max(0,Math.min(1-f.w,o.x+dx));f.y=Math.max(0,Math.min(1-f.h,o.y+dy));fe.style.left=f.x*100+'%';fe.style.top=f.y*100+'%'}
+});
+window.addEventListener('pointerup',()=>{if(drag){const m=drag.moved;drag=null;if(m)renderFields()}});
+const ro=new ResizeObserver(()=>{if(!drag)renderFields()});ro.observe($('#pages'));
+
+document.addEventListener('keydown',e=>{
+ if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}
+ const inField=/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!inField){e.preventDefault();undo()}
+ else if(e.key==='Escape'){setTool(null);select(null)}
+ else if((e.key==='Delete'||e.key==='Backspace')&&selId&&!inField){e.preventDefault();removeField(selId)}
+ else if(selId&&!inField&&e.key.startsWith('Arrow')){const f=fields.find(q=>q.id===selId);if(!f)return;e.preventDefault();pushHist();const s=e.shiftKey?.02:.003;
+  if(e.key==='ArrowLeft')f.x=Math.max(0,f.x-s);if(e.key==='ArrowRight')f.x=Math.min(1-f.w,f.x+s);if(e.key==='ArrowUp')f.y=Math.max(0,f.y-s);if(e.key==='ArrowDown')f.y=Math.min(1-f.h,f.y+s);renderFields()}
+});
+
+/* ---------- signer ---------- */
+let prevName=signer.name;
+$('#sName').addEventListener('input',e=>{const n=e.target.value;fields.forEach(f=>{if(f.type==='name'&&f.value===prevName)f.value=n});prevName=n;store.set('signer',{name:n,email:$('#sEmail').value});renderFields()});
+$('#sEmail').addEventListener('input',e=>store.set('signer',{name:$('#sName').value,email:e.target.value}));
+
+/* ---------- signature modal ---------- */
+let mType='signature',tab='draw',ink='#111111',font='Great Vibes',strokes=[],cur=null,upC=null;
+const FONTS=['Great Vibes','Dancing Script','Caveat'];
+const pad=$('#pad'),px=pad.getContext('2d');
+function renderSigBoxes(){$$('.sigprev').forEach(b=>{const s=sig[b.dataset.edit];b.innerHTML=s?`<img src="${s.src}" alt="">`:'+ Create '+b.dataset.edit})}
+$$('.sigprev').forEach(b=>b.onclick=()=>openModal(b.dataset.edit));
+function setTab(t){tab=t;$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.tp').forEach(p=>p.hidden=p.dataset.p!==t)}
+$$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+function renderFonts(){const t=$('#typeIn').value||'Your name';$('#fonts').innerHTML=FONTS.map(f=>`<button data-f="${f}" class="${f===font?'on':''}" style="font-family:'${f}',cursive;color:${ink}">${esc(t)}</button>`).join('')}
+$('#fonts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){font=b.dataset.f;renderFonts()}});
+$('#typeIn').addEventListener('input',renderFonts);
+function openModal(t){
+ mType=t;$('#mT').textContent=t==='initials'?'Create your initials':'Create your signature';
+ const n=$('#sName').value.trim();$('#typeIn').value=t==='initials'?initialsOf(n):n;
+ strokes=[];drawPad();upC=null;$('#upPrev').removeAttribute('src');$('#upTxt').hidden=false;
+ setTab(tab);renderFonts();$('#modal').hidden=false;
+}
+function closeModal(){$('#modal').hidden=true;pending=null}
+$('#mClose').onclick=$('#mCancel').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$$('.ink').forEach(b=>b.onclick=()=>{ink=b.dataset.c;$$('.ink').forEach(x=>x.classList.toggle('on',x===b));drawPad();renderFonts()});
+const pt=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
+pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);drawPad()});
+pad.addEventListener('pointermove',e=>{if(cur){cur.push(pt(e));drawPad()}});
+pad.addEventListener('pointerup',()=>cur=null);pad.addEventListener('pointercancel',()=>cur=null);
+$('#padClear').onclick=()=>{strokes=[];drawPad()};
+function drawPad(){
+ px.clearRect(0,0,pad.width,pad.height);px.strokeStyle=ink;px.lineWidth=5.5;px.lineCap=px.lineJoin='round';
+ for(const s of strokes){px.beginPath();px.moveTo(s[0][0],s[0][1]);if(s.length===1)px.lineTo(s[0][0]+.1,s[0][1]);
+  for(let i=1;i<s.length-1;i++)px.quadraticCurveTo(s[i][0],s[i][1],(s[i][0]+s[i+1][0])/2,(s[i][1]+s[i+1][1])/2);
+  if(s.length>1)px.lineTo(s[s.length-1][0],s[s.length-1][1]);px.stroke()}
+}
+$('#upIn').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const img=new Image();img.src=URL.createObjectURL(f);await img.decode();const s=Math.min(1,1200/img.width);
+  upC=document.createElement('canvas');upC.width=Math.round(img.width*s);upC.height=Math.round(img.height*s);
+  const x=upC.getContext('2d');x.drawImage(img,0,0,upC.width,upC.height);const id=x.getImageData(0,0,upC.width,upC.height),d=id.data;
+  for(let i=0;i<d.length;i+=4){const m=Math.min(d[i],d[i+1],d[i+2]);if(m>205)d[i+3]=0;else if(m>150)d[i+3]=Math.round(d[i+3]*(205-m)/55)}
+  x.putImageData(id,0,0);$('#upPrev').src=upC.toDataURL();$('#upTxt').hidden=true;URL.revokeObjectURL(img.src);
+ }catch(err){toast('Could not read that image.',true)}
+};
+function trim(c){
+ const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h).data;let a=w,b=h,r=-1,t=-1;
+ for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>10){if(i<a)a=i;if(i>r)r=i;if(y<b)b=y;if(y>t)t=y}
+ if(r<0)throw'Nothing to use yet.';
+ const p=8,o=document.createElement('canvas');o.width=r-a+1+p*2;o.height=t-b+1+p*2;
+ o.getContext('2d').drawImage(c,a-p,b-p,o.width,o.height,0,0,o.width,o.height);return{src:o.toDataURL('image/png'),ar:o.width/o.height};
+}
+async function makeSig(){
+ if(tab==='draw'){if(!strokes.length)throw'Draw your '+mType+' first.';return trim(pad)}
+ if(tab==='type'){const t=$('#typeIn').value.trim();if(!t)throw'Type your '+(mType==='initials'?'initials':'name')+' first.';
+  try{await document.fonts.load(`96px "${font}"`)}catch(e){}
+  const c=document.createElement('canvas'),x=c.getContext('2d');x.font=`96px "${font}"`;c.width=Math.ceil(x.measureText(t).width+80);c.height=200;
+  x.font=`96px "${font}"`;x.fillStyle=ink;x.textBaseline='middle';x.fillText(t,40,104);return trim(c)}
+ if(!upC)throw'Choose an image first.';return trim(upC);
+}
+$('#mSave').onclick=async()=>{
+ try{sig[mType]=await makeSig();store.set('sig',sig);$('#modal').hidden=true;renderSigBoxes();renderFields();
+  if(pending){const p=pending;pending=null;place(p.type,p.page,p.px,p.py)}else toast('Saved. Every '+mType+' field now uses it.')}
+ catch(err){toast(typeof err==='string'?err:'Could not create that. Try again.',true)}
+};
+
+/* ---------- finish ---------- */
+async function download(bytes,name){
+ const blob=new Blob([bytes],{type:'application/pdf'});
+ try{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Downloading '+name)}
+ catch(e){toast('Downloads are not available in this view.',true)}
+}
+$('#finish').onclick=async()=>{
+ if(lastOut)return download(lastOut.bytes,lastOut.name);
+ const name=$('#sName').value.trim(),email=$('#sEmail').value.trim();
+ if(!name){$('#sName').focus();return toast("Add the signer's full name first.",true)}
+ if(fields.some(f=>IMG(f.type)&&!sig[f.type]))return toast('Create your signature first.',true);
+ const btn=$('#finish');btn.disabled=true;btn.textContent='Sealing…';
+ try{
+  const{PDFDocument,StandardFonts,rgb}=PDFLib,ink=rgb(.07,.07,.08);
+  const hash=await sha(src),pdf=await PDFDocument.load(src,{ignoreEncryption:true});
+  const font=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold),mono=await pdf.embedFont(StandardFonts.Courier);
+  const pages=pdf.getPages(),imgs={};
+  for(const f of fields){
+   const p=pages[f.page],bx=p.getCropBox(),x=bx.x+f.x*bx.width,w=f.w*bx.width,h=f.h*bx.height,y=bx.y+bx.height*(1-f.y-f.h);
+   if(IMG(f.type)){const im=imgs[f.type]||(imgs[f.type]=await pdf.embedPng(sig[f.type].src)),s=im.scaleToFit(w,h);p.drawImage(im,{x,y:y+(h-s.height)/2,width:s.width,height:s.height})}
+   else if(f.type==='check'){const t=Math.max(1,w*.12),a={x:x+w*.17,y:y+h*.48},b={x:x+w*.375,y:y+h*.27},c={x:x+w*.83,y:y+h*.73};p.drawLine({start:a,end:b,thickness:t,color:ink});p.drawLine({start:b,end:c,thickness:t,color:ink})}
+   else{const t=winAnsi(f.value||'');if(!t.trim())continue;let size=h*.6;while(size>4&&font.widthOfTextAtSize(t,size)>w-3)size-=.25;p.drawText(t,{x:x+1.5,y:y+(h-size)/2+size*.22,size,font,color:ink})}
+  }
+  const now=new Date(),off=-now.getTimezoneOffset(),p2=n=>String(Math.floor(n)).padStart(2,'0');
+  const offs='UTC'+(off>=0?'+':'-')+p2(Math.abs(off)/60)+':'+p2(Math.abs(off)%60);
+  const counts={};fields.forEach(f=>counts[LABEL[f.type]]=(counts[LABEL[f.type]]||0)+1);
+  const certId=(uid()+uid()).toUpperCase().slice(0,12);
+  const c=pdf.addPage([595.28,841.89]),pen=rgb(.17,.21,.91),mute=rgb(.38,.4,.45);
+  c.drawRectangle({x:0,y:757.89,width:595.28,height:84,color:pen});
+  c.drawText('AIMM Sign',{x:48,y:802,size:24,font:bold,color:rgb(1,1,1)});
+  c.drawText('Certificate of completion',{x:48,y:779,size:12,font,color:rgb(1,1,1)});
+  c.drawText('ID '+certId,{x:420,y:779,size:10,font:mono,color:rgb(1,1,1)});
+  const rows=[['Document',fname],['Pages',pageCount+' (plus this certificate)'],['Signer',name],['Email',email||'Not provided'],
+   ['Signed at',now.toLocaleString('en-GB',{dateStyle:'long',timeStyle:'medium'})+' ('+offs+')'],['Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone||offs],
+   ['Fields applied',Object.entries(counts).map(([k,v])=>v+' x '+k).join(', ')],['Method','Electronic signature applied on the signer\'s device'],['Original SHA-256',hash.slice(0,32)],['',hash.slice(32)]];
+  let y=712;for(const[k,v]of rows){if(k)c.drawText(k,{x:48,y,size:10,font:bold,color:mute});const isH=k.includes('SHA')||!k;c.drawText(winAnsi(v).slice(0,isH?40:80),{x:170,y,size:isH?10:10.5,font:isH?mono:font,color:ink});y-=k?26:14}
+  if(sig.signature){const im=imgs.signature||await pdf.embedPng(sig.signature.src),s=im.scaleToFit(200,60);y-=16;c.drawText('Signature on record',{x:48,y:y-s.height/2,size:10,font:bold,color:mute});c.drawImage(im,{x:170,y:y-s.height,width:s.width,height:s.height});y-=s.height+10;c.drawLine({start:{x:170,y},end:{x:400,y},thickness:.6,color:mute})}
+  ['This certificate records how and when this document was signed. The SHA-256 fingerprint identifies the','original file; any change to that file produces a different value.','Electronic signature. Not an Aadhaar eSign or Digital Signature Certificate under the IT Act, 2000.']
+   .forEach((l,i)=>c.drawText(l,{x:48,y:86-i*14,size:8.5,font,color:mute}));
+  c.drawText('Generated by AIMM Sign · AIMM Consulting LLP',{x:48,y:40,size:8.5,font:bold,color:pen});
+  pdf.setProducer('AIMM Sign');pdf.setCreator('AIMM Sign');pdf.setModificationDate(now);pdf.setKeywords(['AIMM Sign',certId]);
+  const out=await pdf.save(),outName=fname.replace(/\.pdf$/i,'')+'-signed.pdf';
+  lastOut={bytes:out,name:outName};
+  $('#seal').textContent='Sealed · certificate '+certId+' · signed file SHA-256 '+(await sha(out)).slice(0,24)+'…';
+  btn.textContent='Download again';await download(out,outName);
+ }catch(e){console.error(e);btn.textContent='Finish and download';toast(/encrypt/i.test(e?.message||'')?'This PDF is encrypted and cannot be changed.':'Could not seal the PDF. '+(e?.message||''),true)}
+ finally{btn.disabled=false}
+};
+const invalidate=()=>{if(lastOut){lastOut=null;$('#finish').textContent='Finish and download';$('#seal').textContent=''}};
+$('#pages').addEventListener('input',invalidate);$('#sName').addEventListener('input',invalidate);$('#sEmail').addEventListener('input',invalidate);$('#undo').addEventListener('click',invalidate);$('#mSave').addEventListener('click',invalidate);
+renderSigBoxes();renderFields();
+}
+</script>
+</body></html>
