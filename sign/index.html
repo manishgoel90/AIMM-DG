@@ -107,7 +107,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}
     <circle cx="214" cy="176" r="24" fill="#2b35e8"/><path d="M203 176l7 7 14-15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     <g transform="rotate(38 252 70)"><rect x="244" y="20" width="16" height="96" rx="4" fill="#12141a"/><rect x="244" y="20" width="16" height="22" rx="4" fill="#2b35e8"/><path d="M244 116h16l-8 16z" fill="#c9cdd6"/></g>
    </svg>
-   <span class="free">100% FREE · No upload · No watermark</span>
+   <span class="free">100% FREE · No upload · Unlimited PDFs</span>
    <h1><span class="fw">Free</span> PDF signer. Sign any PDF in under a minute</h1>
    <p>Drop a PDF here or open one. Place your signature, initials, name, date and text, then download a sealed copy with a certificate of completion.</p>
    <div class="row"><button class="btn pri" id="open2">Choose a PDF</button><button class="btn" id="sample">Try a sample agreement</button></div>
@@ -440,6 +440,7 @@ $('#finish').onclick=async()=>{
    else if(f.type==='check'){const t=Math.max(1,w*.12),a={x:x+w*.17,y:y+h*.48},b={x:x+w*.375,y:y+h*.27},c={x:x+w*.83,y:y+h*.73};p.drawLine({start:a,end:b,thickness:t,color:ink});p.drawLine({start:b,end:c,thickness:t,color:ink})}
    else{const t=winAnsi(f.value||'');if(!t.trim())continue;let size=h*.6;while(size>4&&font.widthOfTextAtSize(t,size)>w-3)size-=.25;p.drawText(t,{x:x+1.5,y:y+(h-size)/2+size*.22,size,font,color:ink})}
   }
+  for(const p of pages){const bx=p.getCropBox();p.drawText('Signed free with AIMM Sign · aimmconsulting.in',{x:bx.x+18,y:bx.y+10,size:7,font,color:rgb(.45,.47,.52)})}
   const now=new Date(),off=-now.getTimezoneOffset(),p2=n=>String(Math.floor(n)).padStart(2,'0');
   const offs='UTC'+(off>=0?'+':'-')+p2(Math.abs(off)/60)+':'+p2(Math.abs(off)%60);
   const counts={};fields.forEach(f=>counts[LABEL[f.type]]=(counts[LABEL[f.type]]||0)+1);
